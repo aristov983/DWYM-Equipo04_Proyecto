@@ -1,6 +1,7 @@
 import os
 import requests
 import matplotlib.pyplot as plt
+import textwrap
 
 # Configuración y autenticación con la API de GitHub
 GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
@@ -65,16 +66,25 @@ for key, q in quadrants.items():
     
     y_offset = q['y'] - 0.08
     for item in moscow[key]:
+        # Preparar el texto base y el estilo según si está completada
         if item['state'] == "closed":
-            # Issue completada (Texto verde + Check)
-            display_text = f"✅ {item['title']} (Completada)"
-            ax.text(q['x'], y_offset, display_text, fontsize=11, color='green', fontweight='bold', va='top')
+            base_text = f"✅ {item['title']} (Completada)"
+            color = 'green'
+            weight = 'bold'
         else:
-            # Issue pendiente
-            display_text = f"• {item['title']}"
-            ax.text(q['x'], y_offset, display_text, fontsize=11, color='black', va='top')
+            base_text = f"• {item['title']}"
+            color = 'black'
+            weight = 'normal'
             
-        y_offset -= 0.04 # Espaciado hacia abajo para la siguiente issue
+        # 1. Envolver el texto a un máximo de 55 caracteres por línea
+        wrapped_text = textwrap.fill(base_text, width=55)
+        
+        # 2. Dibujar el texto multilínea
+        ax.text(q['x'], y_offset, wrapped_text, fontsize=11, color=color, fontweight=weight, va='top')
+        
+        # 3. Calcular el espaciado dinámico hacia abajo
+        cantidad_lineas = wrapped_text.count('\n') + 1
+        y_offset -= (0.035 * cantidad_lineas) + 0.015
 
 plt.tight_layout()
 # Guardar el gráfico como imagen en el repositorio
