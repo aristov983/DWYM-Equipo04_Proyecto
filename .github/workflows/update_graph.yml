@@ -42,7 +42,7 @@ jobs:
           git add docs/moscow_graph.png
           git diff --quiet && git diff --staged --quiet || git commit -m "📊 Auto-actualización del gráfico de issues"
 
-          # Esta línea mágica actualiza el bot con cualquier cambio que haya ocurrido en el repo
+          # Actualizar el repositorio local del bot antes de subir
           git pull --rebase origin main
 
           git push
