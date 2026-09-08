@@ -49,7 +49,7 @@ A continuación, se presenta la distribución visual de las prioridades del proy
 
 Las funcionalidades completas del sistema, desglosadas y categorizadas desde la perspectiva de cada usuario, se encuentran detalladas en la documentación adjunta:
 
-👉 **[Ver Documentación de Historias de Usuario (docs/historias_usuario.md)](docs/historias_usuario.md)**
+👉 **[Ver Documentación de Historias de Usuario](https://github.com/aristov983/DWYM-Equipo04_Proyecto/blob/main/docs/Entrega%201%20-%20Idea%20General.pdf)**
 
 ---
 
