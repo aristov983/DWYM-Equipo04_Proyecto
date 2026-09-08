@@ -54,10 +54,9 @@ Las funcionalidades completas del sistema, desglosadas y categorizadas desde la 
 ---
 
 ## 🛠️ Tecnologías y Arquitectura
-*(Ajustar según el stack definitivo elegido para el curso)*
-- **Frontend Web:** React.js / Vite
-- **Frontend Mobile:** React Native
-- **Backend (API):** .NET Core (C#) / Node.js
+- **Frontend Web:** Angular [Por definirse]
+- **Frontend Mobile:** Angular / Ionic [Por definirse]
+- **Backend (API):** Node.js
 - **Base de Datos:** SQL Server / PostgreSQL
 
 ---
@@ -77,10 +76,11 @@ Para levantar este proyecto en un entorno local, asegúrate de cumplir con los s
    ```
 
 3. **Configuración de Variables de Entorno:**
-   - (Ignorar) Duplicar el archivo `.env.example` en la raíz del backend y renombrarlo a `.env`.
-   - Levantar la base de datos utilizando el script brindado en la carpeta en raíz bd
+   - Modificar el archivo `.env` en la raíz asignando los datos de su base de datos.
+   - Levantar la base de datos utilizando los scripts brindado en la carpeta en raíz bd
+   - En caso de no levantar el paso 04 modificar la linea 44 de 04_load_exercises.mjs con la url correspondiente a tu postgre
 
-4. **Despliegue Local:**
+4. **Despliegue Local [No funcional hasta 3era entrega]:**
    ```bash
    npm install
    npm run dev
