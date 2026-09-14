@@ -7,6 +7,8 @@
 --     psql -U gimnasio_app -d gimnasio_db -f 02_schema.sql
 -- =====================================================================
 
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 SET client_min_messages TO WARNING;
 
 -- ---------------------------------------------------------------------

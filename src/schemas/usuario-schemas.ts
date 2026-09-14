@@ -24,4 +24,9 @@ export const UsuarioTypeSchema = Type.Object({
   fecha_alta: Type.String({ maxLength: 11 }),
 });
 
+export const UsuarioAuthSchema = Type.Object({
+  email: Type.String(),
+  password: Type.String(),
+});
+
 export type Usuario = Static<typeof UsuarioTypeSchema>;
