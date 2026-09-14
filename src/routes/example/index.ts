@@ -1,9 +1,15 @@
-import { type FastifyPluginAsync } from 'fastify'
+import {
+  Type,
+  type FastifyPluginAsyncTypebox,
+} from "@fastify/type-provider-typebox";
 
-const example: FastifyPluginAsync = async (fastify, opts): Promise<void> => {
-  fastify.get('/', async function (request, reply) {
-    return 'this is an example'
-  })
-}
+const example: FastifyPluginAsyncTypebox = async (
+  fastify,
+  opts,
+): Promise<void> => {
+  fastify.get("/", async function (request, reply) {
+    return "this is an example";
+  });
+};
 
-export default example
+export default example;
