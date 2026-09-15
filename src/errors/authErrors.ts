@@ -3,6 +3,7 @@ import createError from "@fastify/error";
 export const ForbiddenError = createError(
   "ERR_NOT_AUTHORIZED",
   "Usted no tiene los permisos para realizar esta acción",
+  403,
 );
 
 export const NotLogedError = createError(

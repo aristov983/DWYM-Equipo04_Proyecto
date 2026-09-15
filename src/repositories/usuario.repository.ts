@@ -4,7 +4,7 @@ import type { Usuario } from "../schemas/usuario-schemas.ts";
 
 export class UsuarioRepository {
   async auth(email: string, password: string): Promise<Usuario> {
-    const consulta = `SELECT id_usuario, nombre, apellido, email FROM public.usuarios WHERE email = $1 AND password_hash = crypt($2, password_hash);`;
+    const consulta = `SELECT id_usuario, nombre, apellido, email, rol, estado FROM public.usuarios WHERE email = $1 AND password_hash = crypt($2, password_hash);`;
 
     const res = await myPool.query(consulta, [email, password]);
 

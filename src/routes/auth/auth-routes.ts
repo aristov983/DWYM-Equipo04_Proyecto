@@ -29,7 +29,7 @@ const auth: FastifyPluginAsyncTypebox = async (
         request.body.password,
       );
 
-      const signOptions: SignOptions = { expiresIn: "8h", notBefore: 1 };
+      const signOptions: SignOptions = { expiresIn: "8h", notBefore: 0 };
       const token = fastify.jwt.sign(payload, signOptions);
 
       return reply.status(200).send({ token });
