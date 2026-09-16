@@ -4,9 +4,9 @@ import type { Usuario } from "../schemas/usuario-schemas.ts";
 
 export class UsuarioRepository {
   async auth(email: string, password: string): Promise<Usuario> {
-    const consulta = `SELECT id_usuario, nombre, apellido, email, rol, estado FROM public.usuarios WHERE email = $1 AND password_hash = crypt($2, password_hash);`;
+    const consulta = `SELECT id_usuario, nombre, apellido, email, rol, estado FROM public.usuarios WHERE email = $1 AND password_hash = crypt($2, password_hash) AND estado=$3`;
 
-    const res = await myPool.query(consulta, [email, password]);
+    const res = await myPool.query(consulta, [email, password, "activo"]);
 
     if (res.rowCount === 0) {
       //Si no hay coincidencias del password_hash de la contraseña que se ingresó en el body con algún password_hash de la base de datos

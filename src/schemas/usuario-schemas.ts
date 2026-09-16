@@ -24,9 +24,31 @@ export const UsuarioTypeSchema = Type.Object({
   fecha_alta: Type.String({ maxLength: 11 }),
 });
 
-export const UsuarioAuthSchema = Type.Object({
-  email: Type.String(),
-  password: Type.String(),
-});
+export const UsuarioAuthSchema = Type.Object(
+  {
+    email: Type.String(),
+    password: Type.String(),
+  },
+  {
+    examples: [
+      {
+        email: "admin@gimnasio.uy",
+        password: "Gimnasio2026!",
+      },
+      {
+        email: "emmanuel@gimnasio.uy",
+        password: "Gimnasio2026!",
+      },
+      {
+        email: "lucas.fernandez@mail.com",
+        password: "Gimnasio2026!",
+      },
+      {
+        email: "joaquin.mendez@mail.com",
+        password: "Gimnasio2026!",
+      },
+    ],
+  },
+);
 
 export type Usuario = Static<typeof UsuarioTypeSchema>;
