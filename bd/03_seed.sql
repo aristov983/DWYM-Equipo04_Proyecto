@@ -17,6 +17,8 @@
 -- bcrypt (mismo hash para todos los usuarios de prueba).
 -- =====================================================================
 
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 BEGIN;
 
 -- Vaciar datos previos sin tocar la estructura.
@@ -30,20 +32,20 @@ RESTART IDENTITY CASCADE;
 -- ---------------------------------------------------------------------
 INSERT INTO usuarios (email, telefono, password_hash, nombre, apellido, rol, estado, fecha_alta) VALUES
 -- Administrador ----------------------------------------------------------
-('admin@gimnasio.uy',        '099100100', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Laura',    'Melnik',    'administrador', 'activo',   '2026-01-05'),
+('admin@gimnasio.uy',        '099100100', crypt('Gimnasio2026!', gen_salt('bf')), 'Laura',    'Melnik',    'administrador', 'activo',   '2026-01-05'),
 -- Entrenadores -----------------------------------------------------------
-('emmanuel@gimnasio.uy',     '099200200', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Emmanuel', 'Aristov',   'entrenador',    'activo',   '2026-01-10'),
-('nicolas@gimnasio.uy',      '099200201', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Nicolas',  'Diaz',      'entrenador',    'activo',   '2026-01-10'),
+('emmanuel@gimnasio.uy',     '099200200', crypt('Gimnasio2026!', gen_salt('bf')), 'Emmanuel', 'Aristov',   'entrenador',    'activo',   '2026-01-10'),
+('nicolas@gimnasio.uy',      '099200201', crypt('Gimnasio2026!', gen_salt('bf')), 'Nicolas',  'Diaz',      'entrenador',    'activo',   '2026-01-10'),
 -- Socios -----------------------------------------------------------------
-('candela@mail.com',         '099300300', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Candela',  'Carbone',   'socio',         'activo',   '2026-02-01'),
-('martin.perez@mail.com',    '099300301', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Martin',   'Perez',     'socio',         'activo',   '2026-02-03'),
-('sofia.rodriguez@mail.com', '099300302', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Sofia',    'Rodriguez', 'socio',         'activo',   '2026-02-11'),
-('lucas.fernandez@mail.com', '099300303', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Lucas',    'Fernandez', 'socio',         'activo',   '2026-03-02'),
-('valentina.gomez@mail.com', '099300304', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Valentina','Gomez',     'socio',         'activo',   '2026-03-15'),
-('diego.silva@mail.com',     '099300305', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Diego',    'Silva',     'socio',         'activo',   '2026-04-01'),
-('camila.rios@mail.com',     '099300306', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Camila',   'Rios',      'socio',         'activo',   '2026-05-20'),
+('candela@mail.com',         '099300300', crypt('Gimnasio2026!', gen_salt('bf')), 'Candela',  'Carbone',   'socio',         'activo',   '2026-02-01'),
+('martin.perez@mail.com',    '099300301', crypt('Gimnasio2026!', gen_salt('bf')), 'Martin',   'Perez',     'socio',         'activo',   '2026-02-03'),
+('sofia.rodriguez@mail.com', '099300302', crypt('Gimnasio2026!', gen_salt('bf')), 'Sofia',    'Rodriguez', 'socio',         'activo',   '2026-02-11'),
+('lucas.fernandez@mail.com', '099300303', crypt('Gimnasio2026!', gen_salt('bf')), 'Lucas',    'Fernandez', 'socio',         'activo',   '2026-03-02'),
+('valentina.gomez@mail.com', '099300304', crypt('Gimnasio2026!', gen_salt('bf')), 'Valentina','Gomez',     'socio',         'activo',   '2026-03-15'),
+('diego.silva@mail.com',     '099300305', crypt('Gimnasio2026!', gen_salt('bf')), 'Diego',    'Silva',     'socio',         'activo',   '2026-04-01'),
+('camila.rios@mail.com',     '099300306', crypt('Gimnasio2026!', gen_salt('bf')), 'Camila',   'Rios',      'socio',         'activo',   '2026-05-20'),
 -- Socio dado de baja (baja logica, HU05) ---------------------------------
-('joaquin.mendez@mail.com',  '099300307', '$2b$10$K7mX3qZ8nV1pQ4rT6uY0aeB5cD9fG2hJ4kL6mN8pQ0rS2tU4vW6xy', 'Joaquin',  'Mendez',    'socio',         'inactivo', '2026-02-20');
+('joaquin.mendez@mail.com',  '099300307', crypt('Gimnasio2026!', gen_salt('bf')), 'Joaquin',  'Mendez',    'socio',         'inactivo', '2026-02-20');
 
 -- ---------------------------------------------------------------------
 -- 2. SOCIOS_INFO  (perfil deportivo, 1:1 con usuarios)
