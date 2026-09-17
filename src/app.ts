@@ -1,17 +1,28 @@
 import * as path from 'node:path'
 import AutoLoad, { type AutoloadPluginOptions } from '@fastify/autoload'
-import { type FastifyPluginAsync } from 'fastify'
+import { type FastifyPluginAsync, type FastifyServerOptions } from 'fastify'
 import { fileURLToPath } from 'node:url'
+import { registrarFormatoFechaNacimiento } from './schemas/validators/fecha-nacimiento.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 export type AppOptions = {
   // Place your custom options for app below here.
-} & Partial<AutoloadPluginOptions>
+} & Partial<AutoloadPluginOptions> &
+  Pick<FastifyServerOptions, 'ajv'>
 
 // Pass --options via CLI arguments in command to enable these options.
+// (los scripts de package.json usan `fastify start -o` / `fastify dev -o`,
+// asi que esto se aplica como opciones reales de la instancia de Fastify,
+// no solo como opciones del plugin `app`).
 const options: AppOptions = {
+  ajv: {
+    // Ver src/schemas/validators/fecha-nacimiento.ts (issue #33): registra
+    // el formato "fecha-nacimiento" para que TypeBox pueda validarlo en el
+    // schema en vez de dejarselo a la restriccion CHECK de la base.
+    plugins: [registrarFormatoFechaNacimiento],
+  },
 }
 
 const app: FastifyPluginAsync<AppOptions> = async (
