@@ -1,5 +1,6 @@
 import { Type } from "@sinclair/typebox";
 import type { Static } from "@sinclair/typebox";
+import { FECHA_NACIMIENTO_FORMAT } from "./validators/fecha-nacimiento.ts";
 
 const RolUsuario = Type.Union([
   Type.Literal("administrador"),
@@ -19,7 +20,7 @@ export const UsuarioTypeSchema = Type.Object({
   apellido: Type.String({ maxLength: 60 }),
   rol: RolUsuario,
   estado: EstadoUsuario,
-  fecha_nacimiento: Type.String({ maxLength: 11 }),
+  fecha_nacimiento: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
   fecha_alta: Type.String({ maxLength: 11 }),
 });
 
@@ -33,7 +34,7 @@ export const SocioGetSchema = Type.Object({
   fecha_alta: Type.String({ maxLength: 11 }),
 
   info_deportiva: Type.Object({
-    fecha_nacimiento: Type.String({ format: "date" }),
+    fecha_nacimiento: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
     altura_cm: Type.Number({ minimum: 60, maximum: 260 }),
     objetivo: Type.String({ maxLength: 120 }),
     observaciones: Type.String(),
@@ -79,7 +80,9 @@ export const SocioPatchSchema = Type.Object(
 
     info_deportiva: Type.Optional(
       Type.Object({
-        fecha_nacimiento: Type.Optional(Type.String({ format: "date" })),
+        fecha_nacimiento: Type.Optional(
+          Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+        ),
         altura_cm: Type.Optional(Type.Number({ minimum: 60, maximum: 260 })),
         objetivo: Type.Optional(Type.String({ maxLength: 120 })),
         observaciones: Type.Optional(Type.String()),
