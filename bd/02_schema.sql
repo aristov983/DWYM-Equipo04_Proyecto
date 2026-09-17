@@ -29,7 +29,6 @@ DROP TABLE IF EXISTS novedades                      CASCADE;
 DROP TABLE IF EXISTS pagos                          CASCADE;
 DROP TABLE IF EXISTS membresias                     CASCADE;
 DROP TABLE IF EXISTS planes                         CASCADE;
-DROP TABLE IF EXISTS socios_info                    CASCADE;
 DROP TABLE IF EXISTS usuarios                       CASCADE;
 
 DROP FUNCTION IF EXISTS fn_validar_rol()            CASCADE;
@@ -55,27 +54,41 @@ CREATE TYPE metodo_pago      AS ENUM ('efectivo', 'tarjeta', 'transferencia', 'o
 -- / Socio. Se resuelve con la estrategia de "tabla unica + discriminador"
 -- (columna rol), porque los tres perfiles comparten casi todos los
 -- atributos y el login es unico para los tres (HU01).
+-- Los campos fecha_nacimiento / altura_cm / objetivo / observaciones son el
+-- perfil deportivo del socio (ex-tabla socios_info, ahora unificada aca).
+-- Quedan NULL para administradores y entrenadores, y son opcionales incluso
+-- para los socios (se completan de a poco desde la ficha del socio).
 CREATE TABLE usuarios (
-    id_usuario      INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    email           VARCHAR(120)    NOT NULL,
-    telefono        VARCHAR(30),
-    password_hash   VARCHAR(255)    NOT NULL,
-    nombre          VARCHAR(60)     NOT NULL,
-    apellido        VARCHAR(60)     NOT NULL,
-    rol             rol_usuario     NOT NULL,
-    estado          estado_usuario  NOT NULL DEFAULT 'activo',
-    fecha_alta      DATE            NOT NULL DEFAULT CURRENT_DATE,
+    id_usuario          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email               VARCHAR(120)    NOT NULL,
+    telefono            VARCHAR(30),
+    password_hash       VARCHAR(255)    NOT NULL,
+    nombre              VARCHAR(60)     NOT NULL,
+    apellido            VARCHAR(60)     NOT NULL,
+    rol                 rol_usuario     NOT NULL,
+    estado              estado_usuario  NOT NULL DEFAULT 'activo',
+    fecha_alta          DATE            NOT NULL DEFAULT CURRENT_DATE,
+    fecha_nacimiento    DATE,
+    altura_cm           NUMERIC(5,2),
+    objetivo            VARCHAR(120),
+    observaciones       TEXT,
 
     CONSTRAINT uq_usuarios_email    UNIQUE (email),
     CONSTRAINT uq_usuarios_telefono UNIQUE (telefono),
     CONSTRAINT ck_usuarios_email    CHECK (email LIKE '%_@_%._%'),
     CONSTRAINT ck_usuarios_nombre   CHECK (length(btrim(nombre))   > 0),
-    CONSTRAINT ck_usuarios_apellido CHECK (length(btrim(apellido)) > 0)
+    CONSTRAINT ck_usuarios_apellido CHECK (length(btrim(apellido)) > 0),
+    CONSTRAINT ck_usuarios_altura   CHECK (altura_cm IS NULL OR altura_cm BETWEEN 80 AND 260),
+    CONSTRAINT ck_usuarios_nac      CHECK (fecha_nacimiento IS NULL OR fecha_nacimiento < CURRENT_DATE)
 );
 
 COMMENT ON TABLE  usuarios      IS 'Usuarios del sistema. El rol define el perfil (HU01, HU04-HU08).';
 COMMENT ON COLUMN usuarios.rol  IS 'Discriminador de la generalizacion: administrador | entrenador | socio.';
 COMMENT ON COLUMN usuarios.estado IS 'La baja es logica: nunca se borra un usuario con historial (HU05, HU08).';
+COMMENT ON COLUMN usuarios.fecha_nacimiento IS 'Perfil deportivo del socio (HU17, HU28). NULL para admin/entrenador y opcional para socios.';
+COMMENT ON COLUMN usuarios.altura_cm        IS 'Perfil deportivo del socio: altura estable, distinta de las mediciones de metricas_socio.';
+COMMENT ON COLUMN usuarios.objetivo         IS 'Perfil deportivo del socio: objetivo de entrenamiento declarado.';
+COMMENT ON COLUMN usuarios.observaciones    IS 'Perfil deportivo del socio: notas generales (no confundir con metricas_socio.observaciones).';
 
 CREATE INDEX ix_usuarios_rol_estado ON usuarios (rol, estado);
 CREATE INDEX ix_usuarios_apellido   ON usuarios (lower(apellido), lower(nombre));
@@ -112,31 +125,9 @@ $$ LANGUAGE plpgsql;
 COMMENT ON FUNCTION fn_validar_rol() IS
     'Regla de integridad de rol: una FK a usuarios solo acepta el rol esperado.';
 
--- SOCIOS_INFO: extension 1:1 (opcional) de USUARIOS para el perfil
--- deportivo del socio. Solo existe fila si el usuario es socio.
-CREATE TABLE socios_info (
-    id_usuario          INT     PRIMARY KEY,
-    fecha_nacimiento    DATE,
-    altura_cm           NUMERIC(5,2),
-    objetivo            VARCHAR(120),
-    observaciones       TEXT,
-
-    CONSTRAINT fk_socios_info_usuario
-        FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario)
-        ON DELETE CASCADE,
-    CONSTRAINT ck_socios_info_altura CHECK (altura_cm IS NULL OR altura_cm BETWEEN 80 AND 260),
-    CONSTRAINT ck_socios_info_nac    CHECK (fecha_nacimiento IS NULL OR fecha_nacimiento < CURRENT_DATE)
-);
-
-COMMENT ON TABLE socios_info IS 'Datos deportivos estables del socio (HU17, HU28). Relacion 1:1 con usuarios.';
-
-CREATE TRIGGER tr_socios_info_rol
-    BEFORE INSERT OR UPDATE ON socios_info
-    FOR EACH ROW EXECUTE FUNCTION fn_validar_rol('id_usuario', 'socio');
-
--- METRICAS_SOCIO: historial de mediciones. Se separa de socios_info para
--- poder graficar la evolucion del peso en el tiempo (HU17, HU21, HU27);
--- socios_info guarda solo lo que no cambia.
+-- METRICAS_SOCIO: historial de mediciones. Se separa de los campos de
+-- perfil deportivo en usuarios para poder graficar la evolucion del peso
+-- en el tiempo (HU17, HU21, HU27); usuarios guarda solo lo que no cambia.
 CREATE TABLE metricas_socio (
     id_metrica      INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     id_socio        INT             NOT NULL,

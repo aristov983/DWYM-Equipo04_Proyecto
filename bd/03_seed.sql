@@ -24,7 +24,7 @@ BEGIN;
 -- Vaciar datos previos sin tocar la estructura.
 TRUNCATE TABLE progresos_diarios, rutinas_asignadas, rutina_detalle, rutinas,
                ejercicio_musculo_secundario, ejercicios, metricas_socio,
-               novedades, pagos, membresias, planes, socios_info, usuarios
+               novedades, pagos, membresias, planes, usuarios
 RESTART IDENTITY CASCADE;
 
 -- ---------------------------------------------------------------------
@@ -48,10 +48,13 @@ INSERT INTO usuarios (email, telefono, password_hash, nombre, apellido, rol, est
 ('joaquin.mendez@mail.com',  '099300307', crypt('Gimnasio2026!', gen_salt('bf')), 'Joaquin',  'Mendez',    'socio',         'inactivo', '2026-02-20');
 
 -- ---------------------------------------------------------------------
--- 2. SOCIOS_INFO  (perfil deportivo, 1:1 con usuarios)
+-- 2. PERFIL DEPORTIVO DE LOS SOCIOS  (columnas unificadas en usuarios)
 -- ---------------------------------------------------------------------
-INSERT INTO socios_info (id_usuario, fecha_nacimiento, altura_cm, objetivo, observaciones)
-SELECT u.id_usuario, d.fecha_nacimiento, d.altura_cm, d.objetivo, d.observaciones
+UPDATE usuarios u
+SET fecha_nacimiento = d.fecha_nacimiento,
+    altura_cm         = d.altura_cm,
+    objetivo          = d.objetivo,
+    observaciones     = d.observaciones
 FROM (VALUES
     ('candela@mail.com',         DATE '2004-06-12', 165.0, 'Tonificar y ganar fuerza',   'Sin observaciones.'),
     ('martin.perez@mail.com',    DATE '1996-01-30', 181.5, 'Ganar masa muscular',        'Molestia previa en hombro derecho: evitar press militar con barra.'),
@@ -62,7 +65,7 @@ FROM (VALUES
     ('camila.rios@mail.com',     DATE '2001-07-25', 168.0, 'Preparacion para 10K',       NULL),
     ('joaquin.mendez@mail.com',  DATE '1997-12-01', 183.0, 'Ganar masa muscular',        'Suspendio la actividad en junio.')
 ) AS d(email, fecha_nacimiento, altura_cm, objetivo, observaciones)
-JOIN usuarios u ON u.email = d.email;
+WHERE u.email = d.email;
 
 -- ---------------------------------------------------------------------
 -- 3. PLANES  (HU09)
@@ -328,7 +331,7 @@ COMMIT;
 -- Resumen de la carga
 -- ---------------------------------------------------------------------
 SELECT 'usuarios'          AS tabla, count(*) FROM usuarios
-UNION ALL SELECT 'socios_info',                  count(*) FROM socios_info
+UNION ALL SELECT 'usuarios con perfil deportivo', count(*) FROM usuarios WHERE fecha_nacimiento IS NOT NULL
 UNION ALL SELECT 'planes',                       count(*) FROM planes
 UNION ALL SELECT 'membresias',                   count(*) FROM membresias
 UNION ALL SELECT 'pagos',                        count(*) FROM pagos
