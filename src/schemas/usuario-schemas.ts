@@ -1,6 +1,5 @@
 import { Type } from "@sinclair/typebox";
 import type { Static } from "@sinclair/typebox";
-import { kMaxLength } from "node:buffer";
 
 const RolUsuario = Type.Union([
   Type.Literal("administrador"),
@@ -14,14 +13,31 @@ const EstadoUsuario = Type.Union([
 ]);
 
 export const UsuarioTypeSchema = Type.Object({
-  id_usuario: Type.Integer(),
   email: Type.String({ minLength: 1, maxLength: 120 }),
   telefono: Type.String({ maxLength: 30 }),
   nombre: Type.String({ maxLength: 60 }),
   apellido: Type.String({ maxLength: 60 }),
   rol: RolUsuario,
   estado: EstadoUsuario,
+  fecha_nacimiento: Type.String({ maxLength: 11 }),
   fecha_alta: Type.String({ maxLength: 11 }),
+});
+
+export const SocioGetSchema = Type.Object({
+  id_usuario: Type.Number(),
+  nombre: Type.String({ minLength: 1, maxLength: 60 }),
+  apellido: Type.String({ minLength: 1, maxLength: 60 }),
+  email: Type.String({ format: "email", maxLength: 120 }),
+  telefono: Type.String({ maxLength: 30 }),
+  estado: Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
+  fecha_alta: Type.String({ maxLength: 11 }),
+
+  info_deportiva: Type.Object({
+    fecha_nacimiento: Type.String({ format: "date" }),
+    altura_cm: Type.Number({ minimum: 60, maximum: 260 }),
+    objetivo: Type.String({ maxLength: 120 }),
+    observaciones: Type.String(),
+  }),
 });
 
 export const UsuarioAuthSchema = Type.Object(
@@ -107,4 +123,5 @@ export const SocioPatchSchema = Type.Object(
 );
 
 export type Usuario = Static<typeof UsuarioTypeSchema>;
+export type Socio = Static<typeof SocioGetSchema>;
 export type PatchSocioBody = Static<typeof SocioPatchSchema>;
