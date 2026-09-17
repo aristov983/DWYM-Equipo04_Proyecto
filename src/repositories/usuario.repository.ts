@@ -1,7 +1,11 @@
 import { BadCredentials } from "../errors/authErrors.ts";
 import { NotFound } from "../errors/usuariosErrors.ts";
 import { myPool } from "../plugins/db.ts";
-import type { PatchSocioBody, Usuario } from "../schemas/usuario-schemas.ts";
+import type {
+  PatchSocioBody,
+  Socio,
+  Usuario,
+} from "../schemas/usuario-schemas.ts";
 
 export class UsuarioRepository {
   async auth(email: string, password: string): Promise<Usuario> {
@@ -23,8 +27,32 @@ export class UsuarioRepository {
     throw new Error("Not implemented");
   }
 
-  async getById(id: number): Promise<Usuario> {
-    throw new Error("Not implemented");
+  async getById(id: string): Promise<Socio> {
+    const socioConsulta = `SELECT id_usuario, email, telefono, nombre, apellido, estado, fecha_nacimiento, altura_cm, objetivo, observaciones, fecha_alta FROM public.usuarios WHERE id_usuario = $1 AND rol='socio'`;
+
+    const resUsuario = await myPool.query(socioConsulta, [id]);
+
+    if (resUsuario.rowCount === 0) {
+      throw new NotFound("");
+    }
+
+    const u = resUsuario.rows[0];
+
+    return {
+      id_usuario: u.id_usuario,
+      nombre: u.nombre,
+      apellido: u.apellido,
+      email: u.email,
+      telefono: u.telefono,
+      estado: u.estado,
+      fecha_alta: u.fecha_alta,
+      info_deportiva: {
+        fecha_nacimiento: u.fecha_nacimiento,
+        altura_cm: u.altura_cm,
+        objetivo: u.objetivo,
+        observaciones: u.observaciones,
+      },
+    };
   }
 
   async getOneBy(data: Partial<Usuario>): Promise<Usuario> {

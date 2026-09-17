@@ -2,13 +2,38 @@ import {
   Type,
   type FastifyPluginAsyncTypebox,
 } from "@fastify/type-provider-typebox";
-import { SocioPatchSchema } from "../../schemas/usuario-schemas.ts";
+import {
+  SocioGetSchema,
+  SocioPatchSchema,
+} from "../../schemas/usuario-schemas.ts";
 import { usuarioRepository } from "../../repositories/usuario.repository.ts";
 
 const usuariosRoutes: FastifyPluginAsyncTypebox = async (
   fastify,
   opts,
 ): Promise<void> => {
+  fastify.get(
+    "/socios/:id_socio",
+    {
+      schema: {
+        summary: "Ver los datos de un socio",
+        description:
+          "Visualiza los datos de un socio, requiere ser entrenador o administrador.",
+        tags: ["Usuarios"],
+        params: Type.Object({ id_socio: Type.String() }),
+        response: { 200: SocioGetSchema },
+        security: [{ bearerAuth: [] }],
+      },
+      onRequest: [fastify.isTrainerOrAdmin],
+    },
+    async (request, reply) => {
+      const datosUsuario = await usuarioRepository.getById(
+        request.params.id_socio,
+      );
+
+      return reply.status(200).send(datosUsuario);
+    },
+  );
   fastify.patch(
     "/socios/:id_socio",
     {
