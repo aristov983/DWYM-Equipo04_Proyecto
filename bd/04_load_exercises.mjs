@@ -19,6 +19,8 @@
  *
  *   3) Ejecutar:
  *          node bd/04_load_exercises.mjs --file ../exercises-dataset/data/exercises.json
+ *      Si el primer comando no funciona dejamos este auxiliar:
+ *          node bd/04_load_exercises.mjs --file exercises-dataset\data\exercises.json
  *
  *      Tambien se puede bajar el JSON directamente:
  *          node bd/04_load_exercises.mjs --url

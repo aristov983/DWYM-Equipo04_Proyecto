@@ -2,6 +2,7 @@ import fp from "fastify-plugin";
 import jwt, { type FastifyJwtNamespace } from "@fastify/jwt";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { Usuario } from "../schemas/usuario-schemas.ts";
+import { ForbiddenError } from "../errors/authErrors.ts";
 
 /**
  * JSON Web Token (JWT) es un estándar abierto para transmitir información de forma segura entre cliente y servidor como un objeto JSON firmado digitalmente.
@@ -27,13 +28,21 @@ export default fp(async (fastify) => {
     },
   );
 
-  //fastify.decarate(...)
+  fastify.decorate(
+    "checkIsAdmin",
+    async function (req: FastifyRequest, rep: FastifyReply) {
+      await req.jwtVerify();
+      if (!req.user.rol.includes("administrador")) {
+        throw new ForbiddenError("");
+      }
+    },
+  );
 });
 
 declare module "fastify" {
   interface FastifyInstance extends FastifyJwtNamespace<{}> {
-    authenticate(request: any, reply: any): void; //NECESARIO PARA PODER AGREGAR EL HOOK
-    //nombre_de_tu_decrador(...)
+    authenticate(request: any, reply: any): void;
+    checkIsAdmin(request: any, reply: any): void;
   }
 }
 

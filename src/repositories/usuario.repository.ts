@@ -1,6 +1,7 @@
 import { BadCredentials } from "../errors/authErrors.ts";
+import { NotFound } from "../errors/usuariosErrors.ts";
 import { myPool } from "../plugins/db.ts";
-import type { Usuario } from "../schemas/usuario-schemas.ts";
+import type { PatchSocioBody, Usuario } from "../schemas/usuario-schemas.ts";
 
 export class UsuarioRepository {
   async auth(email: string, password: string): Promise<Usuario> {
@@ -38,8 +39,64 @@ export class UsuarioRepository {
     throw new Error("Not implemented");
   }
 
-  async update(id: string, data: Partial<Usuario>): Promise<Usuario> {
-    throw new Error("Not implemented");
+  async update(
+    id: string,
+    data: Partial<PatchSocioBody>,
+  ): Promise<PatchSocioBody> {
+    const userConsulta = `UPDATE public.usuarios SET 
+      nombre           = COALESCE($1, nombre), 
+      apellido         = COALESCE($2, apellido), 
+      email            = COALESCE($3, email), 
+      telefono         = COALESCE($4, telefono), 
+      estado           = COALESCE($5, estado),
+      fecha_nacimiento = COALESCE($6, fecha_nacimiento),
+      altura_cm        = COALESCE($7, altura_cm),
+      objetivo         = COALESCE($8, objetivo),
+      observaciones    = COALESCE($9, observaciones)
+      WHERE id_usuario = $10 AND rol = 'socio'
+      RETURNING 
+      nombre, 
+      apellido, 
+      email, 
+      telefono, 
+      estado,
+      TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento, 
+      altura_cm::float AS altura_cm, 
+      objetivo, 
+      observaciones;`;
+
+    const resUsuarios = await myPool.query(userConsulta, [
+      data.nombre ?? null,
+      data.apellido ?? null,
+      data.email ?? null,
+      data.telefono ?? null,
+      data.estado ?? null,
+      data.info_deportiva?.fecha_nacimiento ?? null,
+      data.info_deportiva?.altura_cm ?? null,
+      data.info_deportiva?.objetivo ?? null,
+      data.info_deportiva?.observaciones ?? null,
+      id,
+    ]);
+
+    if (resUsuarios.rowCount === 0) {
+      throw new NotFound("");
+    }
+
+    const u = resUsuarios.rows[0];
+
+    return {
+      nombre: u.nombre,
+      apellido: u.apellido,
+      email: u.email,
+      telefono: u.telefono,
+      estado: u.estado,
+      info_deportiva: {
+        fecha_nacimiento: u.fecha_nacimiento,
+        altura_cm: u.altura_cm,
+        objetivo: u.objetivo,
+        observaciones: u.observaciones,
+      },
+    };
   }
 
   async erase(id: number): Promise<void> {
