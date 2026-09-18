@@ -2,6 +2,7 @@ import { Type } from "@sinclair/typebox";
 import type { Static } from "@sinclair/typebox";
 import { FECHA_NACIMIENTO_FORMAT } from "./validators/fecha-nacimiento.ts";
 
+
 const RolUsuario = Type.Union([
 	Type.Literal("administrador"),
 	Type.Literal("entrenador"),
@@ -12,6 +13,8 @@ const EstadoUsuario = Type.Union([
 	Type.Literal("activo"),
 	Type.Literal("inactivo"),
 ]);
+
+//Esquemas para usuario
 
 export const UsuarioTypeSchema = Type.Object({
 	email: Type.String({ minLength: 1, maxLength: 120 }),
@@ -24,22 +27,6 @@ export const UsuarioTypeSchema = Type.Object({
 	fecha_alta: Type.String({ maxLength: 11 }),
 });
 
-export const SocioGetSchema = Type.Object({
-	id_usuario: Type.Number(),
-	nombre: Type.String({ minLength: 1, maxLength: 60 }),
-	apellido: Type.String({ minLength: 1, maxLength: 60 }),
-	email: Type.String({ format: "email", maxLength: 120 }),
-	telefono: Type.String({ maxLength: 30 }),
-	estado: Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
-	fecha_alta: Type.String({ maxLength: 11 }),
-
-	info_deportiva: Type.Object({
-		fecha_nacimiento: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
-		altura_cm: Type.Number({ minimum: 60, maximum: 260 }),
-		objetivo: Type.String({ maxLength: 120 }),
-		observaciones: Type.String(),
-	}),
-});
 
 export const UsuarioAuthSchema = Type.Object(
 	{
@@ -68,6 +55,8 @@ export const UsuarioAuthSchema = Type.Object(
 	},
 );
 
+//Esquemas para socios
+
 export const SocioCreateSchema = Type.Object({
 	email: Type.String({ format: "email", maxLength: 120 }),
 
@@ -92,6 +81,23 @@ export const SocioCreateSchema = Type.Object({
 			observaciones: Type.Optional(Type.String()),
 		}),
 	),
+});
+
+export const SocioGetSchema = Type.Object({
+	id_usuario: Type.Number(),
+	nombre: Type.String({ minLength: 1, maxLength: 60 }),
+	apellido: Type.String({ minLength: 1, maxLength: 60 }),
+	email: Type.String({ format: "email", maxLength: 120 }),
+	telefono: Type.String({ maxLength: 30 }),
+	estado: Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
+	fecha_alta: Type.String({ maxLength: 11 }),
+
+	info_deportiva: Type.Object({
+		fecha_nacimiento: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+		altura_cm: Type.Number({ minimum: 60, maximum: 260 }),
+		objetivo: Type.String({ maxLength: 120 }),
+		observaciones: Type.String(),
+	}),
 });
 
 export const SocioPatchSchema = Type.Object(
@@ -151,6 +157,19 @@ export const SocioPatchSchema = Type.Object(
 	},
 );
 
+export const SocioBajaSchema = Type.Object(
+  {
+    id_usuario: Type.Integer(),
+    nombre: Type.String(),
+    apellido: Type.String(),
+    estado: EstadoUsuario,
+    membresia_cancelada: Type.Boolean(),
+  }
+);
+
+
+//Esquemas para entrenadores
+
 export const EntrenadorCreateSchema = Type.Object({
 	email: Type.String({ format: "email", maxLength: 120 }),
 
@@ -181,9 +200,16 @@ export const EntrenadorResponseSchema = Type.Object({
 	fecha_alta: Type.String({ maxLength: 11 }),
 });
 
+
+//Tipo usuario
 export type Usuario = Static<typeof UsuarioTypeSchema>;
+
+//Tipos para socios
 export type Socio = Static<typeof SocioGetSchema>;
 export type PatchSocioBody = Static<typeof SocioPatchSchema>;
 export type SocioCreateBody = Static<typeof SocioCreateSchema>;
+export type SocioBaja = Static<typeof SocioBajaSchema>;
+
+//Tipos para entrenadores
 export type EntrenadorCreateBody = Static<typeof EntrenadorCreateSchema>;
 export type Entrenador = Static<typeof EntrenadorResponseSchema>;
