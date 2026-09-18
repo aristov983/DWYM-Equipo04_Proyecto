@@ -200,6 +200,12 @@ export const EntrenadorResponseSchema = Type.Object({
 	fecha_alta: Type.String({ maxLength: 11 }),
 });
 
+export const EntrenadorBajaSchema = Type.Object({
+  id_usuario: Type.Integer(),
+  nombre: Type.String(),
+  apellido: Type.String(),
+  estado: EstadoUsuario,
+});
 
 //Tipo usuario
 export type Usuario = Static<typeof UsuarioTypeSchema>;
@@ -213,3 +219,4 @@ export type SocioBaja = Static<typeof SocioBajaSchema>;
 //Tipos para entrenadores
 export type EntrenadorCreateBody = Static<typeof EntrenadorCreateSchema>;
 export type Entrenador = Static<typeof EntrenadorResponseSchema>;
+export type EntrenadorBaja = Static<typeof EntrenadorBajaSchema>;
