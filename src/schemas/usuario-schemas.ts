@@ -2,7 +2,6 @@ import { Type } from "@sinclair/typebox";
 import type { Static } from "@sinclair/typebox";
 import { FECHA_NACIMIENTO_FORMAT } from "./validators/fecha-nacimiento.ts";
 
-
 const RolUsuario = Type.Union([
 	Type.Literal("administrador"),
 	Type.Literal("entrenador"),
@@ -17,6 +16,7 @@ const EstadoUsuario = Type.Union([
 //Esquemas para usuario
 
 export const UsuarioTypeSchema = Type.Object({
+	id_usuario: Type.Integer(),
 	email: Type.String({ minLength: 1, maxLength: 120 }),
 	telefono: Type.String({ maxLength: 30 }),
 	nombre: Type.String({ maxLength: 60 }),
@@ -26,7 +26,6 @@ export const UsuarioTypeSchema = Type.Object({
 	fecha_nacimiento: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
 	fecha_alta: Type.String({ maxLength: 11 }),
 });
-
 
 export const UsuarioAuthSchema = Type.Object(
 	{
@@ -157,16 +156,44 @@ export const SocioPatchSchema = Type.Object(
 	},
 );
 
-export const SocioBajaSchema = Type.Object(
-  {
-    id_usuario: Type.Integer(),
-    nombre: Type.String(),
-    apellido: Type.String(),
-    estado: EstadoUsuario,
-    membresia_cancelada: Type.Boolean(),
-  }
-);
+export const SocioEstadoSchema = Type.Object({
+	id_socio: Type.Integer(),
 
+	nombre: Type.String({ minLength: 1, maxLength: 60 }),
+
+	apellido: Type.String({ minLength: 1, maxLength: 60 }),
+
+	email: Type.String({ format: "email", maxLength: 120 }),
+
+	estado_usuario: Type.Union([
+		Type.Literal("activo"),
+		Type.Literal("inactivo"),
+	]),
+
+	plan: Type.Union([Type.String(), Type.Null()]),
+
+	id_membresia: Type.Union([Type.Integer(), Type.Null()]),
+
+	fecha_inicio: Type.Union([Type.String(), Type.Null()]),
+
+	fecha_vencimiento: Type.Union([Type.String(), Type.Null()]),
+
+	precio_acordado: Type.Union([Type.Number(), Type.Null()]),
+
+	total_pagado: Type.Number(),
+
+	saldo_pendiente: Type.Union([Type.Number(), Type.Null()]),
+
+	situacion: Type.Union([Type.Literal("Al dia"), Type.Literal("Moroso")]),
+});
+
+export const SocioBajaSchema = Type.Object({
+	id_usuario: Type.Integer(),
+	nombre: Type.String(),
+	apellido: Type.String(),
+	estado: EstadoUsuario,
+	membresia_cancelada: Type.Boolean(),
+});
 
 //Esquemas para entrenadores
 
@@ -201,10 +228,10 @@ export const EntrenadorResponseSchema = Type.Object({
 });
 
 export const EntrenadorBajaSchema = Type.Object({
-  id_usuario: Type.Integer(),
-  nombre: Type.String(),
-  apellido: Type.String(),
-  estado: EstadoUsuario,
+	id_usuario: Type.Integer(),
+	nombre: Type.String(),
+	apellido: Type.String(),
+	estado: EstadoUsuario,
 });
 
 //Tipo usuario
@@ -215,6 +242,7 @@ export type Socio = Static<typeof SocioGetSchema>;
 export type PatchSocioBody = Static<typeof SocioPatchSchema>;
 export type SocioCreateBody = Static<typeof SocioCreateSchema>;
 export type SocioBaja = Static<typeof SocioBajaSchema>;
+export type SocioEstado = Static<typeof SocioEstadoSchema>;
 
 //Tipos para entrenadores
 export type EntrenadorCreateBody = Static<typeof EntrenadorCreateSchema>;
