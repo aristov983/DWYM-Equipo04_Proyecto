@@ -1,0 +1,45 @@
+#Usar docker compose up. Ya levanta bd y servidor.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "1234"
+      POSTGRES_DB: gimnasio_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./bd/02_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./bd/03_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gimnasio_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  app:
+    image: node:22-alpine
+    working_dir: /app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: "1234"
+      PGDATABASE: gimnasio_db
+      PGPORT: 5432
+      DATABASE_URL: postgresql://postgres:1234@db:5432/gimnasio_db
+      FASTIFY_SECRET: MYSUPERSECRET
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - app_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run dev"
+
+volumes:
+  db_data:
+  app_node_modules:

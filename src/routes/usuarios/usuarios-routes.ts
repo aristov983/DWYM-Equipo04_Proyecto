@@ -22,7 +22,7 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
       schema: {
         summary: "Ver los datos de un socio",
         description:
-          "Visualiza los datos de un socio, requiere ser entrenador o administrador.",
+          "Visualiza los datos de un socio. Requiere ser entrenador o administrador.",
         tags: ["Usuarios"],
         params: Type.Object({ id_socio: Type.String() }),
         response: { 200: SocioGetSchema },
@@ -67,7 +67,7 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
       schema: {
         summary: "Modificar datos de un socio",
         description:
-          "Modifica los datos solamente de usuarios con rol socio, todas las propiedades del body son opcionales y requiere ser administrador",
+          "Modifica los datos solamente de usuarios con rol socio, todas las propiedades del body son opcionales. Requiere ser administrador",
         tags: ["Usuarios"],
         body: SocioPatchSchema,
         params: Type.Object({ id_socio: Type.String() }),
