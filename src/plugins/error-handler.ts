@@ -14,11 +14,23 @@ export default fp(async (fastify) => {
 		let message = err.message;
 		const errorCode = err.code || undefined;
 
+		//errores de JWT
 		if (err.code === "FST_JWT_NO_AUTHORIZATION_IN_HEADER") {
 			statusCode = 401;
 			message = "No está autenticado.";
 		}
 
+		if (err.code === "FST_JWT_AUTHORIZATION_TOKEN_EXPIRED") {
+			statusCode = 401;
+			message = "El token de autenticación ha expirado.";
+		}
+
+		if (err.code === "FST_JWT_AUTHORIZATION_TOKEN_INVALID") {
+			statusCode = 401;
+			message = "El token de autenticación no es válido.";
+		}
+
+		//restriccion UNIQUE de PostgreSQ
 		if (err.code === "23505") {
 			statusCode = 409;
 
