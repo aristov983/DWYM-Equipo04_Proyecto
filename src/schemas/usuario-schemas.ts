@@ -151,7 +151,39 @@ export const SocioPatchSchema = Type.Object(
 	},
 );
 
+export const EntrenadorCreateSchema = Type.Object({
+	email: Type.String({ format: "email", maxLength: 120 }),
+
+	telefono: Type.Optional(Type.String({ maxLength: 30 })),
+
+	password: Type.String({ minLength: 8 }),
+
+	nombre: Type.String({ minLength: 1, maxLength: 60 }),
+
+	apellido: Type.String({ minLength: 1, maxLength: 60 }),
+});
+
+export const EntrenadorResponseSchema = Type.Object({
+	id_usuario: Type.Integer(),
+
+	email: Type.String({ format: "email", maxLength: 120 }),
+
+	telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
+
+	nombre: Type.String({ minLength: 1, maxLength: 60 }),
+
+	apellido: Type.String({ minLength: 1, maxLength: 60 }),
+
+	rol: Type.Literal("entrenador"),
+
+	estado: Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
+
+	fecha_alta: Type.String({ maxLength: 11 }),
+});
+
 export type Usuario = Static<typeof UsuarioTypeSchema>;
 export type Socio = Static<typeof SocioGetSchema>;
 export type PatchSocioBody = Static<typeof SocioPatchSchema>;
 export type SocioCreateBody = Static<typeof SocioCreateSchema>;
+export type EntrenadorCreateBody = Static<typeof EntrenadorCreateSchema>;
+export type Entrenador = Static<typeof EntrenadorResponseSchema>;
