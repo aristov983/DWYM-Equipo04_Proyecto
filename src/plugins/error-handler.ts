@@ -1,0 +1,49 @@
+import fp from "fastify-plugin";
+import http from "node:http";
+import type { FastifyError } from "fastify";
+
+type DatabaseError = FastifyError & {
+	constraint?: string;
+};
+
+export default fp(async (fastify) => {
+	fastify.setErrorHandler(async (error, request, reply) => {
+		const err = error as DatabaseError;
+
+		let statusCode = err.statusCode || 500;
+		let message = err.message;
+		const errorCode = err.code || undefined;
+
+		if (err.code === "23505") {
+			statusCode = 409;
+
+			switch (err.constraint) {
+				case "uq_usuarios_email":
+					message = "El email ya se encuentra en uso.";
+					break;
+
+				case "uq_usuarios_telefono":
+					message = "El teléfono ya se encuentra en uso.";
+					break;
+
+				default:
+					message = "El recurso ya se encuentra registrado.";
+					break;
+			}
+		}
+
+		if (statusCode >= 500) {
+			console.log("Error 500 lanzado:");
+			request.log.error(err);
+
+			message = http.STATUS_CODES[statusCode] || "Internal Server Error";
+		}
+
+		return reply.code(statusCode).send({
+			statusCode,
+			error: http.STATUS_CODES[statusCode] || "Unknown Error",
+			message,
+			...(errorCode && { code: errorCode }),
+		});
+	});
+});

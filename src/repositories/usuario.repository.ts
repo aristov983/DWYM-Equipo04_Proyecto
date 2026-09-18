@@ -6,6 +6,8 @@ import type {
 	Socio,
 	Usuario,
 	SocioCreateBody,
+	EntrenadorCreateBody,
+	Entrenador,
 } from "../schemas/usuario-schemas.ts";
 
 export class UsuarioRepository {
@@ -196,6 +198,48 @@ export class UsuarioRepository {
 
 	async erase(id: number): Promise<void> {
 		throw new Error("Not implemented");
+	}
+
+	async createEntrenador(data: EntrenadorCreateBody): Promise<Entrenador> {
+		const consulta = `
+			INSERT INTO public.usuarios (
+			email,
+			telefono,
+			password_hash,
+			nombre,
+			apellido,
+			rol,
+			estado
+			)
+			VALUES (
+			$1,
+			$2,
+			crypt($3, gen_salt('bf')),
+			$4,
+			$5,
+			'entrenador',
+			'activo'
+			)
+			RETURNING
+			id_usuario,
+			email,
+			telefono,
+			nombre,
+			apellido,
+			rol,
+			estado,
+			TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta;
+		`;
+
+		const res = await myPool.query(consulta, [
+			data.email,
+			data.telefono ?? null,
+			data.password,
+			data.nombre,
+			data.apellido,
+		]);
+
+		return res.rows[0];
 	}
 }
 

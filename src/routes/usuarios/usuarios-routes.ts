@@ -6,6 +6,8 @@ import {
 	SocioGetSchema,
 	SocioPatchSchema,
 	SocioCreateSchema,
+	EntrenadorCreateSchema,
+	EntrenadorResponseSchema,
 } from "../../schemas/usuario-schemas.ts";
 import { usuarioRepository } from "../../repositories/usuario.repository.ts";
 
@@ -80,6 +82,31 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
 			);
 
 			return reply.status(200).send(usuarioActualizado);
+		},
+	);
+
+	fastify.post(
+		"/entrenadores",
+		{
+			schema: {
+				summary: "Dar de alta un entrenador",
+				description:
+					"Permite a un administrador registrar un nuevo entrenador y habilitar su acceso al sistema.",
+				tags: ["Usuarios"],
+				body: EntrenadorCreateSchema,
+				response: {
+					201: EntrenadorResponseSchema,
+				},
+				security: [{ bearerAuth: [] }],
+			},
+
+			onRequest: [fastify.checkIsAdmin],
+		},
+
+		async (request, reply) => {
+			const entrenador = await usuarioRepository.createEntrenador(request.body);
+
+			return reply.status(201).send(entrenador);
 		},
 	);
 };
