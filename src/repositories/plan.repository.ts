@@ -59,6 +59,24 @@ export class PlanRepository {
 
     return true;
   }
+
+  async cancelarMembresia(id_socio: number): Promise<boolean> {
+    const consulta = `
+      UPDATE membresias 
+      SET estado = 'cancelada' 
+      WHERE id_socio = $1 AND estado = 'activa'
+      RETURNING id_membresia;
+    `;
+
+    const res = await myPool.query(consulta, [id_socio]);
+
+    // Si rowCount es 0, significa que el usuario no tenía ninguna membresía con estado 'activa'
+    if (res.rowCount === 0) {
+      throw new PlanNotFound("");
+    }
+
+    return true;
+  }
 }
 
 export const planRepository = new PlanRepository();

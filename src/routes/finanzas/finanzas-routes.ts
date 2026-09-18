@@ -9,6 +9,7 @@ import {
 } from "../../schemas/plan-schemas.ts";
 
 import { planRepository } from "../../repositories/plan.repository.ts";
+import { PlanNotFound } from "../../errors/planErrors.ts";
 
 const finanzasRoutes: FastifyPluginAsyncTypebox = async (
   fastify,
@@ -53,7 +54,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
           id_plan: Type.Integer({ description: "ID del plan a contratar" }),
         }),
         response: {
-          200: Type.Object({ message: Type.String() }),
+          201: Type.Object({ message: Type.String() }),
         },
         security: [{ bearerAuth: [] }],
       },
@@ -65,7 +66,36 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
         request.body.id_plan,
       );
 
-      return reply.status(200).send({ message: "Ok" });
+      return reply
+        .status(201)
+        .send({ message: "Membresía creada exitosamente" });
+    },
+  );
+
+  fastify.patch(
+    "/planes/:id_socio/cancelar",
+    {
+      schema: {
+        summary: "Cancelar la membresía activa de un socio.",
+        description:
+          "Busca la membresía actualmente activa del socio y cambia su estado a cancelada. Requiere ser administrador.",
+        tags: ["Planes"],
+        params: Type.Object({
+          id_socio: Type.Integer({ description: "ID del socio" }),
+        }),
+        response: {
+          200: Type.Object({ message: Type.String() }),
+        },
+        security: [{ bearerAuth: [] }],
+      },
+      onRequest: [fastify.checkIsAdmin],
+    },
+    async (request, reply) => {
+      await planRepository.cancelarMembresia(request.params.id_socio);
+
+      return reply
+        .status(200)
+        .send({ message: "Membresía cancelada exitosamente." });
     },
   );
 };
