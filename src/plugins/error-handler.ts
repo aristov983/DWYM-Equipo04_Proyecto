@@ -14,6 +14,11 @@ export default fp(async (fastify) => {
 		let message = err.message;
 		const errorCode = err.code || undefined;
 
+		if (err.code === "FST_JWT_NO_AUTHORIZATION_IN_HEADER") {
+			statusCode = 401;
+			message = "No está autenticado.";
+		}
+
 		if (err.code === "23505") {
 			statusCode = 409;
 
@@ -24,6 +29,10 @@ export default fp(async (fastify) => {
 
 				case "uq_usuarios_telefono":
 					message = "El teléfono ya se encuentra en uso.";
+					break;
+
+				case "uq_planes_nombre":
+					message = "El nombre del plan ya se encuentra en uso.";
 					break;
 
 				default:
