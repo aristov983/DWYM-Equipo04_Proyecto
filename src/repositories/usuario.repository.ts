@@ -9,6 +9,7 @@ import type {
   SocioCreateBody,
   EntrenadorCreateBody,
   Entrenador,
+  EntrenadorBaja,
 } from "../schemas/usuario-schemas.ts";
 
 export class UsuarioRepository {
@@ -243,13 +244,13 @@ export class UsuarioRepository {
     return res.rows[0];
   }
 
-  async darDeBaja(id: string): Promise<SocioBaja> {
+  async darDeBajaSocio(id: string): Promise<SocioBaja> {
     const client = await myPool.connect();
 
     try {
       await client.query("BEGIN");
 
-	  //Primero damos de baja al usuario
+      //Primero damos de baja al usuario
       const resUsuario = await client.query(
         `UPDATE public.usuarios
             SET estado = 'inactivo'
@@ -262,7 +263,7 @@ export class UsuarioRepository {
         throw new NotFound("");
       }
 
-	  //Despues cancelamos la membresia activa
+      //Despues cancelamos la membresia activa
       const resMembresia = await client.query(
         `UPDATE public.membresias
             SET estado = 'cancelada'
@@ -283,11 +284,33 @@ export class UsuarioRepository {
         membresia_cancelada: (resMembresia.rowCount ?? 0) > 0,
       };
     } catch (error) {
-		await client.query("ROLLBACK");
-		throw error;
-	} finally {
-		client.release();
-	}
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async darDeBajaEntrenador(id: string): Promise<EntrenadorBaja> {
+    const consulta = `
+    UPDATE public.usuarios
+    SET estado = 'inactivo'
+    WHERE id_usuario = $1
+      AND rol = 'entrenador'
+    RETURNING
+      id_usuario,
+      nombre,
+      apellido,
+      estado;
+  `;
+
+    const res = await myPool.query(consulta, [id]);
+
+    if (res.rowCount === 0) {
+      throw new NotFound("");
+    }
+
+    return res.rows[0];
   }
 }
 

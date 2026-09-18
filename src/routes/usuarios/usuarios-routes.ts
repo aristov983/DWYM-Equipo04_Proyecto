@@ -9,6 +9,7 @@ import {
   SocioBajaSchema,
   EntrenadorCreateSchema,
   EntrenadorResponseSchema,
+  EntrenadorBajaSchema,
 } from "../../schemas/usuario-schemas.ts";
 import { usuarioRepository } from "../../repositories/usuario.repository.ts";
 
@@ -16,6 +17,9 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
   fastify,
   opts,
 ): Promise<void> => {
+  //Rutas usuarios/socios
+
+  //VER DATOS DE UN SOCIO
   fastify.get(
     "/socios/:id_socio",
     {
@@ -38,7 +42,8 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
       return reply.status(200).send(datosUsuario);
     },
   );
-
+  
+  //ALTA A SOCIO
   fastify.post(
     "/socios",
     {
@@ -61,6 +66,7 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
     },
   );
 
+  //MODIFICAR DATOS DE UN SOCIO
   fastify.patch(
     "/socios/:id_socio",
     {
@@ -86,6 +92,33 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
     },
   );
 
+  //BAJA A SOCIO
+  fastify.delete(
+    "/socios/:id_socio",
+    {
+      schema: {
+        summary: "Dar de baja a un socio",
+        description:
+          "Da de baja a un usuario con rol socio: le retira el acceso al sistema y cancela su membresia activa para detener los cobros futuros. El historial del socio no se borra. Requiere ser administrador.",
+        tags: ["Usuarios"],
+        params: Type.Object({ id_socio: Type.String() }),
+        response: { 200: SocioBajaSchema },
+        security: [{ bearerAuth: [] }],
+      },
+      onRequest: [fastify.checkIsAdmin],
+    },
+    async (request, reply) => {
+      const socioDadoDeBaja = await usuarioRepository.darDeBajaSocio(
+        request.params.id_socio,
+      );
+
+      return reply.status(200).send(socioDadoDeBaja);
+    },
+  );
+
+  //Rutas usuarios/entrenadores
+
+  //ALTA A UN ENTRENADOR
   fastify.post(
     "/entrenadores",
     {
@@ -111,26 +144,31 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
     },
   );
 
+  //BAJA A UN ENTRENADOR
   fastify.delete(
-    "/socios/:id_socio",
+    "/entrenadores/:id_entrenador",
     {
       schema: {
-        summary: "Dar de baja a un socio",
+        summary: "Dar de baja a un entrenador",
         description:
-          "Da de baja a un usuario con rol socio: le retira el acceso al sistema y cancela su membresia activa para detener los cobros futuros. El historial del socio no se borra. Requiere ser administrador.",
+          "Da de baja a un entrenador, revocando su acceso al sistema. El historial del entrenador no se borra. Requiere ser administrador.",
         tags: ["Usuarios"],
-        params: Type.Object({ id_socio: Type.String() }),
-        response: { 200: SocioBajaSchema },
+        params: Type.Object({
+          id_entrenador: Type.String(),
+        }),
+        response: {
+          200: EntrenadorBajaSchema,
+        },
         security: [{ bearerAuth: [] }],
       },
       onRequest: [fastify.checkIsAdmin],
     },
     async (request, reply) => {
-      const socioDadoDeBaja = await usuarioRepository.darDeBaja(
-        request.params.id_socio,
+      const entrenadorDadoDeBaja = await usuarioRepository.darDeBajaEntrenador(
+        request.params.id_entrenador,
       );
 
-      return reply.status(200).send(socioDadoDeBaja);
+      return reply.status(200).send(entrenadorDadoDeBaja);
     },
   );
 };
