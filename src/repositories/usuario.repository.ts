@@ -44,23 +44,7 @@ export class UsuarioRepository {
       throw new NotFound("");
     }
 
-    const u = resUsuario.rows[0];
-
-    return {
-      id_usuario: u.id_usuario,
-      nombre: u.nombre,
-      apellido: u.apellido,
-      email: u.email,
-      telefono: u.telefono,
-      estado: u.estado,
-      fecha_alta: u.fecha_alta,
-      info_deportiva: {
-        fecha_nacimiento: u.fecha_nacimiento,
-        altura_cm: u.altura_cm,
-        objetivo: u.objetivo,
-        observaciones: u.observaciones,
-      },
-    };
+    return resUsuario.rows[0];
   }
 
   async getOneBy(data: Partial<Usuario>): Promise<Usuario> {

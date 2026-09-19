@@ -2,36 +2,36 @@ import { Type } from "@sinclair/typebox";
 import type { Static } from "@sinclair/typebox";
 
 export const PlanCreateSchema = Type.Object({
-	nombre: Type.String({
-		minLength: 1,
-		maxLength: 60,
-	}),
+  nombre: Type.String({
+    minLength: 1,
+    maxLength: 60,
+  }),
 
-	descripcion: Type.Optional(Type.String()),
+  descripcion: Type.Optional(Type.String()),
 
-	precio: Type.Number({
-		minimum: 0,
-	}),
+  precio: Type.Number({
+    minimum: 0,
+  }),
 
-	dias_duracion: Type.Integer({
-		minimum: 1,
-	}),
+  dias_duracion: Type.Integer({
+    minimum: 1,
+  }),
 
-	activo: Type.Optional(Type.Boolean()),
+  activo: Type.Optional(Type.Boolean()),
 });
 
 export const PlanResponseSchema = Type.Object({
-	id_plan: Type.Integer(),
+  id_plan: Type.Integer(),
 
-	nombre: Type.String(),
+  nombre: Type.String(),
 
-	descripcion: Type.Union([Type.String(), Type.Null()]),
+  descripcion: Type.Union([Type.String(), Type.Null()]),
 
-	precio: Type.Number(),
+  precio: Type.Number(),
 
-	dias_duracion: Type.Integer(),
+  dias_duracion: Type.Integer(),
 
-	activo: Type.Boolean(),
+  activo: Type.Boolean(),
 });
 
 export type PlanCreateBody = Static<typeof PlanCreateSchema>;
