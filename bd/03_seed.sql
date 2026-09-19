@@ -24,28 +24,35 @@ BEGIN;
 -- Vaciar datos previos sin tocar la estructura.
 TRUNCATE TABLE progresos_diarios, rutinas_asignadas, rutina_detalle, rutinas,
                ejercicio_musculo_secundario, ejercicios, metricas_socio,
-               novedades, pagos, membresias, planes, usuarios
+               novedades, pagos, membresias, planes,
+               usuarios_credenciales, usuarios
 RESTART IDENTITY CASCADE;
 
 -- ---------------------------------------------------------------------
 -- 1. USUARIOS  (1 administrador, 2 entrenadores, 8 socios)
 -- ---------------------------------------------------------------------
-INSERT INTO usuarios (email, telefono, password_hash, nombre, apellido, rol, estado, fecha_alta) VALUES
+INSERT INTO usuarios (email, telefono, nombre, apellido, rol, estado, fecha_alta) VALUES
 -- Administrador ----------------------------------------------------------
-('admin@gimnasio.uy',        '099100100', crypt('Gimnasio2026!', gen_salt('bf')), 'Laura',    'Melnik',    'administrador', 'activo',   '2026-01-05'),
+('admin@gimnasio.uy',        '099100100', 'Laura',    'Melnik',    'administrador', 'activo',   '2026-01-05'),
 -- Entrenadores -----------------------------------------------------------
-('emmanuel@gimnasio.uy',     '099200200', crypt('Gimnasio2026!', gen_salt('bf')), 'Emmanuel', 'Aristov',   'entrenador',    'activo',   '2026-01-10'),
-('nicolas@gimnasio.uy',      '099200201', crypt('Gimnasio2026!', gen_salt('bf')), 'Nicolas',  'Diaz',      'entrenador',    'activo',   '2026-01-10'),
+('emmanuel@gimnasio.uy',     '099200200', 'Emmanuel', 'Aristov',   'entrenador',    'activo',   '2026-01-10'),
+('nicolas@gimnasio.uy',      '099200201', 'Nicolas',  'Diaz',      'entrenador',    'activo',   '2026-01-10'),
 -- Socios -----------------------------------------------------------------
-('candela@mail.com',         '099300300', crypt('Gimnasio2026!', gen_salt('bf')), 'Candela',  'Carbone',   'socio',         'activo',   '2026-02-01'),
-('martin.perez@mail.com',    '099300301', crypt('Gimnasio2026!', gen_salt('bf')), 'Martin',   'Perez',     'socio',         'activo',   '2026-02-03'),
-('sofia.rodriguez@mail.com', '099300302', crypt('Gimnasio2026!', gen_salt('bf')), 'Sofia',    'Rodriguez', 'socio',         'activo',   '2026-02-11'),
-('lucas.fernandez@mail.com', '099300303', crypt('Gimnasio2026!', gen_salt('bf')), 'Lucas',    'Fernandez', 'socio',         'activo',   '2026-03-02'),
-('valentina.gomez@mail.com', '099300304', crypt('Gimnasio2026!', gen_salt('bf')), 'Valentina','Gomez',     'socio',         'activo',   '2026-03-15'),
-('diego.silva@mail.com',     '099300305', crypt('Gimnasio2026!', gen_salt('bf')), 'Diego',    'Silva',     'socio',         'activo',   '2026-04-01'),
-('camila.rios@mail.com',     '099300306', crypt('Gimnasio2026!', gen_salt('bf')), 'Camila',   'Rios',      'socio',         'activo',   '2026-05-20'),
+('candela@mail.com',         '099300300', 'Candela',  'Carbone',   'socio',         'activo',   '2026-02-01'),
+('martin.perez@mail.com',    '099300301', 'Martin',   'Perez',     'socio',         'activo',   '2026-02-03'),
+('sofia.rodriguez@mail.com', '099300302', 'Sofia',    'Rodriguez', 'socio',         'activo',   '2026-02-11'),
+('lucas.fernandez@mail.com', '099300303', 'Lucas',    'Fernandez', 'socio',         'activo',   '2026-03-02'),
+('valentina.gomez@mail.com', '099300304', 'Valentina','Gomez',     'socio',         'activo',   '2026-03-15'),
+('diego.silva@mail.com',     '099300305', 'Diego',    'Silva',     'socio',         'activo',   '2026-04-01'),
+('camila.rios@mail.com',     '099300306', 'Camila',   'Rios',      'socio',         'activo',   '2026-05-20'),
 -- Socio dado de baja (baja logica, HU05) ---------------------------------
-('joaquin.mendez@mail.com',  '099300307', crypt('Gimnasio2026!', gen_salt('bf')), 'Joaquin',  'Mendez',    'socio',         'inactivo', '2026-02-20');
+('joaquin.mendez@mail.com',  '099300307', 'Joaquin',  'Mendez',    'socio',         'inactivo', '2026-02-20');
+
+-- Credenciales: password_hash vive en su propia tabla (1 a 1 con usuarios).
+-- Todas las contrasenas de prueba son "Gimnasio2026!" hasheadas con bcrypt.
+INSERT INTO usuarios_credenciales (id_usuario, password_hash)
+SELECT id_usuario, crypt('Gimnasio2026!', gen_salt('bf'))
+FROM usuarios;
 
 -- ---------------------------------------------------------------------
 -- 2. PERFIL DEPORTIVO DE LOS SOCIOS  (columnas unificadas en usuarios)

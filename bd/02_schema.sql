@@ -29,6 +29,7 @@ DROP TABLE IF EXISTS novedades                      CASCADE;
 DROP TABLE IF EXISTS pagos                          CASCADE;
 DROP TABLE IF EXISTS membresias                     CASCADE;
 DROP TABLE IF EXISTS planes                         CASCADE;
+DROP TABLE IF EXISTS usuarios_credenciales           CASCADE;
 DROP TABLE IF EXISTS usuarios                       CASCADE;
 
 DROP FUNCTION IF EXISTS fn_validar_rol()            CASCADE;
@@ -62,7 +63,6 @@ CREATE TABLE usuarios (
     id_usuario          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     email               VARCHAR(120)    NOT NULL,
     telefono            VARCHAR(30),
-    password_hash       VARCHAR(255)    NOT NULL,
     nombre              VARCHAR(60)     NOT NULL,
     apellido            VARCHAR(60)     NOT NULL,
     rol                 rol_usuario     NOT NULL,
@@ -92,6 +92,19 @@ COMMENT ON COLUMN usuarios.observaciones    IS 'Perfil deportivo del socio: nota
 
 CREATE INDEX ix_usuarios_rol_estado ON usuarios (rol, estado);
 CREATE INDEX ix_usuarios_apellido   ON usuarios (lower(apellido), lower(nombre));
+
+-- USUARIOS_CREDENCIALES: password_hash separado de usuarios (1 a 1),
+-- para aislar el dato sensible de autenticacion del resto del perfil
+-- (menor superficie de exposicion en SELECT * / joins / backups parciales).
+CREATE TABLE usuarios_credenciales (
+    id_usuario      INT             PRIMARY KEY,
+    password_hash   VARCHAR(255)    NOT NULL,
+
+    CONSTRAINT fk_credenciales_usuario
+        FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario) ON DELETE CASCADE
+);
+
+COMMENT ON TABLE usuarios_credenciales IS 'Password hash de cada usuario, separado de usuarios (HU01). Relacion 1 a 1: id_usuario es PK y FK a la vez.';
 
 -- Funcion generica para validar que una FK apunte a un usuario con el rol
 -- correcto (por ejemplo, que id_entrenador sea realmente un entrenador).
