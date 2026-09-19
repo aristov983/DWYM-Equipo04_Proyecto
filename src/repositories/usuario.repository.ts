@@ -232,50 +232,35 @@ export class UsuarioRepository {
   }
 
   async darDeBajaSocio(id: string): Promise<SocioBaja> {
-    const client = await myPool.connect();
+    const consulta = `
+    WITH usuario_actualizado AS (
+      UPDATE public.usuarios
+      SET estado = 'inactivo'
+      WHERE id_usuario = $1 AND rol = 'socio'
+      RETURNING id_usuario, nombre, apellido, estado
+    ),
+    membresia_actualizada AS (
+      UPDATE public.membresias
+      SET estado = 'cancelada'
+      WHERE id_socio = $1 AND estado = 'activa'
+      RETURNING id_membresia
+    )
+    SELECT 
+      u.id_usuario,
+      u.nombre,
+      u.apellido,
+      u.estado,
+      (EXISTS (SELECT 1 FROM membresia_actualizada)) AS membresia_cancelada
+    FROM usuario_actualizado u;
+  `;
 
-    try {
-      await client.query("BEGIN");
+    const res = await myPool.query(consulta, [id]);
 
-      //Primero damos de baja al usuario
-      const resUsuario = await client.query(
-        `UPDATE public.usuarios
-            SET estado = 'inactivo'
-          WHERE id_usuario = $1 AND rol = 'socio'
-          RETURNING id_usuario, nombre, apellido, estado`,
-        [id],
-      );
-
-      if (resUsuario.rowCount === 0) {
-        throw new NotFound("");
-      }
-
-      //Despues cancelamos la membresia activa
-      const resMembresia = await client.query(
-        `UPDATE public.membresias
-            SET estado = 'cancelada'
-          WHERE id_socio = $1 AND estado = 'activa'
-          RETURNING id_membresia`,
-        [id],
-      );
-
-      await client.query("COMMIT");
-
-      const u = resUsuario.rows[0];
-
-      return {
-        id_usuario: u.id_usuario,
-        nombre: u.nombre,
-        apellido: u.apellido,
-        estado: u.estado,
-        membresia_cancelada: (resMembresia.rowCount ?? 0) > 0,
-      };
-    } catch (error) {
-      await client.query("ROLLBACK");
-      throw error;
-    } finally {
-      client.release();
+    if (res.rowCount === 0) {
+      throw new NotFound("");
     }
+
+    return res.rows[0];
   }
 
   async darDeBajaEntrenador(id: string): Promise<EntrenadorBaja> {
