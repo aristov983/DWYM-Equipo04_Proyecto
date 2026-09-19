@@ -107,22 +107,8 @@ export class UsuarioRepository {
       data.info_deportiva?.objetivo ?? null,
       data.info_deportiva?.observaciones ?? null,
     ]);
-    const u = res.rows[0];
-    return {
-      id_usuario: u.id_usuario,
-      nombre: u.nombre,
-      apellido: u.apellido,
-      email: u.email,
-      telefono: u.telefono,
-      estado: u.estado,
-      fecha_alta: u.fecha_alta,
-      info_deportiva: {
-        fecha_nacimiento: u.fecha_nacimiento,
-        altura_cm: u.altura_cm,
-        objetivo: u.objetivo,
-        observaciones: u.observaciones,
-      },
-    };
+
+    return res.rows[0];
   }
 
   async update(
@@ -157,10 +143,10 @@ export class UsuarioRepository {
       data.email ?? null,
       data.telefono ?? null,
       data.estado ?? null,
-      data.info_deportiva?.fecha_nacimiento ?? null,
-      data.info_deportiva?.altura_cm ?? null,
-      data.info_deportiva?.objetivo ?? null,
-      data.info_deportiva?.observaciones ?? null,
+      data.fecha_nacimiento ?? null,
+      data.altura_cm ?? null,
+      data.objetivo ?? null,
+      data.observaciones ?? null,
       id,
     ]);
 
@@ -168,21 +154,7 @@ export class UsuarioRepository {
       throw new NotFound("");
     }
 
-    const u = resUsuarios.rows[0];
-
-    return {
-      nombre: u.nombre,
-      apellido: u.apellido,
-      email: u.email,
-      telefono: u.telefono,
-      estado: u.estado,
-      info_deportiva: {
-        fecha_nacimiento: u.fecha_nacimiento,
-        altura_cm: u.altura_cm,
-        objetivo: u.objetivo,
-        observaciones: u.observaciones,
-      },
-    };
+    return resUsuarios.rows[0];
   }
 
   async erase(id: number): Promise<void> {

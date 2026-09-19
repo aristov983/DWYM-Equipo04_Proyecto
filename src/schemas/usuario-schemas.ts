@@ -105,17 +105,12 @@ export const SocioPatchSchema = Type.Object(
     estado: Type.Optional(
       Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
     ),
-
-    info_deportiva: Type.Optional(
-      Type.Object({
-        fecha_nacimiento: Type.Optional(
-          Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
-        ),
-        altura_cm: Type.Optional(Type.Number({ minimum: 60, maximum: 260 })),
-        objetivo: Type.Optional(Type.String({ maxLength: 120 })),
-        observaciones: Type.Optional(Type.String()),
-      }),
+    fecha_nacimiento: Type.Optional(
+      Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
     ),
+    altura_cm: Type.Optional(Type.Number({ minimum: 60, maximum: 260 })),
+    objetivo: Type.Optional(Type.String({ maxLength: 120 })),
+    observaciones: Type.Optional(Type.String()),
   },
   {
     examples: [
@@ -126,21 +121,17 @@ export const SocioPatchSchema = Type.Object(
         email: "candela@mail.com",
         telefono: "099300300",
         estado: "activo",
-        info_deportiva: {
-          fecha_nacimiento: "2004-06-12",
-          altura_cm: 165.5,
-          objetivo: "Tonificar y ganar fuerza",
-          observaciones: "Sin lesiones previas.",
-        },
+        fecha_nacimiento: "2004-06-12",
+        altura_cm: 165.5,
+        objetivo: "Tonificar y ganar fuerza",
+        observaciones: "Sin lesiones previas.",
       },
       // 2. Actualizar únicamente la información deportiva
       {
-        info_deportiva: {
-          fecha_nacimiento: "1996-01-30",
-          altura_cm: 181.5,
-          objetivo: "Ganar masa muscular",
-          observaciones: "Evitar press militar por molestia en hombro.",
-        },
+        fecha_nacimiento: "1996-01-30",
+        altura_cm: 181.5,
+        objetivo: "Ganar masa muscular",
+        observaciones: "Evitar press militar por molestia en hombro.",
       },
       // 3. Actualizar datos personales sin modificar el estado
       {
