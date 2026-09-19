@@ -44,23 +44,7 @@ export class UsuarioRepository {
       throw new NotFound("");
     }
 
-    const u = resUsuario.rows[0];
-
-    return {
-      id_usuario: u.id_usuario,
-      nombre: u.nombre,
-      apellido: u.apellido,
-      email: u.email,
-      telefono: u.telefono,
-      estado: u.estado,
-      fecha_alta: u.fecha_alta,
-      info_deportiva: {
-        fecha_nacimiento: u.fecha_nacimiento,
-        altura_cm: u.altura_cm,
-        objetivo: u.objetivo,
-        observaciones: u.observaciones,
-      },
-    };
+    return resUsuario.rows[0];
   }
 
   async getOneBy(data: Partial<Usuario>): Promise<Usuario> {
@@ -123,22 +107,8 @@ export class UsuarioRepository {
       data.info_deportiva?.objetivo ?? null,
       data.info_deportiva?.observaciones ?? null,
     ]);
-    const u = res.rows[0];
-    return {
-      id_usuario: u.id_usuario,
-      nombre: u.nombre,
-      apellido: u.apellido,
-      email: u.email,
-      telefono: u.telefono,
-      estado: u.estado,
-      fecha_alta: u.fecha_alta,
-      info_deportiva: {
-        fecha_nacimiento: u.fecha_nacimiento,
-        altura_cm: u.altura_cm,
-        objetivo: u.objetivo,
-        observaciones: u.observaciones,
-      },
-    };
+
+    return res.rows[0];
   }
 
   async update(
@@ -173,10 +143,10 @@ export class UsuarioRepository {
       data.email ?? null,
       data.telefono ?? null,
       data.estado ?? null,
-      data.info_deportiva?.fecha_nacimiento ?? null,
-      data.info_deportiva?.altura_cm ?? null,
-      data.info_deportiva?.objetivo ?? null,
-      data.info_deportiva?.observaciones ?? null,
+      data.fecha_nacimiento ?? null,
+      data.altura_cm ?? null,
+      data.objetivo ?? null,
+      data.observaciones ?? null,
       id,
     ]);
 
@@ -184,21 +154,7 @@ export class UsuarioRepository {
       throw new NotFound("");
     }
 
-    const u = resUsuarios.rows[0];
-
-    return {
-      nombre: u.nombre,
-      apellido: u.apellido,
-      email: u.email,
-      telefono: u.telefono,
-      estado: u.estado,
-      info_deportiva: {
-        fecha_nacimiento: u.fecha_nacimiento,
-        altura_cm: u.altura_cm,
-        objetivo: u.objetivo,
-        observaciones: u.observaciones,
-      },
-    };
+    return resUsuarios.rows[0];
   }
 
   async erase(id: number): Promise<void> {
@@ -276,50 +232,35 @@ export class UsuarioRepository {
   }
 
   async darDeBajaSocio(id: string): Promise<SocioBaja> {
-    const client = await myPool.connect();
+    const consulta = `
+    WITH usuario_actualizado AS (
+      UPDATE public.usuarios
+      SET estado = 'inactivo'
+      WHERE id_usuario = $1 AND rol = 'socio'
+      RETURNING id_usuario, nombre, apellido, estado
+    ),
+    membresia_actualizada AS (
+      UPDATE public.membresias
+      SET estado = 'cancelada'
+      WHERE id_socio = $1 AND estado = 'activa'
+      RETURNING id_membresia
+    )
+    SELECT 
+      u.id_usuario,
+      u.nombre,
+      u.apellido,
+      u.estado,
+      (EXISTS (SELECT 1 FROM membresia_actualizada)) AS membresia_cancelada
+    FROM usuario_actualizado u;
+  `;
 
-    try {
-      await client.query("BEGIN");
+    const res = await myPool.query(consulta, [id]);
 
-      //Primero damos de baja al usuario
-      const resUsuario = await client.query(
-        `UPDATE public.usuarios
-            SET estado = 'inactivo'
-          WHERE id_usuario = $1 AND rol = 'socio'
-          RETURNING id_usuario, nombre, apellido, estado`,
-        [id],
-      );
-
-      if (resUsuario.rowCount === 0) {
-        throw new NotFound("");
-      }
-
-      //Despues cancelamos la membresia activa
-      const resMembresia = await client.query(
-        `UPDATE public.membresias
-            SET estado = 'cancelada'
-          WHERE id_socio = $1 AND estado = 'activa'
-          RETURNING id_membresia`,
-        [id],
-      );
-
-      await client.query("COMMIT");
-
-      const u = resUsuario.rows[0];
-
-      return {
-        id_usuario: u.id_usuario,
-        nombre: u.nombre,
-        apellido: u.apellido,
-        estado: u.estado,
-        membresia_cancelada: (resMembresia.rowCount ?? 0) > 0,
-      };
-    } catch (error) {
-      await client.query("ROLLBACK");
-      throw error;
-    } finally {
-      client.release();
+    if (res.rowCount === 0) {
+      throw new NotFound("");
     }
+
+    return res.rows[0];
   }
 
   async darDeBajaEntrenador(id: string): Promise<EntrenadorBaja> {
