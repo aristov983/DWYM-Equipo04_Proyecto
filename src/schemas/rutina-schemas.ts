@@ -25,5 +25,36 @@ export const RutinaCreateSchema = Type.Object({
 	detalles: Type.Array(RutinaDetalleCreateSchema, { minItems: 1 }),
 });
 
+export const EjercicioDelDiaSchema = Type.Object({
+	id_asignacion: Type.Integer(),
+
+	id_rutina: Type.Integer(),
+
+	rutina: Type.String(),
+
+	dia_semana: Type.Integer(),
+
+	orden: Type.Integer(),
+
+	id_ejercicio: Type.String(),
+
+	ejercicio: Type.String(),
+
+	parte_cuerpo: Type.String(),
+
+	equipamiento: Type.String(),
+
+	gif_url: Type.Union([Type.String(), Type.Null()]),
+
+	series: Type.Integer(),
+
+	repeticiones: Type.String(),
+
+	descanso_segundos: Type.Union([Type.Integer(), Type.Null()]),
+
+	observaciones: Type.Union([Type.String(), Type.Null()]),
+});
+
 export type RutinaDetalleCreateBody = Static<typeof RutinaDetalleCreateSchema>;
 export type RutinaCreateBody = Static<typeof RutinaCreateSchema>;
+export type EjercicioDelDia = Static<typeof EjercicioDelDiaSchema>;
