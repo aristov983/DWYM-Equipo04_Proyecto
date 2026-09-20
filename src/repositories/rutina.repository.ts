@@ -1,5 +1,5 @@
 import { myPool } from "../plugins/db.ts";
-import type { RutinaCreateBody } from "../schemas/rutina-schemas.ts";
+import type { RutinaCreateBody, EjercicioDelDia } from "../schemas/rutina-schemas.ts";
 
 export class RutinaRepository {
   async create(idEntrenador: number, data: RutinaCreateBody) {
@@ -70,6 +70,37 @@ export class RutinaRepository {
     } finally {
       client.release();
     }
+  }
+
+  async obtenerEjerciciosDelDia(
+    idSocio: number,
+    diaSemana?: number,
+  ): Promise<EjercicioDelDia[]> {
+    const consulta = `
+      SELECT
+        id_asignacion,
+        id_rutina,
+        rutina,
+        dia_semana,
+        orden,
+        id_ejercicio,
+        ejercicio,
+        parte_cuerpo,
+        equipamiento,
+        gif_url,
+        series,
+        repeticiones,
+        descanso_segundos,
+        observaciones
+      FROM public.vw_rutinas_activas_socio
+      WHERE id_socio = $1
+        AND dia_semana = COALESCE($2, EXTRACT(ISODOW FROM CURRENT_DATE)::smallint)
+      ORDER BY orden;
+    `;
+
+    const res = await myPool.query(consulta, [idSocio, diaSemana ?? null]);
+
+    return res.rows;
   }
 }
 
