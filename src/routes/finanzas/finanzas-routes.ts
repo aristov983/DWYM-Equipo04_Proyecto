@@ -11,10 +11,16 @@ import {
 import { planRepository } from "../../repositories/plan.repository.ts";
 import { PlanNotFound } from "../../errors/planErrors.ts";
 
+import { PagoCreateSchema, PagoResponseSchema } from "../../schemas/pago-schemas.ts";
+
+import { pagoRepository } from "../../repositories/pago.repository.ts";
+
 const finanzasRoutes: FastifyPluginAsyncTypebox = async (
   fastify,
   opts,
 ): Promise<void> => {
+  
+  //Rutas /planes
   fastify.post(
     "/planes",
     {
@@ -96,6 +102,35 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
       return reply
         .status(200)
         .send({ message: "Membresía cancelada exitosamente." });
+    },
+  );
+
+  //Rutas /pagos
+  fastify.post(
+    "/pagos",
+    {
+      schema: {
+        summary: "Registrar un pago",
+        description:
+          "Registra un pago realizado por un socio contra una de sus membresías, para mantener el historial financiero al día. Requiere ser administrador.",
+        tags: ["Pagos"],
+        body: PagoCreateSchema,
+        response: {
+          201: PagoResponseSchema,
+        },
+        security: [{ bearerAuth: [] }],
+      },
+
+      onRequest: [fastify.checkIsAdmin],
+    },
+
+    async (request, reply) => {
+      const pago = await pagoRepository.create(
+        request.user.id_usuario,
+        request.body,
+      );
+
+      return reply.status(201).send(pago);
     },
   );
 };
