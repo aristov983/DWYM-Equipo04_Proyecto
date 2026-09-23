@@ -144,6 +144,33 @@ export const SocioPatchSchema = Type.Object(
   },
 );
 
+export const SocioDatosPatchSchema = Type.Object(
+  {
+    nombre: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+    apellido: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+    email: Type.Optional(Type.String({ format: "email", maxLength: 120 })),
+    telefono: Type.Optional(Type.String({ maxLength: 30 })),
+  },
+  {
+    description:
+      "Actualizar mis datos de contacto de socio.",
+    examples: [
+      {
+        email: "candela.nueva@mail.com",
+        telefono: "099300300",
+      },
+    ],
+  },
+);
+
+export const SocioDatosSchema = Type.Object({
+  id_usuario: Type.Integer(),
+  nombre: Type.String({ minLength: 1, maxLength: 60 }),
+  apellido: Type.String({ minLength: 1, maxLength: 60 }),
+  email: Type.String({ format: "email", maxLength: 120 }),
+  telefono: Type.String({ maxLength: 30 }),
+});
+
 export const SocioEstadoSchema = Type.Object({
   id_socio: Type.Integer(),
 
@@ -231,6 +258,8 @@ export type PatchSocioBody = Static<typeof SocioPatchSchema>;
 export type SocioCreateBody = Static<typeof SocioCreateSchema>;
 export type SocioBaja = Static<typeof SocioBajaSchema>;
 export type SocioEstado = Static<typeof SocioEstadoSchema>;
+export type SocioDatosPatchBody = Static<typeof SocioDatosPatchSchema>;
+export type SocioDatos = Static<typeof SocioDatosSchema>;
 
 //Tipos para entrenadores
 export type EntrenadorCreateBody = Static<typeof EntrenadorCreateSchema>;

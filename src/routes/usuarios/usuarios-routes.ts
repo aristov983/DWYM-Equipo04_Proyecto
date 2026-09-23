@@ -11,6 +11,8 @@ import {
 	EntrenadorResponseSchema,
 	EntrenadorBajaSchema,
 	SocioEstadoSchema,
+	SocioDatosPatchSchema,
+	SocioDatosSchema,
 } from "../../schemas/usuario-schemas.ts";
 import { usuarioRepository } from "../../repositories/usuario.repository.ts";
 
@@ -44,6 +46,7 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
 		},
 	);
 
+	//FILTRO SOCIOS POR ESTADO
 	fastify.get(
 		"/socios",
 		{
@@ -130,6 +133,31 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
 			);
 
 			return reply.status(200).send(usuarioActualizado);
+		},
+	);
+
+	//MODIFICAR MIS DATOS DE CONTACTO
+	fastify.patch(
+		"/socios/mis-datos",
+		{
+			schema: {
+				summary: "Actualizar mis datos de contacto",
+				description:
+					"Permite al socio autenticado actualizar sus propios datos de contacto (nombre, apellido, email, telefono) sin depender del administrador. Todas las propiedades del body son opcionales.",
+				tags: ["Usuarios"],
+				body: SocioDatosPatchSchema,
+				response: { 200: SocioDatosSchema },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate],
+		},
+		async (request, reply) => {
+			const misDatosActualizados = await usuarioRepository.updateMisDatos(
+				request.user.id_usuario,
+				request.body,
+			);
+
+			return reply.status(200).send(misDatosActualizados);
 		},
 	);
 
