@@ -52,7 +52,7 @@ export default fp(async (fastify) => {
 declare module "fastify" {
   interface FastifyInstance extends FastifyJwtNamespace<{}> {
     authenticate(request: any, reply: any): void;
-    checkIsAdmin(request: any, reply: any): void;
+    checkAdmin(request: any, reply: any): void;
     isTrainerOrAdmin(request: any, reply: any): void;
   }
 }

@@ -11,7 +11,10 @@ import {
 import { planRepository } from "../../repositories/plan.repository.ts";
 import { PlanNotFound } from "../../errors/planErrors.ts";
 
-import { PagoCreateSchema, PagoResponseSchema } from "../../schemas/pago-schemas.ts";
+import {
+  PagoCreateSchema,
+  PagoResponseSchema,
+} from "../../schemas/pago-schemas.ts";
 
 import { pagoRepository } from "../../repositories/pago.repository.ts";
 
@@ -19,7 +22,6 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
   fastify,
   opts,
 ): Promise<void> => {
-  
   //Rutas /planes
   fastify.post(
     "/planes",
@@ -36,7 +38,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
         security: [{ bearerAuth: [] }],
       },
 
-      onRequest: [fastify.checkIsAdmin],
+      onRequest: [fastify.authenticate, fastify.checkIsAdmin],
     },
 
     async (request, reply) => {
@@ -64,7 +66,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
         },
         security: [{ bearerAuth: [] }],
       },
-      onRequest: [fastify.checkIsAdmin],
+      onRequest: [fastify.authenticate, fastify.checkIsAdmin],
     },
     async (request, reply) => {
       await planRepository.asociate(
@@ -94,7 +96,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
         },
         security: [{ bearerAuth: [] }],
       },
-      onRequest: [fastify.checkIsAdmin],
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
     },
     async (request, reply) => {
       await planRepository.cancelarMembresia(request.params.id_socio);
@@ -121,7 +123,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
         security: [{ bearerAuth: [] }],
       },
 
-      onRequest: [fastify.checkIsAdmin],
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
     },
 
     async (request, reply) => {
