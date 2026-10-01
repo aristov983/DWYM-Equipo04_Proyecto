@@ -38,7 +38,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
         security: [{ bearerAuth: [] }],
       },
 
-      onRequest: [fastify.authenticate, fastify.checkIsAdmin],
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
     },
 
     async (request, reply) => {
@@ -66,7 +66,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
         },
         security: [{ bearerAuth: [] }],
       },
-      onRequest: [fastify.authenticate, fastify.checkIsAdmin],
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
     },
     async (request, reply) => {
       await planRepository.asociate(
