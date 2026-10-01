@@ -10,24 +10,22 @@
  *     https://github.com/hasaneyldrm/exercises-dataset
  *
  * Uso:
- *   1) Instalar la dependencia del cliente de PostgreSQL:
- *          npm install pg
+ *   1) Instalar las dependencias del API desde la raiz:
+ *          npm --prefix api ci
  *
  *   2) Conseguir el dataset (una de las dos opciones):
- *          git clone https://github.com/hasaneyldrm/exercises-dataset.git
- *      o descargar solo data/exercises.json
+ *          git clone https://github.com/hasaneyldrm/exercises-dataset.git api/exercises-dataset
+ *      o descargar data/exercises.json en api/exercises-dataset/data/
  *
- *   3) Ejecutar:
- *          node bd/04_load_exercises.mjs --file ../exercises-dataset/data/exercises.json
- *      Si el primer comando no funciona dejamos este auxiliar:
- *          node bd/04_load_exercises.mjs --file exercises-dataset\data\exercises.json
+ *   3) Ejecutar desde la raiz del proyecto:
+ *          node bd/04_load_exercises.mjs --file api/exercises-dataset/data/exercises.json
  *
  *      Tambien se puede bajar el JSON directamente:
  *          node bd/04_load_exercises.mjs --url
  *
  * Conexion: usa DATABASE_URL si esta definida, o las variables estandar
  * PGHOST / PGPORT / PGDATABASE / PGUSER / PGPASSWORD. Por defecto:
- *      postgres://gimnasio_app:gimnasio_app@localhost:5432/gimnasio_db
+ *      postgres://postgres:1234@localhost:5433/gimnasio_db
  *
  * La carga es idempotente (UPSERT por id_ejercicio): se puede volver a
  * correr para re-sincronizar el catalogo sin romper las rutinas ya
@@ -36,14 +34,19 @@
  */
 
 import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { argv, env, exit } from "node:process";
-import pg from "pg";
+
+const requireFromApi = createRequire(
+  new URL("../api/package.json", import.meta.url),
+);
+const pg = requireFromApi("pg");
 
 const DATASET_URL =
   "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/data/exercises.json";
 
 const CONNECTION_STRING =
-  env.DATABASE_URL ?? "postgres://postgres:1234@localhost:5432/gimnasio_db";
+  env.DATABASE_URL ?? "postgres://postgres:1234@localhost:5433/gimnasio_db";
 
 const LOTE = 200; // filas por INSERT
 

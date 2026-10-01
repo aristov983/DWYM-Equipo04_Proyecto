@@ -6,9 +6,10 @@
 
 > **Proyecto de Desarrollo Web y Mobile**  
 > **Universidad Católica del Uruguay (Campus Salto)**  
-> **Docente:** Jorge Melnik  
+> **Docente:** Jorge Melnik
 
 ## 👥 Equipo de Desarrollo
+
 - **Emmanuel Aristov**
 - **Nicolás Díaz**
 - **Candela Carbone**
@@ -39,9 +40,15 @@ Para la definición del Producto Mínimo Viable (MVP) de esta entrega, hemos uti
 
 A continuación, se presenta la distribución visual de las prioridades del proyecto:
 
-![Gráfico de Priorización MoSCoW](docs/moscow_graph.png)
+Api:
 
-*Nota: Funcionalidades como la creación de rutinas por parte del propio socio (HU25) o el cronómetro integrado (HU26) se clasificaron explícitamente como "Won't Have" para esta iteración, con el fin de acotar y asegurar el alcance fundamental requerido.*
+![Gráfico de Priorización MoSCoW](api/docs/moscow_graph.png)
+
+Frontend:
+
+![Gráfico de Priorización MoSCoW Frontend](api/docs/moscow_graph_front.png)
+
+_Nota: Funcionalidades como la creación de rutinas por parte del propio socio (HU25) o el cronómetro integrado (HU26) se clasificaron explícitamente como "Won't Have" para esta iteración, con el fin de acotar y asegurar el alcance fundamental requerido._
 
 ---
 
@@ -49,11 +56,12 @@ A continuación, se presenta la distribución visual de las prioridades del proy
 
 Las funcionalidades completas del sistema, desglosadas y categorizadas desde la perspectiva de cada usuario, se encuentran detalladas en la documentación adjunta:
 
-👉 **[Ver Documentación de Historias de Usuario](https://github.com/aristov983/DWYM-Equipo04_Proyecto/blob/main/docs/Entrega%201%20-%20Idea%20General.pdf)**
+👉 **[Ver Documentación de Historias de Usuario](https://github.com/aristov983/DWYM-Equipo04_Proyecto/blob/main/api/docs/Entrega%201%20-%20Idea%20General.pdf)**
 
 ---
 
 ## 🛠️ Tecnologías y Arquitectura
+
 - **Frontend Web:** Angular [Por definirse]
 - **Frontend Mobile:** Angular / Ionic [Por definirse]
 - **Backend (API):** Node.js
@@ -63,28 +71,52 @@ Las funcionalidades completas del sistema, desglosadas y categorizadas desde la 
 
 ## ⚙️ Requisitos Previos e Instalación
 
-Para levantar este proyecto en un entorno local, asegúrate de cumplir con los siguientes requisitos:
+El backend y el frontend se instalan y ejecutan por separado desde sus carpetas. La base de datos usa Docker Compose.
 
-1. **Dependencias Base:**
-   - [Node.js](https://nodejs.org/) (v18 o superior)
-   - PosgreSQL (Posible cambió en posteriores entregas).
+1. **Requisitos:**
+   - [Node.js](https://nodejs.org/) 22 o superior
+   - Docker con Docker Compose
 
 2. **Clonar el repositorio:**
+
    ```bash
    git clone https://github.com/aristov983/DWYM-Equipo04_Proyecto
    cd DWYM-Equipo04_Proyecto
    ```
 
-3. **Configuración de Variables de Entorno:**
-   - Modificar el archivo `.env` en la raíz asignando los datos de su base de datos.
-   - Levantar la base de datos utilizando los scripts brindado en la carpeta en raíz bd
-   - En caso de no levantar el paso 04 modificar la linea 44 de 04_load_exercises.mjs con la url correspondiente a tu postgre
+3. **Preparar e iniciar PostgreSQL:**
 
-4. **Despliegue Local [No funcional hasta 3era entrega]:**
    ```bash
-   npm install
+   cp api/.env.example api/.env
+   docker compose -f api/docker-compose.yml up -d db
+   ```
+
+   PostgreSQL queda disponible en `localhost:5433`. Los scripts de esquema y seed compartidos están en `bd/`.
+
+4. **Iniciar el backend**, desde una terminal:
+
+   ```bash
+   cd api
+   npm ci
    npm run dev
    ```
 
+5. **Iniciar el frontend**, desde otra terminal:
+
+   ```bash
+   cd front
+   npm ci
+   npm start
+   ```
+
+   Cada aplicación mantiene sus dependencias y comandos en su propia carpeta. No ejecutes `npm install` en la raíz.
+
+Para importar el catálogo de ejercicios, desde la raíz y con las dependencias de `api/` instaladas:
+
+```bash
+node --env-file-if-exists=api/.env bd/04_load_exercises.mjs --file api/exercises-dataset/data/exercises.json
+```
+
 ---
-*Proyecto desarrollado con fines académicos para la Universidad Católica del Uruguay.*
+
+_Proyecto desarrollado con fines académicos para la Universidad Católica del Uruguay._

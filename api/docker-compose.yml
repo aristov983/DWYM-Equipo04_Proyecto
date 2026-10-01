@@ -11,8 +11,8 @@ services:
       - "5433:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
-      - ./bd/02_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
-      - ./bd/03_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ../bd/02_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../bd/03_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d gimnasio_db"]
       interval: 3s
@@ -38,7 +38,7 @@ services:
     volumes:
       - .:/app
       - app_node_modules:/app/node_modules
-    command: sh -c "npm install && npm run dev"
+    command: sh -c "npm ci && npm run dev"
 
 volumes:
   db_data:

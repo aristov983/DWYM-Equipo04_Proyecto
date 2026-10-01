@@ -7,7 +7,7 @@ import textwrap
 GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
 GITHUB_REPOSITORY = os.getenv('GITHUB_REPOSITORY')  # formato "usuario/repositorio"
 
-os.makedirs('docs', exist_ok=True)
+os.makedirs('api/docs', exist_ok=True)
 
 headers = {
     "Authorization": f"Bearer {GITHUB_TOKEN}",
@@ -127,4 +127,4 @@ for key, q in quadrants.items():
 
 plt.tight_layout()
 # Guardar el gráfico como imagen en el repositorio
-plt.savefig('docs/moscow_graph.png', facecolor='white', bbox_inches='tight', dpi=150)
+plt.savefig('api/docs/moscow_graph.png', facecolor='white', bbox_inches='tight', dpi=150)
