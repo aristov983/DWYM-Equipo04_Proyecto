@@ -29,11 +29,11 @@ export default fp(async (fastify) => {
   );
 
   fastify.decorate(
-    "checkIsAdmin",
+    "checkAdmin",
     async function (req: FastifyRequest, rep: FastifyReply) {
-      await req.jwtVerify();
-      if (!req.user.rol.includes("administrador")) {
-        throw new ForbiddenError("");
+      const rol = req.user.rol;
+      if (rol !== "administrador") {
+        throw new ForbiddenError();
       }
     },
   );
@@ -41,12 +41,9 @@ export default fp(async (fastify) => {
   fastify.decorate(
     "isTrainerOrAdmin",
     async function (req: FastifyRequest, rep: FastifyReply) {
-      await req.jwtVerify();
-      if (
-        !req.user.rol.includes("administrador") &&
-        !req.user.rol.includes("entrenador")
-      ) {
-        throw new ForbiddenError("");
+      const rol = req.user.rol;
+      if (rol !== "entrenador" && rol !== "administrador") {
+        throw new ForbiddenError();
       }
     },
   );
@@ -55,7 +52,7 @@ export default fp(async (fastify) => {
 declare module "fastify" {
   interface FastifyInstance extends FastifyJwtNamespace<{}> {
     authenticate(request: any, reply: any): void;
-    checkIsAdmin(request: any, reply: any): void;
+    checkAdmin(request: any, reply: any): void;
     isTrainerOrAdmin(request: any, reply: any): void;
   }
 }
