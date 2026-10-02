@@ -4,6 +4,7 @@ import {
 } from "@fastify/type-provider-typebox";
 import {
   NovedadAdminSchema,
+  NovedadCreateSchema,
   NovedadParamsSchema,
   NovedadPatchSchema,
   NovedadPublicSchema,
@@ -49,6 +50,32 @@ const novedadesRoutes: FastifyPluginAsyncTypebox = async (
       reply.status(200).send(novedades);
     },
   );
+  fastify.post(
+    "/",
+    {
+      schema: {
+        summary: "Crear novedad (Admin)",
+        description:
+          "Crea una nueva novedad registrando la fecha actual y el autor autenticado. Requiere rol Admin.",
+        tags: ["Novedades"],
+        body: NovedadCreateSchema,
+        response: { 201: NovedadAdminSchema },
+        security: [{ bearerAuth: [] }],
+      },
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
+    },
+    async (request, reply) => {
+      const idAutor = request.user.id_usuario;
+
+      const nuevaNovedad = await novedadRepository.create(
+        request.body,
+        idAutor,
+      );
+
+      reply.status(201).send(nuevaNovedad);
+    },
+  );
+
   fastify.patch(
     "/:id",
     {

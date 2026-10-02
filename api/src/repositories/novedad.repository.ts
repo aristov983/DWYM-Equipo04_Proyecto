@@ -2,6 +2,7 @@ import { myPool } from "../plugins/db.ts";
 import type {
   Novedad,
   NovedadAdmin,
+  NovedadCreateBody,
   NovedadPatchBody,
 } from "../schemas/novedad-schemas.ts";
 
@@ -64,6 +65,28 @@ export class NovedadRepository {
 
     const res = await myPool.query(consulta, valores);
     return res.rows[0] || null;
+  }
+
+  async create(
+    datos: NovedadCreateBody,
+    idAutor: number,
+  ): Promise<NovedadAdmin> {
+    const publicada = datos.publicada ?? true;
+
+    const consulta = `
+      INSERT INTO public.novedades (titulo, contenido, fecha_publicacion, publicada, id_autor)
+      VALUES ($1, $2, CURRENT_DATE, $3, $4)
+      RETURNING id_novedad, titulo, contenido, fecha_publicacion, publicada
+    `;
+
+    const res = await myPool.query(consulta, [
+      datos.titulo,
+      datos.contenido,
+      publicada,
+      idAutor,
+    ]);
+
+    return res.rows[0];
   }
 }
 

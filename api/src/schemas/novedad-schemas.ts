@@ -26,6 +26,13 @@ export const NovedadPatchSchema = Type.Object({
   publicada: Type.Optional(Type.Boolean()),
 });
 
+export const NovedadCreateSchema = Type.Object({
+  titulo: Type.String({ minLength: 1, maxLength: 150 }),
+  contenido: Type.String({ minLength: 1 }),
+  publicada: Type.Optional(Type.Boolean({ default: true })),
+});
+
 export type Novedad = Static<typeof NovedadPublicSchema>;
 export type NovedadAdmin = Static<typeof NovedadAdminSchema>;
 export type NovedadPatchBody = Static<typeof NovedadPatchSchema>;
+export type NovedadCreateBody = Static<typeof NovedadCreateSchema>;
