@@ -1,9 +1,17 @@
 import { myPool } from "../plugins/db.ts";
-import type { Novedad } from "../schemas/novedad-schemas.ts";
+import type { Novedad, NovedadAdmin } from "../schemas/novedad-schemas.ts";
 
 export class NovedadRepository {
   async getActivas(): Promise<Novedad[]> {
     const consulta = `SELECT titulo, contenido, fecha_publicacion FROM public.novedades WHERE publicada=TRUE`;
+
+    const res = await myPool.query(consulta);
+
+    return res.rows;
+  }
+
+  async getTodas(): Promise<NovedadAdmin[]> {
+    const consulta = `SELECT titulo, contenido, fecha_publicacion, publicada FROM public.novedades`;
 
     const res = await myPool.query(consulta);
 
