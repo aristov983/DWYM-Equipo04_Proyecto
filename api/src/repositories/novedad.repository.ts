@@ -16,7 +16,7 @@ export class NovedadRepository {
   }
 
   async getTodas(): Promise<NovedadAdmin[]> {
-    const consulta = `SELECT titulo, contenido, fecha_publicacion, publicada FROM public.novedades`;
+    const consulta = `SELECT id_novedad, titulo, contenido, fecha_publicacion, publicada FROM public.novedades`;
 
     const res = await myPool.query(consulta);
 
@@ -87,6 +87,13 @@ export class NovedadRepository {
     ]);
 
     return res.rows[0];
+  }
+
+  async delete(id: number): Promise<boolean> {
+    const consulta = `DELETE FROM public.novedades WHERE id_novedad = $1`;
+    const res = await myPool.query(consulta, [id]);
+
+    return (res.rowCount ?? 0) > 0;
   }
 }
 

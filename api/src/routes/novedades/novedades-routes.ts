@@ -5,6 +5,7 @@ import {
 import {
   NovedadAdminSchema,
   NovedadCreateSchema,
+  NovedadDeleteResponseSchema,
   NovedadParamsSchema,
   NovedadPatchSchema,
   NovedadPublicSchema,
@@ -106,6 +107,38 @@ const novedadesRoutes: FastifyPluginAsyncTypebox = async (
       }
 
       reply.status(200).send(novedadActualizada);
+    },
+  );
+
+  fastify.delete(
+    "/:id",
+    {
+      schema: {
+        summary: "Eliminar novedad (Admin)",
+        description:
+          "Elimina permanentemente una novedad por su ID. Requiere rol Admin.",
+        tags: ["Novedades"],
+        params: NovedadParamsSchema,
+        response: {
+          200: NovedadDeleteResponseSchema,
+          404: Type.Object({ message: Type.String() }),
+        },
+        security: [{ bearerAuth: [] }],
+      },
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+      const eliminada = await novedadRepository.delete(id);
+
+      if (!eliminada) {
+        return reply.status(404).send({ message: "Novedad no encontrada" });
+      }
+
+      reply.status(200).send({
+        message: "Novedad eliminada correctamente",
+        id_novedad: id,
+      });
     },
   );
 };
