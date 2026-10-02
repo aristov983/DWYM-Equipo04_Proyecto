@@ -4,6 +4,8 @@ import {
 } from "@fastify/type-provider-typebox";
 import {
   NovedadAdminSchema,
+  NovedadParamsSchema,
+  NovedadPatchSchema,
   NovedadPublicSchema,
 } from "../../schemas/novedad-schemas.ts";
 import { novedadRepository } from "../../repositories/novedad.repository.ts";
@@ -45,6 +47,38 @@ const novedadesRoutes: FastifyPluginAsyncTypebox = async (
       const novedades = await novedadRepository.getTodas();
 
       reply.status(200).send(novedades);
+    },
+  );
+  fastify.patch(
+    "/:id",
+    {
+      schema: {
+        summary: "Actualizar novedad (Admin)",
+        description:
+          "Permite modificar título, contenido y/o visibilidad (publicada) de una novedad existente.",
+        tags: ["Novedades"],
+        params: NovedadParamsSchema,
+        body: NovedadPatchSchema,
+        response: {
+          200: NovedadAdminSchema,
+          404: Type.Object({ message: Type.String() }),
+        },
+        security: [{ bearerAuth: [] }],
+      },
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+      const novedadActualizada = await novedadRepository.update(
+        id,
+        request.body,
+      );
+
+      if (!novedadActualizada) {
+        return reply.status(404).send({ message: "Novedad no encontrada" });
+      }
+
+      reply.status(200).send(novedadActualizada);
     },
   );
 };

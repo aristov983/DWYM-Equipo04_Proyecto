@@ -15,5 +15,17 @@ export const NovedadAdminSchema = Type.Object({
   publicada: Type.Boolean(),
 });
 
+export const NovedadParamsSchema = Type.Object({
+  id: Type.Integer({ minimum: 1 }),
+});
+
+// Esquema PATCH: Todos los campos son opcionales
+export const NovedadPatchSchema = Type.Object({
+  titulo: Type.Optional(Type.String({ minLength: 1 })),
+  contenido: Type.Optional(Type.String({ minLength: 1 })),
+  publicada: Type.Optional(Type.Boolean()),
+});
+
 export type Novedad = Static<typeof NovedadPublicSchema>;
 export type NovedadAdmin = Static<typeof NovedadAdminSchema>;
+export type NovedadPatchBody = Static<typeof NovedadPatchSchema>;
