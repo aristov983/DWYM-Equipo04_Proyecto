@@ -1,0 +1,6 @@
+<h2>Novedades</h2>
+<ul>
+  @for (n of novedades; track n.id) {
+    <li><a [routerLink]="['/novedades', n.id]">{{ n.titulo }}</a></li>
+  }
+</ul>

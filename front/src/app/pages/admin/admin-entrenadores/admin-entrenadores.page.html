@@ -1,0 +1,8 @@
+<button type="button" routerLink="crear">Crear entrenador</button>
+
+<h2>Entrenadores</h2>
+<ul>
+  @for (e of entrenadores; track e.id) {
+    <li>{{ e.nombre }} <button type="button" [routerLink]="[e.id]">Detalle</button></li>
+  }
+</ul>

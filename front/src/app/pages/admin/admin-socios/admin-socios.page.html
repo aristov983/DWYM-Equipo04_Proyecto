@@ -1,1 +1,8 @@
-<p>admin-socios works!</p>
+<button type="button" routerLink="nuevo">Crear socio</button>
+
+<h2>Socios</h2>
+<ul>
+  @for (s of socios; track s.id) {
+    <li>{{ s.nombre }} <button type="button" [routerLink]="[s.id]">Detalle</button></li>
+  }
+</ul>

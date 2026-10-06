@@ -1,1 +1,8 @@
-<p>admin-novedades works!</p>
+<button type="button" routerLink="crear">Crear novedad</button>
+
+<h2>Novedades</h2>
+<ul>
+  @for (n of novedades; track n.id) {
+    <li>{{ n.titulo }} <button type="button" [routerLink]="[n.id, 'editar']">Editar</button></li>
+  }
+</ul>

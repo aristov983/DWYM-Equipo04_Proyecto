@@ -1,0 +1,12 @@
+<button type="button" routerLink="nueva">Crear nueva rutina</button>
+
+<h2>Rutinas</h2>
+<ul>
+  @for (r of rutinas; track r.id) {
+    <li>
+      {{ r.nombre }}
+      <button type="button" [routerLink]="[r.id]">Detalle</button>
+      <button type="button" routerLink="asignar" [queryParams]="{ rutina: r.id }">Asignar</button>
+    </li>
+  }
+</ul>
