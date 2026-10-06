@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AdminNoticiasEditarPage } from './admin-noticias-editar.page';
+import { AdminNovedadesPage } from './admin-novedades.page';
 
-describe('AdminNoticiasEditarPage', () => {
-  let component: AdminNoticiasEditarPage;
-  let fixture: ComponentFixture<AdminNoticiasEditarPage>;
+describe('AdminNovedadesPage', () => {
+  let component: AdminNovedadesPage;
+  let fixture: ComponentFixture<AdminNovedadesPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminNoticiasEditarPage],
+      imports: [AdminNovedadesPage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AdminNoticiasEditarPage);
+    fixture = TestBed.createComponent(AdminNovedadesPage);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
