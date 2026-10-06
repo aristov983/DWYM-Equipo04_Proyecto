@@ -1,0 +1,6 @@
+<h2>Mis socios</h2>
+<ul>
+  @for (s of socios; track s.id) {
+    <li>{{ s.nombre }} <button type="button" [routerLink]="[s.id]">Detalle</button></li>
+  }
+</ul>

@@ -1,0 +1,44 @@
+/* Esto es una forma de crear una clase con un estilo para introducirlo en elementos html
+*/
+
+#app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#app-header {
+  background-color: black;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+}
+
+#app-login {
+  color: black;
+  background-color: white;
+  padding: 6px 14px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+#app-medio {
+  display: flex;
+  flex: 1;
+}
+
+#app-footer {
+  background-color: cyan;
+}
+
+#app-sidebar {
+  width: 240px;
+  background-color: gainsboro;
+}
+
+#app-page {
+  flex: 1;
+  overflow-y: auto;
+}

@@ -1,40 +1,28 @@
 import { Routes } from '@angular/router';
+import { InicioPage } from './pages/inicio/inicio/inicio.page';
 
 export const routes: Routes = [
-  {
-    path: '',
-    pathMatch: 'full',
-    redirectTo: 'inicio',
-  },
-  {
-    path: '',
-    loadChildren: () =>
-      import('./auth.routes').then((routeModule) => routeModule.authRoutes),
-  },
-  {
-    path: 'inicio',
-    loadChildren: () =>
-      import('./inicio.routes').then((routeModule) => routeModule.inicioRoutes),
-  },
+  { path: '', redirectTo: 'inicio', pathMatch: 'full' },
+  { path: 'inicio', title: 'Inicio', component: InicioPage },
+  { path: '', loadChildren: async () => (await import('./pages/auth/auth.routes')).authRoutes },
   {
     path: 'admin',
-    loadChildren: () =>
-      import('./admin.routes').then((routeModule) => routeModule.adminRoutes),
+    loadChildren: async () => (await import('./pages/admin/admin.routes')).adminRoutes,
+  },
+  {
+    path: 'entrenador',
+    loadChildren: async () =>
+      (await import('./pages/entrenadores/entrenadores.routes')).entrenadoresRoutes,
   },
   {
     path: 'socio',
-    loadChildren: () =>
-      import('./socio.routes').then((routeModule) => routeModule.socioRoutes),
+    loadChildren: async () => (await import('./pages/socio/socio.routes')).socioRoutes,
   },
   {
-    path: 'entrenadores',
-    loadChildren: () =>
-      import('./entrenadores.routes').then(
-        (routeModule) => routeModule.entrenadoresRoutes,
-      ),
+    path: 'novedades',
+    loadChildren: async () =>
+      (await import('./pages/inicio/novedades/novedades.routes')).novedadesRoutes,
   },
-  {
-    path: '**',
-    redirectTo: 'inicio',
-  },
+//si se pone una ruta incorrecta
+     { path: '**', redirectTo: 'inicio' },
 ];
