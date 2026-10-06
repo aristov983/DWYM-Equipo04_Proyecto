@@ -9,7 +9,6 @@ import {
 } from "../../schemas/plan-schemas.ts";
 
 import { planRepository } from "../../repositories/plan.repository.ts";
-import { PlanNotFound } from "../../errors/planErrors.ts";
 
 import {
   PagoCreateSchema,
