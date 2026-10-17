@@ -14,6 +14,8 @@ import {
 	SocioDatosPatchSchema,
 	SocioDatosSchema,
 	UsuarioListadoSchema,
+	MisDatosSchema,
+	EntrenadorPatchSchema,
 } from "../../schemas/usuario-schemas.ts";
 import { usuarioRepository } from "../../repositories/usuario.repository.ts";
 
@@ -163,7 +165,7 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
 
 	//MODIFICAR MIS DATOS DE CONTACTO
 	fastify.patch(
-		"/socios/mis-datos",
+		"/mis-datos",
 		{
 			schema: {
 				summary: "Actualizar mis datos de contacto",
@@ -171,18 +173,18 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
 					"Permite al socio autenticado actualizar sus propios datos de contacto (nombre, apellido, email, telefono) sin depender del administrador. Todas las propiedades del body son opcionales.",
 				tags: ["Usuarios"],
 				body: SocioDatosPatchSchema,
-				response: { 200: SocioDatosSchema },
+				response: { 200: MisDatosSchema },
 				security: [{ bearerAuth: [] }],
 			},
 			onRequest: [fastify.authenticate],
 		},
 		async (request, reply) => {
-			const misDatosActualizados = await usuarioRepository.updateMisDatos(
+			const datos = await usuarioRepository.updateMisDatos(
 				request.user.id_usuario,
 				request.body,
 			);
 
-			return reply.status(200).send(misDatosActualizados);
+			return reply.status(200).send(datos);
 		},
 	);
 
@@ -235,6 +237,28 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
 			const entrenador = await usuarioRepository.createEntrenador(request.body);
 
 			return reply.status(201).send(entrenador);
+		},
+	);
+
+	fastify.patch(
+		"/entrenadores/:id_entrenador",
+		{
+			schema: {
+				summary: "Modificar datos de un entrenador",
+				tags: ["Usuarios"],
+				params: Type.Object({ id_entrenador: Type.String() }),
+				body: EntrenadorPatchSchema,
+				response: { 200: MisDatosSchema },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate, fastify.checkAdmin],
+		},
+		async (request, reply) => {
+			const e = await usuarioRepository.updateEntrenador(
+				request.params.id_entrenador,
+				request.body,
+			);
+			return reply.status(200).send(e);
 		},
 	);
 

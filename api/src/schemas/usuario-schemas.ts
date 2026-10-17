@@ -194,6 +194,16 @@ export const SocioDatosSchema = Type.Object({
 	telefono: Type.String({ maxLength: 30 }),
 });
 
+export const MisDatosSchema = Type.Object({
+	id_usuario: Type.Integer(),
+	nombre: Type.String({ minLength: 1, maxLength: 60 }),
+	apellido: Type.String({ minLength: 1, maxLength: 60 }),
+	email: Type.String({ format: "email", maxLength: 120 }),
+	telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
+});
+
+export type MisDatos = Static<typeof MisDatosSchema>;
+
 export const SocioEstadoSchema = Type.Object({
 	id_socio: Type.Integer(),
 
@@ -289,3 +299,11 @@ export type SocioDatos = Static<typeof SocioDatosSchema>;
 export type EntrenadorCreateBody = Static<typeof EntrenadorCreateSchema>;
 export type Entrenador = Static<typeof EntrenadorResponseSchema>;
 export type EntrenadorBaja = Static<typeof EntrenadorBajaSchema>;
+
+export const EntrenadorPatchSchema = Type.Object({
+	nombre: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+	apellido: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+	email: Type.Optional(Type.String({ format: "email", maxLength: 120 })),
+	telefono: Type.Optional(Type.String({ maxLength: 30 })),
+});
+export type EntrenadorPatchBody = Static<typeof EntrenadorPatchSchema>;

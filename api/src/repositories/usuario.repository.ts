@@ -15,6 +15,8 @@ import type {
 	SocioDatosPatchBody,
 	SocioDatos,
 	UsuarioListado,
+	MisDatos,
+	EntrenadorPatchBody,
 } from "../schemas/usuario-schemas.ts";
 
 export class UsuarioRepository {
@@ -207,17 +209,14 @@ export class UsuarioRepository {
 		return resUsuarios.rows[0];
 	}
 
-	async updateMisDatos(
-		id: number,
-		data: Partial<SocioDatosPatchBody>,
-	): Promise<SocioDatos> {
+	async updateMisDatos(id: number, data: Partial<MisDatos>): Promise<MisDatos> {
 		const consulta = `
       UPDATE public.usuarios SET
         nombre   = COALESCE($1, nombre),
         apellido = COALESCE($2, apellido),
         email    = COALESCE($3, email),
         telefono = COALESCE($4, telefono)
-      WHERE id_usuario = $5 AND rol = 'socio'
+      WHERE id_usuario = $5
       RETURNING
         id_usuario,
         nombre,
@@ -370,6 +369,30 @@ export class UsuarioRepository {
 			throw new NotFound("");
 		}
 
+		return res.rows[0];
+	}
+
+	async updateEntrenador(
+		id: string,
+		data: EntrenadorPatchBody,
+	): Promise<MisDatos> {
+		const consulta = `
+		UPDATE public.usuarios SET
+		nombre   = COALESCE($1, nombre),
+		apellido = COALESCE($2, apellido),
+		email    = COALESCE($3, email),
+		telefono = COALESCE($4, telefono)
+		WHERE id_usuario = $5 AND rol = 'entrenador'
+		RETURNING id_usuario, nombre, apellido, email, telefono;
+	`;
+		const res = await myPool.query(consulta, [
+			data.nombre ?? null,
+			data.apellido ?? null,
+			data.email ?? null,
+			data.telefono ?? null,
+			id,
+		]);
+		if (res.rowCount === 0) throw new NotFound("");
 		return res.rows[0];
 	}
 
