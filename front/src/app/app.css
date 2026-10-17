@@ -1,55 +1,303 @@
+/* ========================================
+   1. Estructura general
+======================================== */
+
 #app-layout {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
+
+/* ========================================
+   2. Header
+======================================== */
 
 #app-header {
-  background-color: black;
-  color: white;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 0 16px;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 28px;
+
+  padding: 16px 5%;
+
+  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
 }
 
-#app-header h1 {
-  margin: 16px 0;
+/* Marca SoyFitness */
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.app-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+
+  color: #fff;
+  background: var(--color-primary);
+  border-radius: 12px;
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ========================================
+   3. Navegación
+======================================== */
+
+#app-header nav {
+  min-width: 0;
 }
 
 #app-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
-  list-style: none;
-  padding: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 #app-nav a {
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 10px 12px;
+
+  color: #52525b;
+  border-radius: 9px;
+
   text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
 }
 
 #app-nav a:hover {
-  color: cyan;
+  color: var(--color-primary);
+  background: #eff6ff;
 }
 
-#app-login {
-  color: black;
-  background-color: white;
-  padding: 6px 14px;
-  border-radius: 4px;
-  text-decoration: none;
+#app-nav a.active {
+  color: var(--color-primary-hover);
+  background: #dbeafe;
 }
+
+/* ========================================
+   4. Usuario autenticado
+======================================== */
+
+.user-session {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.user-session-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 220px;
+}
+
+.user-session-email {
+  max-width: 100%;
+  color: #27272a;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Píldora de rol */
+
+.user-role {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+}
+
+.role-socio {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #bbf7d0;
+}
+
+.role-entrenador {
+  color: #1d4ed8;
+  background: #dbeafe;
+  border-color: #bfdbfe;
+}
+
+.role-administrador {
+  color: #7e22ce;
+  background: #f3e8ff;
+  border-color: #e9d5ff;
+}
+
+/* ========================================
+   5. Enlace de inicio de sesión
+======================================== */
+
+.app-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 10px 16px;
+
+  color: #fff;
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: background-color 0.18s ease;
+}
+
+.app-login:hover {
+  color: #fff;
+  background: var(--color-primary-hover);
+}
+
+/* Foco visible para teclado */
+
+#app-header a:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 35%);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   6. Contenido y footer
+======================================== */
 
 #app-page {
   flex: 1;
-  padding: 20px;
+  width: 100%;
+  min-width: 0;
+  padding: 28px 5%;
 }
 
 #app-footer {
-  background-color: cyan;
-  padding: 10px 16px;
+  padding: 20px 5%;
+  background: #fff;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+#app-footer p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   7. Tablet
+======================================== */
+
+@media (max-width: 1100px) {
+  #app-header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  #app-header nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  #app-nav {
+    justify-content: flex-start;
+  }
+
+  .user-session,
+  .app-login {
+    margin-left: auto;
+  }
+}
+
+/* ========================================
+   8. Celulares
+======================================== */
+
+@media (max-width: 600px) {
+  #app-header {
+    gap: 16px;
+    padding: 14px 16px;
+  }
+
+  .app-brand {
+    font-size: 18px;
+  }
+
+  .app-brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  #app-header nav {
+    width: 100%;
+  }
+
+  #app-nav {
+    justify-content: flex-start;
+    gap: 4px;
+  }
+
+  #app-nav a {
+    min-height: 38px;
+    padding: 9px 10px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .user-session-info {
+    max-width: 190px;
+  }
+
+  .user-session-email {
+    font-size: 12px;
+  }
+
+  #app-page {
+    padding: 20px 16px;
+  }
+
+  #app-footer {
+    padding: 18px 16px;
+  }
 }

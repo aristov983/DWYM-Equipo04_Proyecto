@@ -1,57 +1,232 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-body {
+/* ========================================
+   1. Variables globales
+======================================== */
+
+:root {
   font-family: 'Inter', sans-serif;
+  color: #18181b;
+  background: #f8fafc;
+
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-text: #18181b;
+  --color-muted: #71717a;
+  --color-border: #e4e4e7;
+  --color-danger: #dc2626;
+
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 2px 8px rgb(15 23 42 / 4%);
+  --shadow-md: 0 8px 24px rgb(15 23 42 / 8%);
+}
+
+/* ========================================
+   2. Normalización y estilos base
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text);
+  background: #f8fafc;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
-  font-family: 'Inter', sans-serif;
   font-weight: 500;
 }
 
-/* Para celulares y pantallas chicas */
-@media (max-width: 768px) {
-  #app-header {
-    flex-direction: column;
-    padding: 12px;
-    gap: 12px;
-  }
-
-  #app-header h1 {
-    margin: 0;
-  }
-
-  #app-nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  #app-nav a {
-    font-size: 14px;
-  }
-
-  #app-login {
-    margin-bottom: 8px;
-  }
-
-  #app-page {
-    padding: 12px;
-  }
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
-/* Para celulares muy chicos */
-@media (max-width: 480px) {
-  #app-nav {
-    flex-direction: column;
-    gap: 16px;
-  }
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: break-word;
+}
 
-  #app-nav a {
-    font-size: 16px;
-  }
+/* ========================================
+   3. Formularios reutilizables
+======================================== */
 
-  #app-header {
-    gap: 16px;
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.campo label {
+  color: #27272a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.campo textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: #a1a1aa;
+}
+
+.campo input:hover,
+.campo textarea:hover,
+.campo select:hover {
+  border-color: #a1a1aa;
+}
+
+.campo input:focus-visible,
+.campo textarea:focus-visible,
+.campo select:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+.campo input.invalid,
+.campo textarea.invalid,
+.campo select.invalid {
+  border-color: var(--color-danger);
+}
+
+.campo input.invalid:focus-visible,
+.campo textarea.invalid:focus-visible,
+.campo select.invalid:focus-visible {
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 10%);
+}
+
+.ayuda {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.campo output {
+  color: var(--color-danger);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   4. Botones reutilizables
+======================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 48px;
+  padding: 12px 18px;
+
+  color: #fff;
+  background: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-md);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  box-shadow: 0 4px 12px rgb(37 99 235 / 20%);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 30%);
+  outline-offset: 3px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ========================================
+   5. Accesibilidad y movimiento
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

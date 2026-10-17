@@ -1,18 +1,41 @@
 <div id="app-layout">
   <header id="app-header">
-    <h1>SoyFitness</h1>
+    <a class="app-brand" routerLink="/inicio">
+      <span class="app-brand-icon">S</span>
+      <span>SoyFitness</span>
+    </a>
 
-    <nav>
+    <nav aria-label="Navegación principal">
       <ul id="app-nav">
-        <li><a routerLink="/inicio">Inicio</a></li>
-        <li><a routerLink="/novedades">Novedades</a></li>
-        <li><a routerLink="/socio">Dashboard Socio</a></li>
-        <li><a routerLink="/entrenador">Dashboard Entrenador</a></li>
-        <li><a routerLink="/admin">Dashboard Administrador</a></li>
+        <li><a routerLink="/inicio" routerLinkActive="active">Inicio</a></li>
+        <li><a routerLink="/novedades" routerLinkActive="active">Novedades</a></li>
+        <li><a routerLink="/socio" routerLinkActive="active">Dashboard Socio</a></li>
+        <li><a routerLink="/entrenador" routerLinkActive="active">Dashboard Entrenador</a></li>
+        <li><a routerLink="/admin" routerLinkActive="active">Dashboard Administrador</a></li>
       </ul>
     </nav>
 
-    <a id="app-login" routerLink="/login">Log in</a>
+    @if (authService.user(); as usuario) {
+      <div class="user-session">
+        <div class="user-session-info">
+          <span class="user-session-email">{{ usuario.email }}</span>
+
+          @switch (usuario.rol) {
+            @case ('socio') {
+              <span class="user-role role-socio">Socio</span>
+            }
+            @case ('entrenador') {
+              <span class="user-role role-entrenador">Entrenador</span>
+            }
+            @case ('administrador') {
+              <span class="user-role role-administrador">Administrador</span>
+            }
+          }
+        </div>
+      </div>
+    } @else {
+      <a class="app-login" id="app-login" routerLink="/login"> Iniciar sesión </a>
+    }
   </header>
 
   <main id="app-page">
@@ -20,6 +43,7 @@
   </main>
 
   <footer id="app-footer">
-    <p>© 2026 - SoyFitness</p>
+    <p>© 2026 SoyFitness. Todos los derechos reservados.</p>
   </footer>
 </div>
+```

@@ -1,0 +1,48 @@
+<form class="form login-form" novalidate (submit)="submitForm($event)">
+  <div class="campo">
+    <label for="email">Correo electrónico</label>
+
+    <input
+      id="email"
+      type="email"
+      placeholder="nombre@ejemplo.com"
+      autocomplete="email"
+      [formField]="loginForm.email"
+      [class.invalid]="loginForm.email().touched() && loginForm.email().invalid()"
+    />
+
+    <small class="ayuda"> Ingresá el correo asociado a tu cuenta. </small>
+
+    @if (loginForm.email().touched() && loginForm.email().invalid()) {
+      <output>
+        {{ loginForm.email().errors()[0].message }}
+      </output>
+    }
+  </div>
+
+  <div class="campo">
+    <div class="login-password-label">
+      <label for="password">Contraseña</label>
+    </div>
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Ingresá tu contraseña"
+      autocomplete="current-password"
+      [formField]="loginForm.password"
+      [class.invalid]="loginForm.password().touched() && loginForm.password().invalid()"
+    />
+
+    @if (loginForm.password().touched() && loginForm.password().invalid()) {
+      <output>
+        {{ loginForm.password().errors()[0].message }}
+      </output>
+    }
+  </div>
+
+  <button class="btn-primary" type="submit">
+    Iniciar sesión
+    <span aria-hidden="true">→</span>
+  </button>
+</form>

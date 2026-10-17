@@ -3,8 +3,10 @@
  *
  * Se usa en Auth.Service
  */
+export type RolUsuario = 'administrador' | 'entrenador' | 'socio';
+
 export type UsuarioAuth = {
   id_usuario: number;
   email: string;
-  rol: string[];
+  rol: RolUsuario;
 };
