@@ -170,7 +170,7 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
 			schema: {
 				summary: "Actualizar mis datos de contacto",
 				description:
-					"Permite al socio autenticado actualizar sus propios datos de contacto (nombre, apellido, email, telefono) sin depender del administrador. Todas las propiedades del body son opcionales.",
+					"Permite al usuario autenticado actualizar sus propios datos de contacto (nombre, apellido, email, telefono) sin depender del administrador. Todas las propiedades del body son opcionales.",
 				tags: ["Usuarios"],
 				body: SocioDatosPatchSchema,
 				response: { 200: MisDatosSchema },
@@ -287,6 +287,25 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
 			);
 
 			return reply.status(200).send(entrenadorDadoDeBaja);
+		},
+	);
+
+	fastify.delete(
+		"/mis-datos",
+		{
+			schema: {
+				summary: "Eliminar mi cuenta",
+				description:
+					"El usuario autenticado se da de baja y se anonimizan sus datos personales (Ley N° 18331). Se conserva el historial sin datos identificatorios.",
+				tags: ["Usuarios"],
+				response: { 204: Type.Null() },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate],
+		},
+		async (request, reply) => {
+			await usuarioRepository.anonimizarUsuario(request.user.id_usuario);
+			return reply.status(204).send(null);
 		},
 	);
 };

@@ -1,5 +1,5 @@
 import { BadCredentials, WrongCurrentPassword } from "../errors/authErrors.ts";
-import { NotFound } from "../errors/usuariosErrors.ts";
+import { NotFound, UltimoAdmin } from "../errors/usuariosErrors.ts";
 import { myPool } from "../plugins/db.ts";
 import type {
 	PatchSocioBody,
@@ -416,6 +416,74 @@ export class UsuarioRepository {
 		}
 
 		return res.rows[0];
+	}
+
+	async anonimizarUsuario(id: number): Promise<void> {
+		const client = await myPool.connect();
+
+		try {
+			await client.query("BEGIN");
+
+			const usuario = await client.query(
+				`SELECT rol FROM public.usuarios
+				WHERE id_usuario = $1 AND estado = 'activo' FOR UPDATE`,
+				[id],
+			);
+			if (usuario.rowCount === 0) {
+				throw new NotFound("");
+			}
+			const rol = usuario.rows[0].rol;
+
+			// No dejar el sistema sin administradores
+			if (rol === "administrador") {
+				const otros = await client.query(
+					`SELECT 1 FROM public.usuarios
+    				WHERE rol = 'administrador' AND estado = 'activo' AND id_usuario <> $1`,
+					[id],
+				);
+				if (otros.rowCount === 0) {
+					throw new UltimoAdmin();
+				}
+			}
+
+			// Se pisan los datos personales; la fila queda para no romper el historial
+			await client.query(
+				`UPDATE public.usuarios SET
+			nombre = 'Usuario',
+			apellido = 'eliminado',
+			email = 'eliminado-' || id_usuario || '@eliminado.invalid',
+			telefono = NULL,
+			fecha_nacimiento = NULL,
+			altura_cm = NULL,
+			objetivo = NULL,
+			observaciones = NULL,
+			estado = 'inactivo'
+			WHERE id_usuario = $1`,
+				[id],
+			);
+
+			// Sin credenciales ya no puede iniciar sesión
+			await client.query(
+				`DELETE FROM public.usuarios_credenciales WHERE id_usuario = $1`,
+				[id],
+			);
+
+			// Si es socio, se cancela su membresía activa
+			if (rol === "socio") {
+				await client.query(
+					`UPDATE public.membresias SET estado = 'cancelada'
+					WHERE id_socio = $1 AND estado = 'activa'`,
+					[id],
+				);
+			}
+
+			await client.query("COMMIT");
+		} catch (error) {
+			await client.query("ROLLBACK");
+			throw error;
+		} finally {
+			client.release();
+		}
 	}
 }
 

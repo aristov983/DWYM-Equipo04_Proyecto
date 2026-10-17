@@ -1,9 +1,15 @@
 import createError from "@fastify/error";
 
 export const NotFound = createError(
-  "ERR_NOT_FOUND",
-  "Usuario no encontrado",
-  404,
+	"ERR_NOT_FOUND",
+	"Usuario no encontrado",
+	404,
+);
+
+export const UltimoAdmin = createError(
+	"ERR_LAST_ADMIN",
+	"No se puede eliminar al único administrador activo",
+	409,
 );
 
 /**
