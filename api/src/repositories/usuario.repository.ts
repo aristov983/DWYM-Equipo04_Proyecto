@@ -84,59 +84,68 @@ export class UsuarioRepository {
   }
 
   async createSocio(data: SocioCreateBody): Promise<Socio> {
-    const consulta = `
-      INSERT INTO public.usuarios (
-        email,
-        telefono,
-        password_hash,
-        nombre,
-        apellido,
-        rol,
-        estado,
-        fecha_nacimiento,
-        altura_cm,
-        objetivo,
-        observaciones
-      )
-      VALUES (
-        $1,
-        $2,
-        crypt($3, gen_salt('bf')),
-        $4,
-        $5,
-        'socio',
-        'activo',
-        $6,
-        $7,
-        $8,
-        $9
-      )
-      RETURNING
-        id_usuario,
-        nombre,
-        apellido,
-        email,
-        telefono,
-        estado,
-        fecha_alta,
-        fecha_nacimiento,
-        altura_cm,
-        objetivo,
-        observaciones;
-    `;
-    const res = await myPool.query(consulta, [
-      data.email,
-      data.telefono ?? null,
-      data.password,
-      data.nombre,
-      data.apellido,
-      data.info_deportiva?.fecha_nacimiento ?? null,
-      data.info_deportiva?.altura_cm ?? null,
-      data.info_deportiva?.objetivo ?? null,
-      data.info_deportiva?.observaciones ?? null,
-    ]);
+    const client = await myPool.connect();
 
-    return res.rows[0];
+    try {
+      await client.query("BEGIN");
+
+      const res = await client.query(
+        `
+          INSERT INTO public.usuarios (
+            email,
+            telefono,
+            nombre,
+            apellido,
+            rol,
+            estado,
+            fecha_nacimiento,
+            altura_cm,
+            objetivo,
+            observaciones
+          )
+          VALUES ($1, $2, $3, $4, 'socio', 'activo', $5, $6, $7, $8)
+          RETURNING
+            id_usuario,
+            nombre,
+            apellido,
+            email,
+            telefono,
+            estado,
+            fecha_alta,
+            fecha_nacimiento,
+            altura_cm,
+            objetivo,
+            observaciones;
+        `,
+        [
+          data.email,
+          data.telefono ?? null,
+          data.nombre,
+          data.apellido,
+          data.info_deportiva?.fecha_nacimiento ?? null,
+          data.info_deportiva?.altura_cm ?? null,
+          data.info_deportiva?.objetivo ?? null,
+          data.info_deportiva?.observaciones ?? null,
+        ],
+      );
+
+      await client.query(
+        `
+          INSERT INTO public.usuarios_credenciales (id_usuario, password_hash)
+          VALUES ($1, crypt($2, gen_salt('bf')));
+        `,
+        [res.rows[0].id_usuario, data.password],
+      );
+
+      await client.query("COMMIT");
+
+      return res.rows[0];
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
   }
 
   async update(
@@ -224,45 +233,57 @@ export class UsuarioRepository {
   }
 
   async createEntrenador(data: EntrenadorCreateBody): Promise<Entrenador> {
-    const consulta = `
-			INSERT INTO public.usuarios (
-			email,
-			telefono,
-			password_hash,
-			nombre,
-			apellido,
-			rol,
-			estado
-			)
-			VALUES (
-			$1,
-			$2,
-			crypt($3, gen_salt('bf')),
-			$4,
-			$5,
-			'entrenador',
-			'activo'
-			)
-			RETURNING
-			id_usuario,
-			email,
-			telefono,
-			nombre,
-			apellido,
-			rol,
-			estado,
-			TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta;
-		`;
+    const client = await myPool.connect();
 
-    const res = await myPool.query(consulta, [
-      data.email,
-      data.telefono ?? null,
-      data.password,
-      data.nombre,
-      data.apellido,
-    ]);
+    try {
+      await client.query("BEGIN");
 
-    return res.rows[0];
+      const res = await client.query(
+        `
+          INSERT INTO public.usuarios (
+            email,
+            telefono,
+            nombre,
+            apellido,
+            rol,
+            estado
+          )
+          VALUES ($1, $2, $3, $4, 'entrenador', 'activo')
+          RETURNING
+            id_usuario,
+            email,
+            telefono,
+            nombre,
+            apellido,
+            rol,
+            estado,
+            TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta;
+        `,
+        [
+          data.email,
+          data.telefono ?? null,
+          data.nombre,
+          data.apellido,
+        ],
+      );
+
+      await client.query(
+        `
+          INSERT INTO public.usuarios_credenciales (id_usuario, password_hash)
+          VALUES ($1, crypt($2, gen_salt('bf')));
+        `,
+        [res.rows[0].id_usuario, data.password],
+      );
+
+      await client.query("COMMIT");
+
+      return res.rows[0];
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
   }
 
   async getSociosBySituacion(
