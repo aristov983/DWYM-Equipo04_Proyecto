@@ -6,6 +6,7 @@ import type {
   Socio,
   SocioBaja,
   Usuario,
+  UsuarioPayload,
   SocioCreateBody,
   EntrenadorCreateBody,
   Entrenador,
@@ -16,7 +17,7 @@ import type {
 } from "../schemas/usuario-schemas.ts";
 
 export class UsuarioRepository {
-  async auth(email: string, password: string): Promise<Usuario> {
+  async auth(email: string, password: string): Promise<UsuarioPayload> {
     const consulta = `SELECT u.id_usuario, u.nombre, u.apellido, u.email, u.rol, u.estado FROM public.usuarios u 
 	JOIN public.usuarios_credenciales p ON u.id_usuario = p.id_usuario 
 	WHERE u.email = $1 AND p.password_hash = crypt($2, p.password_hash) AND u.estado = $3`;
@@ -35,6 +36,31 @@ export class UsuarioRepository {
 
   async getAll(): Promise<Usuario[]> {
     throw new Error("Not implemented");
+  }
+
+  async getUsuarioById(id: number): Promise<Usuario> {
+    const consulta = `
+      SELECT
+        id_usuario,
+        email,
+        telefono,
+        nombre,
+        apellido,
+        rol,
+        estado,
+        TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,
+        TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta
+      FROM public.usuarios
+      WHERE id_usuario = $1
+    `;
+
+    const res = await myPool.query(consulta, [id]);
+
+    if (res.rowCount === 0) {
+      throw new NotFound("");
+    }
+
+    return res.rows[0];
   }
 
   async getById(id: string): Promise<Socio> {
