@@ -1,7 +1,7 @@
 import fp from "fastify-plugin";
 import jwt, { type FastifyJwtNamespace } from "@fastify/jwt";
 import type { FastifyReply, FastifyRequest } from "fastify";
-import type { Usuario } from "../schemas/usuario-schemas.ts";
+import type { UsuarioPayload } from "../schemas/usuario-schemas.ts";
 import { ForbiddenError } from "../errors/authErrors.ts";
 
 /**
@@ -64,7 +64,7 @@ declare module "fastify" {
  */
 declare module "@fastify/jwt" {
   interface FastifyJWT {
-    payload: Usuario;
-    user: Usuario;
+    payload: UsuarioPayload;
+    user: UsuarioPayload;
   }
 }

@@ -18,13 +18,22 @@ const EstadoUsuario = Type.Union([
 export const UsuarioTypeSchema = Type.Object({
   id_usuario: Type.Integer(),
   email: Type.String({ minLength: 1, maxLength: 120 }),
-  telefono: Type.String({ maxLength: 30 }),
+  telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
   nombre: Type.String({ maxLength: 60 }),
   apellido: Type.String({ maxLength: 60 }),
   rol: RolUsuario,
   estado: EstadoUsuario,
-  fecha_nacimiento: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+  fecha_nacimiento: Type.Union([
+    Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+    Type.Null(),
+  ]),
   fecha_alta: Type.String({ maxLength: 11 }),
+});
+
+export const UsuarioPayloadSchema = Type.Object({
+  id_usuario: Type.Integer(),
+  email: Type.String({ format: "email", maxLength: 120 }),
+  rol: RolUsuario,
 });
 
 export const UsuarioAuthSchema = Type.Object(
@@ -251,6 +260,7 @@ export const EntrenadorBajaSchema = Type.Object({
 
 //Tipo usuario
 export type Usuario = Static<typeof UsuarioTypeSchema>;
+export type UsuarioPayload = Static<typeof UsuarioPayloadSchema>;
 
 //Tipos para socios
 export type Socio = Static<typeof SocioGetSchema>;
