@@ -1,26 +1,25 @@
 <div id="app-layout">
   <header id="app-header">
-    <h1>GYM</h1>
+    <h1>SoyFitness</h1>
+
+    <nav>
+      <ul id="app-nav">
+        <li><a routerLink="/inicio">Inicio</a></li>
+        <li><a routerLink="/novedades">Novedades</a></li>
+        <li><a routerLink="/socio">Dashboard Socio</a></li>
+        <li><a routerLink="/entrenador">Dashboard Entrenador</a></li>
+        <li><a routerLink="/admin">Dashboard Administrador</a></li>
+      </ul>
+    </nav>
+
     <a id="app-login" routerLink="/login">Log in</a>
   </header>
-  <div id="app-medio">
-    <aside id="app-sidebar">
-      <nav>
-        <ul>
-          <!--El router link permite que al dar click a alguno de estos elementos nos rediriga-->
-          <li><a routerLink="/inicio">Inicio</a></li>
-          <li><a routerLink="/novedades">Novedades</a></li>
-          <li><a routerLink="/socio">Dashboard Socio</a></li>
-          <li><a routerLink="/entrenador">Dashboard Entrenador</a></li>
-          <li><a routerLink="/admin">Dashboard Administrador</a></li>
-        </ul>
-      </nav>
-    </aside>
 
-    <main id="app-page">
-      <router-outlet />
-      <!-- Esto es lo único que se reemplaza según la pagina en la que estemos-->
-    </main>
-  </div>
-  <footer id="app-footer"><p>© 2026 - CUCU</p></footer>
+  <main id="app-page">
+    <router-outlet />
+  </main>
+
+  <footer id="app-footer">
+    <p>© 2026 - SoyFitness</p>
+  </footer>
 </div>

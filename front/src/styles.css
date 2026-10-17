@@ -1,1 +1,57 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+
+/* Para celulares y pantallas chicas */
+@media (max-width: 768px) {
+  #app-header {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  #app-header h1 {
+    margin: 0;
+  }
+
+  #app-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  #app-nav a {
+    font-size: 14px;
+  }
+
+  #app-login {
+    margin-bottom: 8px;
+  }
+
+  #app-page {
+    padding: 12px;
+  }
+}
+
+/* Para celulares muy chicos */
+@media (max-width: 480px) {
+  #app-nav {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  #app-nav a {
+    font-size: 16px;
+  }
+
+  #app-header {
+    gap: 16px;
+  }
+}

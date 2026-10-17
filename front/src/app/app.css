@@ -1,6 +1,3 @@
-/* Esto es una forma de crear una clase con un estilo para introducirlo en elementos html
-*/
-
 #app-layout {
   display: flex;
   flex-direction: column;
@@ -14,6 +11,29 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 16px;
+  gap: 20px;
+}
+
+#app-header h1 {
+  margin: 16px 0;
+}
+
+#app-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#app-nav a {
+  color: white;
+  text-decoration: none;
+}
+
+#app-nav a:hover {
+  color: cyan;
 }
 
 #app-login {
@@ -24,21 +44,12 @@
   text-decoration: none;
 }
 
-#app-medio {
-  display: flex;
+#app-page {
   flex: 1;
+  padding: 20px;
 }
 
 #app-footer {
   background-color: cyan;
-}
-
-#app-sidebar {
-  width: 240px;
-  background-color: gainsboro;
-}
-
-#app-page {
-  flex: 1;
-  overflow-y: auto;
+  padding: 10px 16px;
 }
