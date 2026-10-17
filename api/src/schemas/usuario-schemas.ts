@@ -42,6 +42,13 @@ export const UsuarioListadoSchema = Type.Object({
 	usuarios: Type.Array(UsuarioTypeSchema),
 });
 
+export const CambiarPasswordSchema = Type.Object({
+	password_actual: Type.String({ minLength: 1 }),
+	password_nueva: Type.String({ minLength: 8 }),
+});
+
+export type CambiarPasswordBody = Static<typeof CambiarPasswordSchema>;
+
 export type UsuarioListado = Static<typeof UsuarioListadoSchema>;
 
 export const UsuarioAuthSchema = Type.Object(

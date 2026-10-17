@@ -1,4 +1,4 @@
-import { BadCredentials } from "../errors/authErrors.ts";
+import { BadCredentials, WrongCurrentPassword } from "../errors/authErrors.ts";
 import { NotFound } from "../errors/usuariosErrors.ts";
 import { myPool } from "../plugins/db.ts";
 import type {
@@ -291,6 +291,25 @@ export class UsuarioRepository {
 			throw error;
 		} finally {
 			client.release();
+		}
+	}
+
+	async cambiarPassword(
+		id: number,
+		actual: string,
+		nueva: string,
+	): Promise<void> {
+		const consulta = `
+      UPDATE public.usuarios_credenciales
+      SET password_hash = crypt($3, gen_salt('bf'))
+      WHERE id_usuario = $1
+        AND password_hash = crypt($2, password_hash);
+    `;
+
+		const res = await myPool.query(consulta, [id, actual, nueva]);
+
+		if (res.rowCount === 0) {
+			throw new WrongCurrentPassword();
 		}
 	}
 
