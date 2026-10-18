@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from './services/auth.service';
 
 @Component({
@@ -12,4 +12,10 @@ export class App {
   protected readonly title = signal('front');
 
   private readonly authService = inject(AuthService);
+  readonly #router = inject(Router);
+
+  protected async logout(): Promise<void> {
+    this.authService.logout();
+    await this.#router.navigateByUrl('/inicio');
+  }
 }
