@@ -116,6 +116,27 @@ Para importar el catálogo de ejercicios, desde la raíz y con las dependencias 
 ```bash
 node --env-file-if-exists=api/.env bd/04_load_exercises.mjs --file api/exercises-dataset/data/exercises.json
 ```
+## 🔑 Usuarios de prueba
+
+Los siguientes usuarios se crean al ejecutar `bd/03_seed.sql`. Todos comparten
+la misma contraseña:
+
+**Contraseña: `Gimnasio2026!`**
+
+| Rol | Email | Nombre |
+|---|---|---|
+| Administrador | `admin@gimnasio.uy` | Laura Melnik |
+| Entrenador | `emmanuel@gimnasio.uy` | Emmanuel Aristov |
+| Entrenador | `nicolas@gimnasio.uy` | Nicolas Diaz |
+| Socio | `candela@mail.com` | Candela Carbone |
+| Socio | `martin.perez@mail.com` | Martin Perez |
+
+El seed carga además otros cinco socios activos y un socio dado de baja
+(`joaquin.mendez@mail.com`, estado `inactivo`) para probar el filtro de
+estado y la baja lógica.
+
+Las contraseñas se guardan hasheadas con bcrypt en la tabla
+`usuarios_credenciales`, usando `crypt()` de la extensión `pgcrypto`.
 
 ---
 
