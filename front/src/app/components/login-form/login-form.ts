@@ -38,6 +38,13 @@ export class LoginFormComponent {
     });
   });
 
+  // Mostrar/ocultar la contraseña.
+  public readonly verPassword = signal(false);
+
+  public togglePassword(): void {
+    this.verPassword.update((v) => !v);
+  }
+
   public submitForm(event: Event): void {
     event.preventDefault();
 

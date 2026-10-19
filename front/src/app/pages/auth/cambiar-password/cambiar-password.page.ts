@@ -39,6 +39,15 @@ export class CambiarPasswordPage {
     });
   });
 
+  // Mostrar/ocultar cada campo por separado.
+  public readonly verActual = signal(false);
+  public readonly verNueva = signal(false);
+  public readonly verRepetida = signal(false);
+
+  public toggle(campo: { update: (fn: (v: boolean) => boolean) => void }) {
+    campo.update((v) => !v);
+  }
+
   public async submitForm(evento: Event) {
     evento.preventDefault();
     this.error.set(null);
