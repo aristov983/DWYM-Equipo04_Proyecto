@@ -36,3 +36,28 @@ export type SocioPatch = {
   telefono?: string;
   estado?: 'activo' | 'inactivo';
 };
+
+//para socio con cuenta
+export type SocioEstado = {
+  id_socio: number;
+  nombre: string;
+  apellido: string;
+  email: string;
+  estado_usuario: 'activo' | 'inactivo';
+  plan: string | null;
+  id_membresia: number | null;
+  fecha_inicio: string | null;
+  fecha_vencimiento: string | null;
+  precio_acordado: number | null;
+  total_pagado: number;
+  saldo_pendiente: number | null;
+  situacion: 'Al dia' | 'Moroso';
+};
+
+export type SocioBaja = {
+  id_usuario: number;
+  nombre: string;
+  apellido: string;
+  estado: 'activo' | 'inactivo';
+  membresia_cancelada: boolean;
+};

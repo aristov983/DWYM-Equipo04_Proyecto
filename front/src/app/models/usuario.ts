@@ -18,3 +18,9 @@ export type Usuario = {
   fecha_nacimiento: string | null;
   fecha_alta: string;
 };
+
+//el GET /usuarios tenia total en UsuarioListadoSchema
+export type UsuarioListado = {
+  total: number;
+  usuarios: Usuario[];
+};
