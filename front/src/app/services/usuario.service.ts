@@ -1,0 +1,76 @@
+import { inject, Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { UsuarioListado, RolUsuario } from '../models/usuario';
+import { Socio, SocioCreate, SocioPatch, SocioEstado, SocioBaja } from '../models/socio';
+import { Entrenador, EntrenadorCreate } from '../models/entrenador';
+import { MisDatos } from '../models/usuario';
+
+@Service()
+export class UsuarioService {
+  readonly #baseUrl = environment.apiUrl + '/usuarios';
+  readonly #httpClient = inject(HttpClient);
+
+  //total usuarios
+  public async getUsuarios(rol?: RolUsuario) {
+    const url = rol ? `${this.#baseUrl}?rol=${rol}` : this.#baseUrl;
+    return firstValueFrom(this.#httpClient.get<UsuarioListado>(url));
+  }
+
+  //socios
+
+  public async getSociosPorEstado(estado: 'al_dia' | 'moroso') {
+    return firstValueFrom(
+      this.#httpClient.get<SocioEstado[]>(`${this.#baseUrl}/socios?estado=${estado}`),
+    );
+  }
+
+  public async getSocio(id: number) {
+    return firstValueFrom(this.#httpClient.get<Socio>(`${this.#baseUrl}/socios/${id}`));
+  }
+
+  public async crearSocio(socio: SocioCreate) {
+    return firstValueFrom(this.#httpClient.post<Socio>(`${this.#baseUrl}/socios`, socio));
+  }
+
+  public async actualizarSocio(id: number, cambios: SocioPatch) {
+    return firstValueFrom(
+      this.#httpClient.patch<SocioPatch>(`${this.#baseUrl}/socios/${id}`, cambios),
+    );
+  }
+
+  public async darDeBajaSocio(id: number) {
+    return firstValueFrom(this.#httpClient.delete<SocioBaja>(`${this.#baseUrl}/socios/${id}`));
+  }
+
+  //entrenadores
+
+  public async crearEntrenador(entrenador: EntrenadorCreate) {
+    return firstValueFrom(
+      this.#httpClient.post<Entrenador>(`${this.#baseUrl}/entrenadores`, entrenador),
+    );
+  }
+
+  public async actualizarEntrenador(id: number, cambios: Partial<EntrenadorCreate>) {
+    return firstValueFrom(
+      this.#httpClient.patch<MisDatos>(`${this.#baseUrl}/entrenadores/${id}`, cambios),
+    );
+  }
+
+  public async darDeBajaEntrenador(id: number) {
+    return firstValueFrom(this.#httpClient.delete(`${this.#baseUrl}/entrenadores/${id}`));
+  }
+
+  //mis datos para cualquier usuario logueado
+
+  public async actualizarMisDatos(cambios: Partial<MisDatos>) {
+    return firstValueFrom(
+      this.#httpClient.patch<MisDatos>(`${this.#baseUrl}/mis-datos`, cambios),
+    );
+  }
+
+  public async borrarMiCuenta() {
+    return firstValueFrom(this.#httpClient.delete(`${this.#baseUrl}/mis-datos`));
+  }
+}
