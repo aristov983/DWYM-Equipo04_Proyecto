@@ -13,7 +13,7 @@ const ejerciciosRoutes: FastifyPluginAsyncTypebox = async (
   opts,
 ): Promise<void> => {
   fastify.get(
-    "/ejercicios",
+    "/",
     {
       schema: {
         summary: "Buscar y listar ejercicios",

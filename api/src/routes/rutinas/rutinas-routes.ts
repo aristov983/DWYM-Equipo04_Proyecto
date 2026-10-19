@@ -15,7 +15,7 @@ const rutinasRoutes: FastifyPluginAsyncTypebox = async (
 ): Promise<void> => {
   // CREAR PLANTILLA DE RUTINA
   fastify.post(
-    "/rutinas",
+    "/",
     {
       schema: {
         summary: "Crear plantilla de rutina",
@@ -51,7 +51,7 @@ const rutinasRoutes: FastifyPluginAsyncTypebox = async (
 
   //CONSULTAR MI RUTINA DEL DIA
   fastify.get(
-    "/rutinas/mis-rutinas",
+    "/mis-rutinas",
     {
       schema: {
         summary: "Consultar los ejercicios del dia",
