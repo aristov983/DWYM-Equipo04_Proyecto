@@ -4,7 +4,7 @@ import { Routes } from "@angular/router";
 export const socioRoutes: Routes = [
     {
         path: '',
-        title: 'Dashboard del socio',
+        title: 'Panel del socio',
         loadComponent: async () => {
             const module = await import('./socio-dashboard/socio-dashboard.page');
             return module.SocioDashboardPage;

@@ -12,3 +12,8 @@ export type Login = {
 export type LoginResponse = {
   token: string;
 };
+
+export type CambiarPassword = {
+  password_actual: string;
+  password_nueva: string;
+};

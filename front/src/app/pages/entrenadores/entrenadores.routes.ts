@@ -4,7 +4,7 @@ import { Routes } from "@angular/router";
 export const entrenadoresRoutes: Routes = [
     {
         path: '',
-        title: 'Dashboard del entrenador',
+        title: 'Panel del entrenador',
         loadComponent: async () => {
             const module = await import('./entrenador-dashboard/entrenador-dashboard.page');
             return module.EntrenadorDashboardPage;

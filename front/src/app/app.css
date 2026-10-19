@@ -111,6 +111,7 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  gap: 10px;
 }
 
 .user-session-info {
@@ -165,10 +166,14 @@
 }
 
 /* ========================================
-   5. Enlace de inicio de sesión
+   5. Botones del header
 ======================================== */
 
-.app-login {
+/* Mismo aspecto para "Iniciar sesión", "Cambiar contraseña" y
+   "Cerrar sesión", sean <a> o <button>. */
+
+.app-login,
+.btn-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -178,23 +183,29 @@
 
   color: #fff;
   background: var(--color-primary);
+  border: none;
   border-radius: var(--radius-md);
 
   text-decoration: none;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
 
   transition: background-color 0.18s ease;
 }
 
-.app-login:hover {
+.app-login:hover,
+.btn-header:hover {
   color: #fff;
   background: var(--color-primary-hover);
 }
 
 /* Foco visible para teclado */
 
-#app-header a:focus-visible {
+#app-header a:focus-visible,
+#app-header button:focus-visible {
   outline: 3px solid rgb(37 99 235 / 35%);
   outline-offset: 3px;
 }
@@ -214,7 +225,7 @@
   padding: 20px 5%;
   background: #fff;
   border-top: 1px solid var(--color-border);
-  text-align: center;
+  text-align: left;
 }
 
 #app-footer p {

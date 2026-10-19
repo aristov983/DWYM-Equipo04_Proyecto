@@ -2,7 +2,7 @@ import { computed, inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { UsuarioAuth, RolUsuario } from '../models/usuario-auth';
-import { Login, LoginResponse } from '../models/login';
+import { CambiarPassword, Login, LoginResponse } from '../models/login';
 import { firstValueFrom } from 'rxjs';
 import { Usuario } from '../models/usuario';
 
@@ -42,6 +42,10 @@ export class AuthService {
 
   public async doLogin(data: Login) {
     return firstValueFrom(this.#httpClient.post(this.#baseUrl + '/login', data));
+  }
+
+  public async cambiarPassword(data: CambiarPassword) {
+    return firstValueFrom(this.#httpClient.patch(this.#baseUrl + '/password', data));
   }
 
   public async fetchUser(): Promise<UsuarioAuth> {

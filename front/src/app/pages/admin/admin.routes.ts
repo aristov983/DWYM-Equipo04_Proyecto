@@ -4,7 +4,7 @@ import { Routes } from "@angular/router";
 export const adminRoutes: Routes = [
     {
         path: '',
-        title: 'Dashboard del administrador',
+        title: 'Panel del administrador',
         loadComponent: async () => {
             const module = await import('./admin-dashboard/admin-dashboard.page');
             return module.AdminDashboardPage;
@@ -16,7 +16,7 @@ export const adminRoutes: Routes = [
         path: 'socios',
         title: 'Socios',
         loadComponent: async () => {
-            const module = await import('./admin-socios/admin-socios.page');
+            const module = await import('./admin-dashboard/admin-socios/admin-socios.page');
             return module.AdminSociosPage;
         }
     },
@@ -24,7 +24,7 @@ export const adminRoutes: Routes = [
         path: 'socios/nuevo',
         title: 'Nuevo socio',
         loadComponent: async () => {
-            const module = await import('./admin-socios/admin-socios-nuevo/admin-socios-nuevo.page');
+            const module = await import('./admin-dashboard/admin-socios/admin-socios-nuevo/admin-socios-nuevo.page');
             return module.AdminSociosNuevoPage;
         }
     },
@@ -32,7 +32,7 @@ export const adminRoutes: Routes = [
         path: 'socios/:id',
         title: 'Detalle del socio',
         loadComponent: async () => {
-            const module = await import('./admin-socios/admin-socios-detalle/admin-socios-detalle.page');
+            const module = await import('./admin-dashboard/admin-socios/admin-socios-detalle/admin-socios-detalle.page');
             return module.AdminSociosDetallePage;
         }
     },
@@ -42,7 +42,7 @@ export const adminRoutes: Routes = [
         path: 'entrenadores',
         title: 'Entrenadores',
         loadComponent: async () => {
-            const module = await import('./admin-entrenadores/admin-entrenadores.page');
+            const module = await import('./admin-dashboard/admin-entrenadores/admin-entrenadores.page');
             return module.AdminEntrenadoresPage;
         }
     },
@@ -50,7 +50,7 @@ export const adminRoutes: Routes = [
         path: 'entrenadores/crear',
         title: 'Crear entrenador',
         loadComponent: async () => {
-            const module = await import('./admin-entrenadores/admin-entrenadores-crear/admin-entrenadores-crear.page');
+            const module = await import('./admin-dashboard/admin-entrenadores/admin-entrenadores-crear/admin-entrenadores-crear.page');
             return module.AdminEntrenadoresCrearPage;
         }
     },
@@ -58,7 +58,7 @@ export const adminRoutes: Routes = [
         path: 'entrenadores/:id',
         title: 'Detalle del entrenador',
         loadComponent: async () => {
-            const module = await import('./admin-entrenadores/admin-entrenadores-detalle/admin-entrenadores-detalle.page');
+            const module = await import('./admin-dashboard/admin-entrenadores/admin-entrenadores-detalle/admin-entrenadores-detalle.page');
             return module.AdminEntrenadoresDetallePage;
         }
     },
@@ -68,7 +68,7 @@ export const adminRoutes: Routes = [
         path: 'membresias',
         title: 'Membresías',
         loadComponent: async () => {
-            const module = await import('./admin-membresias/admin-membresias.page');
+            const module = await import('./admin-dashboard/admin-membresias/admin-membresias.page');
             return module.AdminMembresiasPage;
         }
     },
@@ -76,7 +76,7 @@ export const adminRoutes: Routes = [
         path: 'membresias/crear',
         title: 'Crear membresía',
         loadComponent: async () => {
-            const module = await import('./admin-membresias/admin-membresias-crear/admin-membresias-crear.page');
+            const module = await import('./admin-dashboard/admin-membresias/admin-membresias-crear/admin-membresias-crear.page');
             return module.AdminMembresiasCrearPage;
         }
     },
@@ -84,7 +84,7 @@ export const adminRoutes: Routes = [
         path: 'membresias/asignar',
         title: 'Asignar membresía',
         loadComponent: async () => {
-            const module = await import('./admin-membresias/admin-membresias-asignar/admin-membresias-asignar.page');
+            const module = await import('./admin-dashboard/admin-membresias/admin-membresias-asignar/admin-membresias-asignar.page');
             return module.AdminMembresiasAsignarPage;
         }
     },
@@ -92,7 +92,7 @@ export const adminRoutes: Routes = [
         path: 'membresias/:id/editar',
         title: 'Editar membresía',
         loadComponent: async () => {
-            const module = await import('./admin-membresias/admin-membresias-editar/admin-membresias-editar.page');
+            const module = await import('./admin-dashboard/admin-membresias/admin-membresias-editar/admin-membresias-editar.page');
             return module.AdminMembresiasEditarPage;
         }
     },
@@ -102,7 +102,7 @@ export const adminRoutes: Routes = [
         path: 'pagos',
         title: 'Pagos',
         loadComponent: async () => {
-            const module = await import('./admin-pagos/admin-pagos.page');
+            const module = await import('./admin-dashboard/admin-pagos/admin-pagos.page');
             return module.AdminPagosPage;
         }
     },
@@ -110,7 +110,7 @@ export const adminRoutes: Routes = [
         path: 'pagos/registrar',
         title: 'Registrar pago',
         loadComponent: async () => {
-            const module = await import('./admin-pagos/admin-pagos-registrar/admin-pagos-registrar.page');
+            const module = await import('./admin-dashboard/admin-pagos/admin-pagos-registrar/admin-pagos-registrar.page');
             return module.AdminPagosRegistrarPage;
         }
     },
@@ -118,7 +118,7 @@ export const adminRoutes: Routes = [
         path: 'pagos/vencidos',
         title: 'Pagos vencidos',
         loadComponent: async () => {
-            const module = await import('./admin-pagos/admin-pagos-vencidos/admin-pagos-vencidos.page');
+            const module = await import('./admin-dashboard/admin-pagos/admin-pagos-vencidos/admin-pagos-vencidos.page');
             return module.AdminPagosVencidosPage;
         }
     },
@@ -128,7 +128,7 @@ export const adminRoutes: Routes = [
         path: 'novedades',
         title: 'Novedades',
         loadComponent: async () => {
-            const module = await import('./admin-novedades/admin-novedades.page');
+            const module = await import('./admin-dashboard/admin-novedades/admin-novedades.page');
             return module.AdminNovedadesPage;
         }
     },
@@ -136,7 +136,7 @@ export const adminRoutes: Routes = [
         path: 'novedades/crear',
         title: 'Crear novedad',
         loadComponent: async () => {
-            const module = await import('./admin-novedades/admin-novedades-crear/admin-novedades-crear.page');
+            const module = await import('./admin-dashboard/admin-novedades/admin-novedades-crear/admin-novedades-crear.page');
             return module.AdminNovedadesCrearPage;
         }
     },
@@ -144,7 +144,7 @@ export const adminRoutes: Routes = [
         path: 'novedades/:id/editar',
         title: 'Editar novedad',
         loadComponent: async () => {
-            const module = await import('./admin-novedades/admin-novedades-editar/admin-novedades-editar.page');
+            const module = await import('./admin-dashboard/admin-novedades/admin-novedades-editar/admin-novedades-editar.page');
             return module.AdminNovedadesEditarPage;
         }
     },

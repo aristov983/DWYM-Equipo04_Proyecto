@@ -1,10 +1,11 @@
 import { Routes } from '@angular/router';
 import { guestGuard } from '../../guards/guest-guard';
+import { authenticatedGuard } from '../../guards/authenticated-guard';
 
 export const authRoutes: Routes = [
   {
     path: 'login',
-    title: 'Log in',
+    title: 'Iniciar Sesión',
     canActivate: [guestGuard],
     loadComponent: async () => {
       const module = await import('./login/login.page');
@@ -19,4 +20,13 @@ export const authRoutes: Routes = [
       return module.RecuperarPasswordPage;
     },
   },
+  {
+    path: 'cambiar-password',
+    title: 'Cambiar contraseña',
+    canActivate: [authenticatedGuard],
+    loadComponent: async () => {
+      const module = await import('./cambiar-password/cambiar-password.page');
+      return module.CambiarPasswordPage;
+    }
+  }
 ];
