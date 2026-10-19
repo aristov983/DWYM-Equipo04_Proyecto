@@ -24,3 +24,12 @@ export type UsuarioListado = {
   total: number;
   usuarios: Usuario[];
 };
+
+//mis datos
+export type MisDatos = {
+  id_usuario: number;
+  nombre: string;
+  apellido: string;
+  email: string;
+  telefono: string | null;
+};
