@@ -9,9 +9,9 @@
       <ul id="app-nav">
         <li><a routerLink="/inicio" routerLinkActive="active">Inicio</a></li>
         <li><a routerLink="/novedades" routerLinkActive="active">Novedades</a></li>
-        <li><a routerLink="/socio" routerLinkActive="active">Dashboard Socio</a></li>
-        <li><a routerLink="/entrenador" routerLinkActive="active">Dashboard Entrenador</a></li>
-        <li><a routerLink="/admin" routerLinkActive="active">Dashboard Administrador</a></li>
+        @if (authService.isAuthenticated()) {
+          <li><a [routerLink]="authService.homeUrl()" routerLinkActive="active">Mi panel</a></li>
+        }
       </ul>
     </nav>
 
@@ -32,6 +32,7 @@
             }
           }
         </div>
+        <button type="button" class="btn-logout" (click)="logout()">Cerrar sesión</button>
       </div>
     } @else {
       <a class="app-login" id="app-login" routerLink="/login"> Iniciar sesión </a>

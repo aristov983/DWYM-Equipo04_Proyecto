@@ -1,245 +1,313 @@
 import {
-  Type,
-  type FastifyPluginAsyncTypebox,
+	Type,
+	type FastifyPluginAsyncTypebox,
 } from "@fastify/type-provider-typebox";
 import {
-  SocioGetSchema,
-  SocioPatchSchema,
-  SocioCreateSchema,
-  SocioBajaSchema,
-  EntrenadorCreateSchema,
-  EntrenadorResponseSchema,
-  EntrenadorBajaSchema,
-  SocioEstadoSchema,
-  SocioDatosPatchSchema,
-  SocioDatosSchema,
+	SocioGetSchema,
+	SocioPatchSchema,
+	SocioCreateSchema,
+	SocioBajaSchema,
+	EntrenadorCreateSchema,
+	EntrenadorResponseSchema,
+	EntrenadorBajaSchema,
+	SocioEstadoSchema,
+	SocioDatosPatchSchema,
+	SocioDatosSchema,
+	UsuarioListadoSchema,
+	MisDatosSchema,
+	EntrenadorPatchSchema,
 } from "../../schemas/usuario-schemas.ts";
 import { usuarioRepository } from "../../repositories/usuario.repository.ts";
 
 const usuariosRoutes: FastifyPluginAsyncTypebox = async (
-  fastify,
-  opts,
+	fastify,
+	opts,
 ): Promise<void> => {
-  //Rutas usuarios/socios
+	//Rutas usuarios/socios
 
-  //VER DATOS DE UN SOCIO
-  fastify.get(
-    "/socios/:id_socio",
-    {
-      schema: {
-        summary: "Ver los datos de un socio",
-        description:
-          "Visualiza los datos de un socio. Requiere ser entrenador o administrador.",
-        tags: ["Usuarios"],
-        params: Type.Object({ id_socio: Type.String() }),
-        response: { 200: SocioGetSchema },
-        security: [{ bearerAuth: [] }],
-      },
-      onRequest: [fastify.authenticate, fastify.isTrainerOrAdmin],
-    },
-    async (request, reply) => {
-      const datosUsuario = await usuarioRepository.getById(
-        request.params.id_socio,
-      );
+	fastify.get(
+		"/",
+		{
+			schema: {
+				summary: "Listar usuarios",
+				description:
+					"Devuelve el listado de usuarios y la cantidad total. Filtro opcional por rol. Requiere ser administrador.",
+				tags: ["Usuarios"],
+				querystring: Type.Object({
+					rol: Type.Optional(
+						Type.String({ enum: ["administrador", "entrenador", "socio"] }),
+					),
+				}),
+				response: { 200: UsuarioListadoSchema },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate, fastify.checkAdmin],
+		},
+		async (request, reply) => {
+			const listado = await usuarioRepository.getAll(request.query.rol);
+			return reply.status(200).send(listado);
+		},
+	);
 
-      return reply.status(200).send(datosUsuario);
-    },
-  );
+	//VER DATOS DE UN SOCIO
+	fastify.get(
+		"/socios/:id_socio",
+		{
+			schema: {
+				summary: "Ver los datos de un socio",
+				description:
+					"Visualiza los datos de un socio. Requiere ser entrenador o administrador.",
+				tags: ["Usuarios"],
+				params: Type.Object({ id_socio: Type.String() }),
+				response: { 200: SocioGetSchema },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate, fastify.isTrainerOrAdmin],
+		},
+		async (request, reply) => {
+			const datosUsuario = await usuarioRepository.getById(
+				request.params.id_socio,
+			);
 
-  //FILTRO SOCIOS POR ESTADO
-  fastify.get(
-    "/socios",
-    {
-      schema: {
-        summary: "Filtrar socios por estado",
-        description:
-          "Permite a un administrador consultar socios filtrados por su situación de cuenta.",
-        tags: ["Usuarios"],
+			return reply.status(200).send(datosUsuario);
+		},
+	);
 
-        querystring: Type.Object({
-          estado: Type.String({
-            enum: ["al_dia", "moroso"],
-          }),
-        }),
+	//FILTRO SOCIOS POR ESTADO
+	fastify.get(
+		"/socios",
+		{
+			schema: {
+				summary: "Filtrar socios por estado",
+				description:
+					"Permite a un administrador consultar socios filtrados por su situación de cuenta.",
+				tags: ["Usuarios"],
 
-        response: {
-          200: Type.Array(SocioEstadoSchema),
-        },
+				querystring: Type.Object({
+					estado: Type.String({
+						enum: ["al_dia", "moroso"],
+					}),
+				}),
 
-        security: [{ bearerAuth: [] }],
-      },
+				response: {
+					200: Type.Array(SocioEstadoSchema),
+				},
 
-      onRequest: [fastify.authenticate, fastify.checkAdmin],
-    },
+				security: [{ bearerAuth: [] }],
+			},
 
-    async (request, reply) => {
-      let situacion: "Al dia" | "Moroso";
+			onRequest: [fastify.authenticate, fastify.checkAdmin],
+		},
 
-      if (request.query.estado === "al_dia") {
-        situacion = "Al dia";
-      } else {
-        situacion = "Moroso";
-      }
+		async (request, reply) => {
+			let situacion: "Al dia" | "Moroso";
 
-      const socios = await usuarioRepository.getSociosBySituacion(situacion);
+			if (request.query.estado === "al_dia") {
+				situacion = "Al dia";
+			} else {
+				situacion = "Moroso";
+			}
 
-      return reply.status(200).send(socios);
-    },
-  );
+			const socios = await usuarioRepository.getSociosBySituacion(situacion);
 
-  //ALTA A SOCIO
-  fastify.post(
-    "/socios",
-    {
-      schema: {
-        summary: "Dar de alta un socio",
-        description: "Permite a un administrador registrar un nuevo socio.",
-        tags: ["Usuarios"],
-        body: SocioCreateSchema,
-        response: {
-          201: SocioGetSchema,
-        },
-        security: [{ bearerAuth: [] }],
-      },
-      onRequest: [fastify.authenticate, fastify.checkAdmin],
-    },
-    async (request, reply) => {
-      const socio = await usuarioRepository.createSocio(request.body);
+			return reply.status(200).send(socios);
+		},
+	);
 
-      return reply.status(201).send(socio);
-    },
-  );
+	//ALTA A SOCIO
+	fastify.post(
+		"/socios",
+		{
+			schema: {
+				summary: "Dar de alta un socio",
+				description: "Permite a un administrador registrar un nuevo socio.",
+				tags: ["Usuarios"],
+				body: SocioCreateSchema,
+				response: {
+					201: SocioGetSchema,
+				},
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate, fastify.checkAdmin],
+		},
+		async (request, reply) => {
+			const socio = await usuarioRepository.createSocio(request.body);
 
-  //MODIFICAR DATOS DE UN SOCIO
-  fastify.patch(
-    "/socios/:id_socio",
-    {
-      schema: {
-        summary: "Modificar datos de un socio",
-        description:
-          "Modifica los datos solamente de usuarios con rol socio, todas las propiedades del body son opcionales. Requiere ser administrador",
-        tags: ["Usuarios"],
-        body: SocioPatchSchema,
-        params: Type.Object({ id_socio: Type.String() }),
-        response: { 200: SocioPatchSchema },
-        security: [{ bearerAuth: [] }],
-      },
-      onRequest: [fastify.authenticate, fastify.checkAdmin],
-    },
-    async (request, reply) => {
-      const usuarioActualizado = await usuarioRepository.update(
-        request.params.id_socio,
-        request.body,
-      );
+			return reply.status(201).send(socio);
+		},
+	);
 
-      return reply.status(200).send(usuarioActualizado);
-    },
-  );
+	//MODIFICAR DATOS DE UN SOCIO
+	fastify.patch(
+		"/socios/:id_socio",
+		{
+			schema: {
+				summary: "Modificar datos de un socio",
+				description:
+					"Modifica los datos solamente de usuarios con rol socio, todas las propiedades del body son opcionales. Requiere ser administrador",
+				tags: ["Usuarios"],
+				body: SocioPatchSchema,
+				params: Type.Object({ id_socio: Type.String() }),
+				response: { 200: SocioPatchSchema },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate, fastify.checkAdmin],
+		},
+		async (request, reply) => {
+			const usuarioActualizado = await usuarioRepository.update(
+				request.params.id_socio,
+				request.body,
+			);
 
-  //MODIFICAR MIS DATOS DE CONTACTO
-  fastify.patch(
-    "/socios/mis-datos",
-    {
-      schema: {
-        summary: "Actualizar mis datos de contacto",
-        description:
-          "Permite al socio autenticado actualizar sus propios datos de contacto (nombre, apellido, email, telefono) sin depender del administrador. Todas las propiedades del body son opcionales.",
-        tags: ["Usuarios"],
-        body: SocioDatosPatchSchema,
-        response: { 200: SocioDatosSchema },
-        security: [{ bearerAuth: [] }],
-      },
-      onRequest: [fastify.authenticate],
-    },
-    async (request, reply) => {
-      const misDatosActualizados = await usuarioRepository.updateMisDatos(
-        request.user.id_usuario,
-        request.body,
-      );
+			return reply.status(200).send(usuarioActualizado);
+		},
+	);
 
-      return reply.status(200).send(misDatosActualizados);
-    },
-  );
+	//MODIFICAR MIS DATOS DE CONTACTO
+	fastify.patch(
+		"/mis-datos",
+		{
+			schema: {
+				summary: "Actualizar mis datos de contacto",
+				description:
+					"Permite al usuario autenticado actualizar sus propios datos de contacto (nombre, apellido, email, telefono) sin depender del administrador. Todas las propiedades del body son opcionales.",
+				tags: ["Usuarios"],
+				body: SocioDatosPatchSchema,
+				response: { 200: MisDatosSchema },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate],
+		},
+		async (request, reply) => {
+			const datos = await usuarioRepository.updateMisDatos(
+				request.user.id_usuario,
+				request.body,
+			);
 
-  //BAJA A SOCIO
-  fastify.delete(
-    "/socios/:id_socio",
-    {
-      schema: {
-        summary: "Dar de baja a un socio",
-        description:
-          "Da de baja a un usuario con rol socio: le retira el acceso al sistema y cancela su membresia activa para detener los cobros futuros. El historial del socio no se borra. Requiere ser administrador.",
-        tags: ["Usuarios"],
-        params: Type.Object({ id_socio: Type.String() }),
-        response: { 200: SocioBajaSchema },
-        security: [{ bearerAuth: [] }],
-      },
-      onRequest: [fastify.authenticate, fastify.checkAdmin],
-    },
-    async (request, reply) => {
-      const socioDadoDeBaja = await usuarioRepository.darDeBajaSocio(
-        request.params.id_socio,
-      );
+			return reply.status(200).send(datos);
+		},
+	);
 
-      return reply.status(200).send(socioDadoDeBaja);
-    },
-  );
+	//BAJA A SOCIO
+	fastify.delete(
+		"/socios/:id_socio",
+		{
+			schema: {
+				summary: "Dar de baja a un socio",
+				description:
+					"Da de baja a un usuario con rol socio: le retira el acceso al sistema y cancela su membresia activa para detener los cobros futuros. El historial del socio no se borra. Requiere ser administrador.",
+				tags: ["Usuarios"],
+				params: Type.Object({ id_socio: Type.String() }),
+				response: { 200: SocioBajaSchema },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate, fastify.checkAdmin],
+		},
+		async (request, reply) => {
+			const socioDadoDeBaja = await usuarioRepository.darDeBajaSocio(
+				request.params.id_socio,
+			);
 
-  //Rutas usuarios/entrenadores
+			return reply.status(200).send(socioDadoDeBaja);
+		},
+	);
 
-  //ALTA A UN ENTRENADOR
-  fastify.post(
-    "/entrenadores",
-    {
-      schema: {
-        summary: "Dar de alta un entrenador",
-        description:
-          "Permite a un administrador registrar un nuevo entrenador y habilitar su acceso al sistema.",
-        tags: ["Usuarios"],
-        body: EntrenadorCreateSchema,
-        response: {
-          201: EntrenadorResponseSchema,
-        },
-        security: [{ bearerAuth: [] }],
-      },
+	//Rutas usuarios/entrenadores
 
-      onRequest: [fastify.authenticate, fastify.checkAdmin],
-    },
+	//ALTA A UN ENTRENADOR
+	fastify.post(
+		"/entrenadores",
+		{
+			schema: {
+				summary: "Dar de alta un entrenador",
+				description:
+					"Permite a un administrador registrar un nuevo entrenador y habilitar su acceso al sistema.",
+				tags: ["Usuarios"],
+				body: EntrenadorCreateSchema,
+				response: {
+					201: EntrenadorResponseSchema,
+				},
+				security: [{ bearerAuth: [] }],
+			},
 
-    async (request, reply) => {
-      const entrenador = await usuarioRepository.createEntrenador(request.body);
+			onRequest: [fastify.authenticate, fastify.checkAdmin],
+		},
 
-      return reply.status(201).send(entrenador);
-    },
-  );
+		async (request, reply) => {
+			const entrenador = await usuarioRepository.createEntrenador(request.body);
 
-  //BAJA A UN ENTRENADOR
-  fastify.delete(
-    "/entrenadores/:id_entrenador",
-    {
-      schema: {
-        summary: "Dar de baja a un entrenador",
-        description:
-          "Da de baja a un entrenador, revocando su acceso al sistema. El historial del entrenador no se borra. Requiere ser administrador.",
-        tags: ["Usuarios"],
-        params: Type.Object({
-          id_entrenador: Type.String(),
-        }),
-        response: {
-          200: EntrenadorBajaSchema,
-        },
-        security: [{ bearerAuth: [] }],
-      },
-      onRequest: [fastify.authenticate, fastify.checkAdmin],
-    },
-    async (request, reply) => {
-      const entrenadorDadoDeBaja = await usuarioRepository.darDeBajaEntrenador(
-        request.params.id_entrenador,
-      );
+			return reply.status(201).send(entrenador);
+		},
+	);
 
-      return reply.status(200).send(entrenadorDadoDeBaja);
-    },
-  );
+	fastify.patch(
+		"/entrenadores/:id_entrenador",
+		{
+			schema: {
+				summary: "Modificar datos de un entrenador",
+				tags: ["Usuarios"],
+				params: Type.Object({ id_entrenador: Type.String() }),
+				body: EntrenadorPatchSchema,
+				response: { 200: MisDatosSchema },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate, fastify.checkAdmin],
+		},
+		async (request, reply) => {
+			const e = await usuarioRepository.updateEntrenador(
+				request.params.id_entrenador,
+				request.body,
+			);
+			return reply.status(200).send(e);
+		},
+	);
+
+	//BAJA A UN ENTRENADOR
+	fastify.delete(
+		"/entrenadores/:id_entrenador",
+		{
+			schema: {
+				summary: "Dar de baja a un entrenador",
+				description:
+					"Da de baja a un entrenador, revocando su acceso al sistema. El historial del entrenador no se borra. Requiere ser administrador.",
+				tags: ["Usuarios"],
+				params: Type.Object({
+					id_entrenador: Type.String(),
+				}),
+				response: {
+					200: EntrenadorBajaSchema,
+				},
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate, fastify.checkAdmin],
+		},
+		async (request, reply) => {
+			const entrenadorDadoDeBaja = await usuarioRepository.darDeBajaEntrenador(
+				request.params.id_entrenador,
+			);
+
+			return reply.status(200).send(entrenadorDadoDeBaja);
+		},
+	);
+
+	fastify.delete(
+		"/mis-datos",
+		{
+			schema: {
+				summary: "Eliminar mi cuenta",
+				description:
+					"El usuario autenticado se da de baja y se anonimizan sus datos personales (Ley N° 18331). Se conserva el historial sin datos identificatorios.",
+				tags: ["Usuarios"],
+				response: { 204: Type.Null() },
+				security: [{ bearerAuth: [] }],
+			},
+			onRequest: [fastify.authenticate],
+		},
+		async (request, reply) => {
+			await usuarioRepository.anonimizarUsuario(request.user.id_usuario);
+			return reply.status(204).send(null);
+		},
+	);
 };
 
 export default usuariosRoutes;

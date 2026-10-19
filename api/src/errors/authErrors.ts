@@ -1,21 +1,27 @@
 import createError from "@fastify/error";
 
+export const WrongCurrentPassword = createError(
+	"ERR_WRONG_PASSWORD",
+	"La contraseña actual es incorrecta",
+	400,
+);
+
 export const ForbiddenError = createError(
-  "ERR_NOT_AUTHORIZED",
-  "Usted no tiene los permisos para realizar esta acción",
-  403,
+	"ERR_NOT_AUTHORIZED",
+	"Usted no tiene los permisos para realizar esta acción",
+	403,
 );
 
 export const NotLogedError = createError(
-  "ERR_WHO_ARE_YOU",
-  "No está autenticado.",
-  401,
+	"ERR_WHO_ARE_YOU",
+	"No está autenticado.",
+	401,
 );
 
 export const BadCredentials = createError(
-  "ERR_INVALID_CREDENTIALS",
-  "Usuario o contraseña incorrectos",
-  401,
+	"ERR_INVALID_CREDENTIALS",
+	"Usuario o contraseña incorrectos",
+	401,
 );
 
 /**
