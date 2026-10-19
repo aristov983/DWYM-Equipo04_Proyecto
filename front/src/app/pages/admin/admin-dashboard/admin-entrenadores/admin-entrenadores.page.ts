@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { UsuarioService } from '../../../../services/usuario.service';
 
 @Component({
   imports: [RouterLink],
@@ -8,9 +9,14 @@ import { RouterLink } from '@angular/router';
   templateUrl: './admin-entrenadores.page.html',
 })
 export class AdminEntrenadoresPage {
-  entrenadores = [
-    { id: 1, nombre: 'Entrenador 1' },
-    { id: 2, nombre: 'Entrenador 2' },
-    { id: 3, nombre: 'Entrenador 3' },
-  ];
+  readonly #usuarioService = inject(UsuarioService);
+
+  protected readonly entrenadoresResource = resource({
+    defaultValue: { total: 0, usuarios: [] },
+    params: () => ({}),
+    loader: async () => this.#usuarioService.getUsuarios('entrenador'),
+  });
+
+  protected readonly entrenadores = computed(() => this.entrenadoresResource.value().usuarios);
+  protected readonly total = computed(() => this.entrenadoresResource.value().total);
 }
