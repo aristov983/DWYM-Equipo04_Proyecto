@@ -155,6 +155,67 @@ p {
   box-shadow: 0 0 0 3px rgb(220 38 38 / 10%);
 }
 
+.campo input:read-only,
+.campo textarea:read-only {
+  color: var(--color-muted);
+  background: #f4f4f5;
+  cursor: not-allowed;
+}
+
+/* Variante chica, para botones dentro de tablas y listados. */
+
+.btn-sm {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+td .btn-sm + .btn-sm {
+  margin-left: 6px;
+}
+
+/* Variante destructiva: dar de baja, eliminar. */
+
+.btn-peligro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  background: var(--color-danger);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  font-family: inherit;
+  font-weight: 600;
+
+  transition: background-color 0.2s ease;
+}
+
+.btn-peligro:hover {
+  background: #b91c1c;
+}
+
+.btn-peligro:focus-visible {
+  outline: 3px solid rgb(220 38 38 / 30%);
+  outline-offset: 3px;
+}
+
+/* Error que no pertenece a un campo: api caida, email repetido, etc. */
+
+.error-api {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+
+  color: #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+
+  font-size: 14px;
+}
+
 /* Campo de contraseña con boton de mostrar/ocultar */
 
 .campo-password {
@@ -264,6 +325,33 @@ p {
   opacity: 0.6;
   cursor: not-allowed;
   box-shadow: none;
+}
+
+/* Version chica, para botones dentro de tablas y listados */
+
+.btn-sm {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* Para dar de baja o eliminar en rojo */
+.btn-peligro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  background: var(--color-danger);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.btn-peligro:hover {
+  background: #b91c1c;
 }
 
 /* ========================================

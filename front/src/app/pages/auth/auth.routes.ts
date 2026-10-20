@@ -12,6 +12,17 @@ export const authRoutes: Routes = [
       return module.LoginPage;
     },
   },
+
+  {
+    path: 'mi-cuenta',
+    title: 'Mi cuenta',
+    canActivate: [authenticatedGuard],
+    loadComponent: async () => {
+      const module = await import('./mi-cuenta/mi-cuenta.page');
+      return module.MiCuentaPage;
+    },
+  },
+
   {
     path: 'recuperar-password',
     title: 'Recuperar contraseña',
@@ -27,6 +38,6 @@ export const authRoutes: Routes = [
     loadComponent: async () => {
       const module = await import('./cambiar-password/cambiar-password.page');
       return module.CambiarPasswordPage;
-    }
-  }
+    },
+  },
 ];

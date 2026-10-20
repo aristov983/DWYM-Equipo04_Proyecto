@@ -1,1 +1,16 @@
-<p>admin-entrenadores-detalle works!</p>
+<h2>Editar entrenador</h2>
+
+@if (error(); as mensaje) {
+  <p class="error-api">{{ mensaje }}</p>
+}
+
+@if (entrenadorResource.value(); as entrenador) {
+  <app-entrenadores-form
+    [entrenador]="entrenador"
+    (entrenadorSubmit)="onGuardarEntrenador($event)"
+  />
+} @else {
+  <p>No se encontró el entrenador.</p>
+}
+
+<p><a routerLink="/admin/entrenadores">Volver al listado</a></p>

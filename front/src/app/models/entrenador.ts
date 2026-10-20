@@ -18,3 +18,14 @@ export type EntrenadorCreate = {
   nombre: string;
   apellido: string;
 };
+
+//para el formulario dependiendo si es editar o crear
+export type EntrenadorFormValue = {
+  nombre: string;
+  apellido: string;
+  email: string;
+  telefono: string;
+  password: string;
+};
+
+export type EntrenadorDatos = Omit<EntrenadorFormValue, 'password'>;

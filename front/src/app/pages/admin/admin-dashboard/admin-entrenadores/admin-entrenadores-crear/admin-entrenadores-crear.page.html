@@ -1,1 +1,9 @@
-<p>admin-entrenadores-crear works!</p>
+<h2>Nuevo entrenador</h2>
+
+@if (error(); as mensaje) {
+  <p class="error-api">{{ mensaje }}</p>
+}
+
+<app-entrenadores-form (entrenadorSubmit)="onGuardarEntrenador($event)" />
+
+<p><a routerLink="/admin/entrenadores">Volver al listado</a></p>

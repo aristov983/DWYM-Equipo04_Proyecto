@@ -1,8 +1,12 @@
-<button type="button" routerLink="crear">Crear entrenador</button>
+<button class="btn-primary" type="button" routerLink="crear">Crear entrenador</button>
 
 <h2>Entrenadores</h2>
 
 <p>Total de entrenadores: <strong>{{ total() }}</strong></p>
+
+@if (error(); as mensaje) {
+  <p class="error-api">{{ mensaje }}</p>
+}
 
 <table>
   <thead>
@@ -12,7 +16,7 @@
       <th>Teléfono</th>
       <th>Estado</th>
       <th>Alta</th>
-      <th></th>
+      <th>Acciones</th>
     </tr>
   </thead>
   <tbody>
@@ -23,7 +27,21 @@
         <td>{{ s.telefono ?? '—' }}</td>
         <td>{{ s.estado }}</td>
         <td>{{ s.fecha_alta }}</td>
-        <td><button type="button" [routerLink]="[s.id_usuario]">Detalle</button></td>
+        <td>
+          <button class="btn-primary btn-sm" type="button" [routerLink]="[s.id_usuario]">
+            Detalle
+          </button>
+
+          @if (s.estado === 'activo') {
+            <button
+              class="btn-peligro btn-sm"
+              type="button"
+              (click)="darDeBaja(s.id_usuario, s.nombre + ' ' + s.apellido)"
+            >
+              Dar de baja
+            </button>
+          }
+        </td>
       </tr>
     } @empty {
       <tr>

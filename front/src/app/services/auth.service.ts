@@ -1,7 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { UsuarioAuth, RolUsuario } from '../models/usuario-auth';
+import { RolUsuario } from '../models/usuario-auth';
 import { CambiarPassword, Login, LoginResponse } from '../models/login';
 import { firstValueFrom } from 'rxjs';
 import { Usuario } from '../models/usuario';
@@ -19,10 +19,11 @@ export class AuthService {
   readonly #httpClient = inject(HttpClient);
   readonly #token = signal<string | null>(null);
 
-  readonly #user = signal<UsuarioAuth | null>(null);
+  readonly #user = signal<Usuario | null>(null);
+  public readonly user = this.#user.asReadonly();
+
 
   public readonly token = this.#token.asReadonly();
-  public readonly user = this.#user.asReadonly();
 
   public readonly isAuthenticated = computed(() => this.#user() !== null);
 
@@ -36,7 +37,7 @@ export class AuthService {
     this.#token.set(token);
   }
 
-  public setUser(usuario: UsuarioAuth | null) {
+  public setUser(usuario: Usuario | null) {
     this.#user.set(usuario);
   }
 
@@ -48,8 +49,8 @@ export class AuthService {
     return firstValueFrom(this.#httpClient.patch(this.#baseUrl + '/password', data));
   }
 
-  public async fetchUser(): Promise<UsuarioAuth> {
-    return firstValueFrom(this.#httpClient.get<UsuarioAuth>(`${this.#baseUrl}/me`));
+  public async fetchUser(): Promise<Usuario> {
+    return firstValueFrom(this.#httpClient.get<Usuario>(`${this.#baseUrl}/me`));
   }
 
   // No invoca la API: solo descarta la sesión en el front

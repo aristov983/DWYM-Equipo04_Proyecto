@@ -45,6 +45,9 @@ export class UsuarioService {
   }
 
   //entrenadores
+  public async getEntrenador(id: number) {
+    return firstValueFrom(this.#httpClient.get<Entrenador>(`${this.#baseUrl}/entrenadores/${id}`));
+  }
 
   public async crearEntrenador(entrenador: EntrenadorCreate) {
     return firstValueFrom(
@@ -65,9 +68,7 @@ export class UsuarioService {
   //mis datos para cualquier usuario logueado
 
   public async actualizarMisDatos(cambios: Partial<MisDatos>) {
-    return firstValueFrom(
-      this.#httpClient.patch<MisDatos>(`${this.#baseUrl}/mis-datos`, cambios),
-    );
+    return firstValueFrom(this.#httpClient.patch<MisDatos>(`${this.#baseUrl}/mis-datos`, cambios));
   }
 
   public async borrarMiCuenta() {

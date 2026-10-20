@@ -61,3 +61,9 @@ export type SocioBaja = {
   estado: 'activo' | 'inactivo';
   membresia_cancelada: boolean;
 };
+
+//tipo nuevo para el form para reutilizarlo cuando queremos editar o crear
+export type SocioFormValue = Omit<Socio, 'id_usuario' | 'fecha_alta' | 'altura_cm'> & {
+  password: string;
+  altura_cm: number | null;
+};

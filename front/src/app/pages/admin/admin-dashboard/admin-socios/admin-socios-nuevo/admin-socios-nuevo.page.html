@@ -1,1 +1,9 @@
-<p>admin-socios-nuevo works!</p>
+<h2>Nuevo socio</h2>
+
+@if (error(); as mensaje) {
+  <p class="error-api">{{ mensaje }}</p>
+}
+
+<app-socios-form (socioSubmit)="onGuardarSocio($event)" />
+
+<p><a routerLink="/admin/socios">Volver al listado</a></p>
