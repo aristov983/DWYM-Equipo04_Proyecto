@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AdminDashboardPage } from '../../admin/admin-dashboard/admin-dashboard.page';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, AdminDashboardPage],
   selector: 'app-novedades',
   styleUrl: './novedades.page.css',
   templateUrl: './novedades.page.html',

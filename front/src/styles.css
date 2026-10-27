@@ -174,6 +174,15 @@ td .btn-sm + .btn-sm {
   margin-left: 6px;
 }
 
+/* margenes */
+ span + button {
+  margin-top: 10px;
+}
+
+span + span {
+  margin-top: 10px;
+}
+
 /* Variante destructiva: dar de baja, eliminar. */
 
 .btn-peligro {
@@ -367,4 +376,111 @@ td .btn-sm + .btn-sm {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* home */
+.intro {
+  color: #666;
+  margin: 0 0 1.5rem;
+  max-width: 34rem;
+}
+
+.accesos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.acceso {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 15rem;
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+
+.acceso:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.acceso__numero {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #3f68b5;
+}
+
+.acceso__titulo {
+  font-weight: 600;
+  color: #3f68b5;
+
+}
+
+.acceso__texto {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* tarjetas de novedades */
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.tarjeta {
+  background: white;
+  border: 1px solid #e4e4e4;
+  padding: 1.25rem;
+  width: 17rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+
+.tarjeta:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.tarjeta h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  color: #1a1a1a;
+}
+
+/* los datos (grupo, prioridad, estado, creada) en gris */
+.tarjeta p {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* el primer parrafo es la descripcion */
+.tarjeta p:first-of-type {
+  color: #333;
+  margin-bottom: 0.9rem;
+}
+
+/* el ultimo parrafo lleva la linea que separa de los botones */
+.tarjeta p:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #eee;
+}
+
+.tarjeta button {
+  margin-top: 0.9rem;
 }
