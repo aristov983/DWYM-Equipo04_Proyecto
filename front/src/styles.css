@@ -175,7 +175,7 @@ td .btn-sm + .btn-sm {
 }
 
 /* margenes */
- span + button {
+span + button {
   margin-top: 10px;
 }
 
@@ -423,7 +423,6 @@ span + span {
 .acceso__titulo {
   font-weight: 600;
   color: #3f68b5;
-
 }
 
 .acceso__texto {
@@ -483,4 +482,13 @@ span + span {
 
 .tarjeta button {
   margin-top: 0.9rem;
+}
+
+/* ======== ESTILOS A PARTIR DE REFACTOR CON IONIC ========*/
+
+ion-content {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
 }
