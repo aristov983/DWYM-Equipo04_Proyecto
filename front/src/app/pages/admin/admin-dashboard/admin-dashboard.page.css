@@ -1,7 +1,23 @@
-.cantidad-socios {
-  color: greenyellow;
+ion-col {
+  display: flex;
 }
 
-ion-card {
-  --border-radius: var(--radius-card);
+ion-col > ion-card {
+  flex: 1;
+  margin-inline: 0;
+}
+
+ion-card-title ion-icon {
+  margin-right: 6px;
+  vertical-align: text-bottom;
+}
+
+.cantidad {
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.card-btn {
+  margin: 0;
 }

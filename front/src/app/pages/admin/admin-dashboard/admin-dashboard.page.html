@@ -1,40 +1,140 @@
 <ion-content>
-  <ion-grid>
-    <!--FILA 1-->
-    <ion-row>
-      <!--COLUMNA 1-->
-      <ion-col size="6" size-md="8" size-lg="4">
+  <div class="page-container">
+    <ion-grid>
+      <ion-row>
         <!-- CARD SOCIOS -->
-        <ion-card>
-          <ion-card-header>
-            <ion-card-title>
-              <ion-icon name="people"></ion-icon>
-              Socios</ion-card-title
-            >
-            <ion-card-subtitle class="cantidad-socios">
-              @if (!sociosResource.error()) {
-                {{ sociosResource.value()?.total }} socios
-              } @else {
-                Error: No se pudieron cargar los socios
-              }
-            </ion-card-subtitle>
-          </ion-card-header>
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="people"></ion-icon>
+                Socios
+              </ion-card-title>
+              <ion-card-subtitle class="cantidad">
+                @if (sociosResource.error()) {
+                  Error: No se pudieron cargar los socios
+                } @else if (sociosResource.hasValue()) {
+                  {{ sociosResource.value()?.total }} socios
+                } @else {
+                  Cargando…
+                }
+              </ion-card-subtitle>
+            </ion-card-header>
 
-          <ion-card-content>
-            <ion-button shape="round" class="socios-btn" [routerLink]="['socios']"
-              >Gestionar Socios <ion-icon name="arrow-forward"></ion-icon
-            ></ion-button>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+            <ion-card-content>
+              <ion-button shape="round" class="card-btn" [routerLink]="['socios']">
+                Gestionar Socios
+                <ion-icon slot="end" name="arrow-forward"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <!-- CARD ENTRENADORES -->
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="fitness"></ion-icon>
+                Entrenadores
+              </ion-card-title>
+              <ion-card-subtitle class="cantidad">
+                @if (entrenadoresResource.error()) {
+                  Error: No se pudieron cargar los entrenadores
+                } @else if (entrenadoresResource.hasValue()) {
+                  {{ entrenadoresResource.value()?.total }} entrenadores
+                } @else {
+                  Cargando…
+                }
+              </ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content>
+              <ion-button shape="round" class="card-btn" [routerLink]="['entrenadores']">
+                Gestionar Entrenadores
+                <ion-icon slot="end" name="arrow-forward"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <!-- CARD MEMBRESÍAS -->
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="card"></ion-icon>
+                Membresías
+              </ion-card-title>
+              <ion-card-subtitle class="cantidad">Planes y asignaciones a socios</ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content>
+              <ion-button shape="round" class="card-btn" [routerLink]="['membresias']">
+                Gestionar Membresías
+                <ion-icon slot="end" name="arrow-forward"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <!-- CARD PAGOS -->
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="cash"></ion-icon>
+                Pagos
+              </ion-card-title>
+              <ion-card-subtitle class="cantidad">
+                @if (morososResource.error()) {
+                  Error: No se pudieron cargar los morosos
+                } @else if (morososResource.hasValue()) {
+                  {{ morososResource.value()?.length }} socios morosos
+                } @else {
+                  Cargando…
+                }
+              </ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content>
+              <ion-button shape="round" class="card-btn" [routerLink]="['pagos']">
+                Gestionar Pagos
+                <ion-icon slot="end" name="arrow-forward"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <!-- CARD NOVEDADES -->
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="newspaper"></ion-icon>
+                Novedades
+              </ion-card-title>
+              <ion-card-subtitle class="cantidad">
+                @if (novedadesResource.error() || publicadasResource.error()) {
+                  Error: No se pudieron cargar las novedades
+                } @else if (novedadesResource.hasValue() && publicadasResource.hasValue()) {
+                  {{ novedadesResource.value()?.length }} novedades ·
+                  {{ publicadasResource.value()?.length }} publicadas
+                } @else {
+                  Cargando…
+                }
+              </ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content>
+              <ion-button shape="round" class="card-btn" [routerLink]="['novedades']">
+                Gestionar Novedades
+                <ion-icon slot="end" name="arrow-forward"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
 </ion-content>
-
-<!-- <ul>
-  <li><a routerLink="socios">Socios</a></li>
-  <li><a routerLink="entrenadores">Entrenadores</a></li>
-  <li><a routerLink="membresias">Membresías</a></li>
-  <li><a routerLink="pagos">Pagos</a></li>
-  <li><a routerLink="novedades">Novedades</a></li>
-</ul> -->
