@@ -1,53 +1,64 @@
-<div id="app-layout">
-  <header id="app-header">
-    <a class="app-brand" routerLink="/inicio">
-      <span class="app-brand-icon">S</span>
-      <span>SoyFitness</span>
-    </a>
+<ion-app>
+  <ion-tabs>
+    <!-- Header dentro de las tabs, en el slot superior -->
+    <ion-header slot="top">
+      <ion-toolbar>
+        <ion-title>
+          <a class="app-brand" routerLink="/inicio">
+            <span class="app-brand-icon">S</span>
+            <span>SoyFitness</span>
+          </a>
+        </ion-title>
 
-    <nav aria-label="Navegación principal">
-      <ul id="app-nav">
-        <li><a routerLink="/inicio" routerLinkActive="active">Inicio</a></li>
-        <li><a routerLink="/novedades" routerLinkActive="active">Novedades</a></li>
-        @if (authService.isAuthenticated()) {
-          <li><a [routerLink]="authService.homeUrl()" routerLinkActive="active">Mi panel</a></li>
-          <li>
-            <a routerLink="/cambiar-password" routerLinkActive="active">Cambiar contraseña</a>
-          </li>
-          <li><a routerLink="/mi-cuenta" routerLinkActive="active">Mi cuenta</a></li>
-        }
-      </ul>
-    </nav>
+        <ion-buttons slot="end">
+          @if (authService.isAuthenticated()) {
+            <ion-chip>
+              <ion-avatar>
+                <img
+                  alt="Ícono de usuario"
+                  src="https://ionicframework.com/docs/img/demos/avatar.svg"
+                />
+              </ion-avatar>
+              <ion-label class="user-label">
+                {{ authService.user()?.nombre }}, {{ authService.user()?.rol }}
+              </ion-label>
+            </ion-chip>
 
-    @if (authService.user(); as usuario) {
-      <div class="user-session">
-        <div class="user-session-info">
-          <span class="user-session-email">{{ usuario.email }}</span>
-
-          @switch (usuario.rol) {
-            @case ('socio') {
-              <span class="user-role role-socio">Socio</span>
-            }
-            @case ('entrenador') {
-              <span class="user-role role-entrenador">Entrenador</span>
-            }
-            @case ('administrador') {
-              <span class="user-role role-administrador">Administrador</span>
-            }
+            <ion-button aria-label="Cerrar sesión" (click)="logout()">
+              <ion-icon slot="icon-only" name="log-out"></ion-icon>
+            </ion-button>
+          } @else {
+            <ion-button routerLink="/login">
+              Iniciar sesión
+              <ion-icon slot="end" name="log-in"></ion-icon>
+            </ion-button>
           }
-        </div>
-        <button type="button" class="btn-header" (click)="logout()">Cerrar sesión</button>
-      </div>
-    } @else {
-      <a class="app-login" id="app-login" routerLink="/login"> Iniciar sesión </a>
-    }
-  </header>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
 
-  <main id="app-page">
-    <router-outlet />
-  </main>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="inicio" routerLink="/inicio">
+        <ion-icon name="home"></ion-icon>
+        Inicio
+      </ion-tab-button>
 
-  <footer id="app-footer">
-    <p>© 2026 SoyFitness. Todos los derechos reservados.</p>
-  </footer>
-</div>
+      <ion-tab-button tab="novedades" routerLink="/novedades">
+        <ion-icon name="newspaper"></ion-icon>
+        Novedades
+      </ion-tab-button>
+
+      @if (authService.isAuthenticated()) {
+        <ion-tab-button (click)="irAlDashboard()">
+          <ion-icon name="grid"></ion-icon>
+          Dashboard
+        </ion-tab-button>
+
+        <ion-tab-button tab="mi-cuenta" routerLink="/mi-cuenta">
+          <ion-icon name="person"></ion-icon>
+          Mi cuenta
+        </ion-tab-button>
+      }
+    </ion-tab-bar>
+  </ion-tabs>
+</ion-app>

@@ -4,9 +4,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { EntrenadoresForm } from '../../../../../components/entrenadores/entrenadores.form';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { EntrenadorFormValue } from '../../../../../models/entrenador';
+import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [EntrenadoresForm, RouterLink],
+  imports: [EntrenadoresForm, RouterLink, IonContent],
   selector: 'app-admin-entrenadores-detalle',
   styleUrl: './admin-entrenadores-detalle.page.css',
   templateUrl: './admin-entrenadores-detalle.page.html',

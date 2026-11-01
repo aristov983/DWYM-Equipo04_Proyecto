@@ -2,9 +2,10 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { UsuarioService } from '../../../../services/usuario.service';
+import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, IonContent],
   selector: 'app-admin-entrenadores',
   styleUrl: './admin-entrenadores.page.css',
   templateUrl: './admin-entrenadores.page.html',
@@ -16,7 +17,7 @@ export class AdminEntrenadoresPage {
 
   //GET/usuarios?rol=entrenador
   protected readonly entrenadoresResource = resource({
-    defaultValue: { total: 0, usuarios: [] },
+    defaultValue: { total: 0, page: 1, limit: 10, last_page: 1, usuarios: [] },
     params: () => ({}),
     loader: async () => this.#usuarioService.getUsuarios('entrenador'),
   });

@@ -15,9 +15,30 @@ import type {
 	SocioDatosPatchBody,
 	SocioDatos,
 	UsuarioListado,
+	UsuarioQuery,
 	MisDatos,
 	EntrenadorPatchBody,
 } from "../schemas/usuario-schemas.ts";
+
+// Columnas permitidas para ORDER BY. Los identificadores no se pueden mandar como
+// parámetro ($1), así que lo que llega por la URL se usa SOLO como clave de este mapa:
+// al SQL llega siempre una de estas cadenas fijas, nunca el texto del usuario.
+const COLUMNAS_ORDEN: Record<UsuarioQuery["ordenar_por"], string> = {
+	id_usuario: "id_usuario",
+	nombre: "nombre",
+	apellido: "apellido",
+	email: "email",
+	rol: "rol",
+	estado: "estado",
+	fecha_nacimiento: "fecha_nacimiento",
+	fecha_alta: "fecha_alta",
+};
+
+// Escapa los comodines de LIKE/ILIKE (\, % y _) para que el texto buscado se tome literal.
+// Sin esto, buscar "%" o "_" devolvería todos los usuarios.
+function escaparLike(texto: string): string {
+	return texto.replace(/[\\%_]/g, "\\$&");
+}
 
 export class UsuarioRepository {
 	async auth(email: string, password: string): Promise<UsuarioPayload> {
@@ -37,20 +58,96 @@ export class UsuarioRepository {
 		return res.rows[0];
 	}
 
-	async getAll(rol?: string): Promise<UsuarioListado> {
-		const consulta = `
-      SELECT
-        id_usuario, email, telefono, nombre, apellido, rol, estado,
-        TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,
-        TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta
-      FROM public.usuarios
-      WHERE ($1::rol_usuario IS NULL OR rol = $1::rol_usuario)
-      ORDER BY apellido, nombre;
-  `;
+	async getAll(filtros: UsuarioQuery): Promise<UsuarioListado> {
+		const { page, limit, orden } = filtros;
 
-		const res = await myPool.query(consulta, [rol ?? null]);
+		const condiciones: string[] = [];
+		const valores: unknown[] = [];
 
-		return { total: res.rows.length, usuarios: res.rows };
+		// Guarda el valor y devuelve su placeholder ($1, $2...). Los valores del usuario
+		// SIEMPRE viajan como parámetros: nunca se concatenan dentro del SQL.
+		const param = (valor: unknown): string => {
+			valores.push(valor);
+			return `$${valores.length}`;
+		};
+
+		if (filtros.nombre) {
+			condiciones.push(
+				`nombre ILIKE ${param(`%${escaparLike(filtros.nombre)}%`)} ESCAPE '\\'`,
+			);
+		}
+		if (filtros.apellido) {
+			condiciones.push(
+				`apellido ILIKE ${param(`%${escaparLike(filtros.apellido)}%`)} ESCAPE '\\'`,
+			);
+		}
+		if (filtros.rol) {
+			condiciones.push(`rol = ${param(filtros.rol)}`);
+		}
+		if (filtros.estado) {
+			condiciones.push(`estado = ${param(filtros.estado)}`);
+		}
+		if (filtros.fecha_nacimiento_desde) {
+			condiciones.push(
+				`fecha_nacimiento >= ${param(filtros.fecha_nacimiento_desde)}::date`,
+			);
+		}
+		if (filtros.fecha_nacimiento_hasta) {
+			condiciones.push(
+				`fecha_nacimiento <= ${param(filtros.fecha_nacimiento_hasta)}::date`,
+			);
+		}
+		if (filtros.fecha_alta_desde) {
+			condiciones.push(
+				`fecha_alta::date >= ${param(filtros.fecha_alta_desde)}::date`,
+			);
+		}
+		if (filtros.fecha_alta_hasta) {
+			condiciones.push(
+				`fecha_alta::date <= ${param(filtros.fecha_alta_hasta)}::date`,
+			);
+		}
+
+		const where = condiciones.length
+			? `WHERE ${condiciones.join(" AND ")}`
+			: "";
+
+		// Columna y sentido salen de valores fijos (lista blanca), no del texto del usuario.
+		const columna = COLUMNAS_ORDEN[filtros.ordenar_por] ?? COLUMNAS_ORDEN.apellido;
+		const sentido = orden === "desc" ? "DESC" : "ASC";
+
+		// El conteo usa solo los parámetros de los filtros (antes de agregar limit/offset).
+		const valoresConteo = [...valores];
+		const limitSql = param(limit);
+		const offsetSql = param((page - 1) * limit);
+
+		const consultaConteo = `SELECT COUNT(*)::int AS total FROM public.usuarios ${where}`;
+
+		const consultaPagina = [
+			"SELECT id_usuario, email, telefono, nombre, apellido, rol, estado,",
+			"TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,",
+			"TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta",
+			"FROM public.usuarios",
+			where,
+			// Desempates fijos: sin ellos, la paginación puede repetir o saltear filas.
+			`ORDER BY ${columna} ${sentido}, apellido ASC, nombre ASC, id_usuario ASC`,
+			`LIMIT ${limitSql} OFFSET ${offsetSql}`,
+		].join(" ");
+
+		const [conteo, pagina] = await Promise.all([
+			myPool.query(consultaConteo, valoresConteo),
+			myPool.query(consultaPagina, valores),
+		]);
+
+		const total: number = conteo.rows[0].total;
+
+		return {
+			total,
+			page,
+			limit,
+			last_page: Math.max(1, Math.ceil(total / limit)),
+			usuarios: pagina.rows,
+		};
 	}
 
 	async getUsuarioById(id: number): Promise<Usuario> {

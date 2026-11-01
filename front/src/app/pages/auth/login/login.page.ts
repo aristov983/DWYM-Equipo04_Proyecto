@@ -4,9 +4,10 @@ import { LoginFormComponent } from '../../../components/login-form/login-form';
 import { AuthService } from '../../../services/auth.service';
 import { Login } from '../../../models/login';
 import { HttpErrorResponse } from '@angular/common/http';
+import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [RouterLink, LoginFormComponent],
+  imports: [RouterLink, LoginFormComponent, IonContent],
   selector: 'app-login',
   styleUrl: './login.page.css',
   templateUrl: './login.page.html',

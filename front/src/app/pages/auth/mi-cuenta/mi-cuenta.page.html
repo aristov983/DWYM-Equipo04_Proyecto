@@ -1,37 +1,37 @@
-<h2>Mi cuenta</h2>
+<ion-content>
+  <h2>Mi cuenta</h2>
 
-@if (error(); as mensaje) {
-  <p class="error-api">{{ mensaje }}</p>
-}
+  @if (error(); as mensaje) {
+    <p class="error-api">{{ mensaje }}</p>
+  }
 
-@if (guardado()) {
-  <p class="ayuda">Tus datos se guardaron.</p>
-}
+  @if (guardado()) {
+    <p class="ayuda">Tus datos se guardaron.</p>
+  }
 
-<form class="form" novalidate (submit)="submitForm($event)">
-  <div class="campo">
-    <label for="nombre">Nombre</label>
-    <input
-      id="nombre"
-      type="text"
-      [formField]="datosForm.nombre"
-      [class.invalid]="datosForm.nombre().touched() && datosForm.nombre().invalid()"
-    />
-    @if (datosForm.nombre().touched() && datosForm.nombre().invalid()) {
-      <output>{{ datosForm.nombre().errors()[0].message }}</output>
-    }
-  </div>
-  
-  <button class="btn-primary" type="submit">Guardar cambios</button>
-</form>
+  <form class="form" novalidate (submit)="submitForm($event)">
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input
+        id="nombre"
+        type="text"
+        [formField]="datosForm.nombre"
+        [class.invalid]="datosForm.nombre().touched() && datosForm.nombre().invalid()"
+      />
+      @if (datosForm.nombre().touched() && datosForm.nombre().invalid()) {
+        <output>{{ datosForm.nombre().errors()[0].message }}</output>
+      }
+    </div>
 
-<h3>Eliminar mi cuenta</h3>
+    <button class="btn-primary" type="submit">Guardar cambios</button>
+  </form>
 
-<p class="ayuda">
-  Se borrarán tus datos personales de forma permanente y no vas a poder volver a
-  iniciar sesión. El historial se conserva sin información que te identifique.
-</p>
+  <h3>Eliminar mi cuenta</h3>
 
-<button class="btn-peligro" type="button" (click)="borrarMiCuenta()">
-  Eliminar mi cuenta
-</button>
+  <p class="ayuda">
+    Se borrarán tus datos personales de forma permanente y no vas a poder volver a iniciar sesión.
+    El historial se conserva sin información que te identifique.
+  </p>
+
+  <button class="btn-peligro" type="button" (click)="borrarMiCuenta()">Eliminar mi cuenta</button>
+</ion-content>

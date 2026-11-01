@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, IonContent],
   selector: 'app-entrenador-rutinas',
   styleUrl: './entrenador-rutinas.page.css',
   templateUrl: './entrenador-rutinas.page.html',

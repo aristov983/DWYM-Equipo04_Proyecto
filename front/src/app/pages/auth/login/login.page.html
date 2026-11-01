@@ -1,11 +1,13 @@
-<div class="login-page">
-  <h2>Iniciar Sesión</h2>
-  <p>Ingresá a tu cuenta para continuar</p>
-</div>
+<ion-content>
+  <div class="login-page">
+    <h2>Iniciar Sesión</h2>
+    <p>Ingresá a tu cuenta para continuar</p>
+  </div>
 
-@if (error(); as mensaje) {
-  <p class="login-error" role="alert">{{ mensaje }}</p>
-}
+  @if (error(); as mensaje) {
+    <p class="login-error" role="alert">{{ mensaje }}</p>
+  }
 
-<app-login-form (loginSubmit)="onLogin($event)" />
-<a routerLink="/recuperar-password">¿Olvidaste tu contraseña?</a>
+  <app-login-form (loginSubmit)="onLogin($event)" />
+  <a routerLink="/recuperar-password">¿Olvidaste tu contraseña?</a>
+</ion-content>

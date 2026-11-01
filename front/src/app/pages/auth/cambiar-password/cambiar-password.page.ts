@@ -3,9 +3,10 @@ import { FormField, minLength, required, form, validate, submit } from '@angular
 import { AuthService } from '../../../services/auth.service';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
+import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, IonContent],
   selector: 'app-cambiar-password',
   styleUrl: './cambiar-password.page.css',
   templateUrl: './cambiar-password.page.html',
@@ -23,14 +24,16 @@ export class CambiarPasswordPage {
   });
 
   public readonly passwordForm = form(this.#passwordModel, (s) => {
-    required(s.password_actual, { message: 'Ingresá tu contraseña actual.'});
+    required(s.password_actual, { message: 'Ingresá tu contraseña actual.' });
 
-    required(s.password_nueva, { message: 'Ingresá la contraseña nueva.'});
-    minLength(s.password_nueva, 8, { message: 'La contraseña nueva debe tener al menos 8 caracteres.'});
-    
-    required(s.password_repetida, { message: 'Repetí la contraseña nueva.'});
+    required(s.password_nueva, { message: 'Ingresá la contraseña nueva.' });
+    minLength(s.password_nueva, 8, {
+      message: 'La contraseña nueva debe tener al menos 8 caracteres.',
+    });
 
-    //validamos que coincidan 
+    required(s.password_repetida, { message: 'Repetí la contraseña nueva.' });
+
+    //validamos que coincidan
     validate(s.password_repetida, ({ value, valueOf }) => {
       if (value() !== valueOf(s.password_nueva)) {
         return { kind: 'noCoincide', message: 'Las contraseñas no coinciden.' };

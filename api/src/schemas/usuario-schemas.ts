@@ -3,48 +3,152 @@ import type { Static } from "@sinclair/typebox";
 import { FECHA_NACIMIENTO_FORMAT } from "./validators/fecha-nacimiento.ts";
 
 const RolUsuario = Type.Union([
-	Type.Literal("administrador"),
-	Type.Literal("entrenador"),
-	Type.Literal("socio"),
+  Type.Literal("administrador"),
+  Type.Literal("entrenador"),
+  Type.Literal("socio"),
 ]);
 
 const EstadoUsuario = Type.Union([
-	Type.Literal("activo"),
-	Type.Literal("inactivo"),
+  Type.Literal("activo"),
+  Type.Literal("inactivo"),
 ]);
 
 //Esquemas para usuario
 
 export const UsuarioTypeSchema = Type.Object({
-	id_usuario: Type.Integer(),
-	email: Type.String({ minLength: 1, maxLength: 120 }),
-	telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
-	nombre: Type.String({ maxLength: 60 }),
-	apellido: Type.String({ maxLength: 60 }),
-	rol: RolUsuario,
-	estado: EstadoUsuario,
-	fecha_nacimiento: Type.Union([
-		Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
-		Type.Null(),
-	]),
-	fecha_alta: Type.String({ maxLength: 11 }),
+  id_usuario: Type.Integer(),
+  email: Type.String({ minLength: 1, maxLength: 120 }),
+  telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
+  nombre: Type.String({ maxLength: 60 }),
+  apellido: Type.String({ maxLength: 60 }),
+  rol: RolUsuario,
+  estado: EstadoUsuario,
+  fecha_nacimiento: Type.Union([
+    Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+    Type.Null(),
+  ]),
+  fecha_alta: Type.String({ maxLength: 11 }),
 });
 
 export const UsuarioPayloadSchema = Type.Object({
-	id_usuario: Type.Integer(),
-	email: Type.String({ format: "email", maxLength: 120 }),
-	rol: RolUsuario,
+  id_usuario: Type.Integer(),
+  email: Type.String({ format: "email", maxLength: 120 }),
+  rol: RolUsuario,
 });
 
 // Tipos para listado de usuarios
+// Columnas por las que se permite ordenar el listado de usuarios (lista blanca).
+export const ORDENAR_USUARIO_POR = [
+  "id_usuario",
+  "nombre",
+  "apellido",
+  "email",
+  "rol",
+  "estado",
+  "fecha_nacimiento",
+  "fecha_alta",
+] as const;
+
+// Query de GET /usuarios: paginación + filtros + orden.
+// Todo lo que entra por la URL se valida acá: tipos, largos máximos, fechas reales y
+// enums cerrados. Los valores después viajan a la base como parámetros ($1, $2...).
+export const UsuarioQuerySchema = Type.Object({
+  page: Type.Integer({
+    minimum: 1,
+    default: 1,
+    description: "Número de página que quiero obtener.",
+  }),
+  limit: Type.Integer({
+    minimum: 1,
+    maximum: 100,
+    default: 10,
+    description: "Cantidad de usuarios por página (máximo 100).",
+  }),
+  nombre: Type.Optional(
+    Type.String({
+      minLength: 1,
+      maxLength: 60,
+      description: "Búsqueda parcial por nombre (sin distinguir mayúsculas).",
+    }),
+  ),
+  apellido: Type.Optional(
+    Type.String({
+      minLength: 1,
+      maxLength: 60,
+      description: "Búsqueda parcial por apellido (sin distinguir mayúsculas).",
+    }),
+  ),
+  rol: Type.Optional(
+    Type.Unsafe<"administrador" | "entrenador" | "socio">(
+      Type.String({
+        enum: ["administrador", "entrenador", "socio"],
+        description: "Filtra por rol.",
+      }),
+    ),
+  ),
+  estado: Type.Optional(
+    Type.Unsafe<"activo" | "inactivo">(
+      Type.String({
+        enum: ["activo", "inactivo"],
+        description: "Filtra por estado.",
+      }),
+    ),
+  ),
+  fecha_nacimiento_desde: Type.Optional(
+    Type.String({
+      format: "date",
+      description: "Nacidos desde esta fecha (YYYY-MM-DD), inclusive.",
+    }),
+  ),
+  fecha_nacimiento_hasta: Type.Optional(
+    Type.String({
+      format: "date",
+      description: "Nacidos hasta esta fecha (YYYY-MM-DD), inclusive.",
+    }),
+  ),
+  fecha_alta_desde: Type.Optional(
+    Type.String({
+      format: "date",
+      description: "Dados de alta desde esta fecha (YYYY-MM-DD), inclusive.",
+    }),
+  ),
+  fecha_alta_hasta: Type.Optional(
+    Type.String({
+      format: "date",
+      description: "Dados de alta hasta esta fecha (YYYY-MM-DD), inclusive.",
+    }),
+  ),
+  ordenar_por: Type.Unsafe<(typeof ORDENAR_USUARIO_POR)[number]>(
+    Type.String({
+      enum: [...ORDENAR_USUARIO_POR],
+      default: "apellido",
+      description: "Columna por la que se ordena el listado.",
+    }),
+  ),
+  orden: Type.Unsafe<"asc" | "desc">(
+    Type.String({
+      enum: ["asc", "desc"],
+      default: "asc",
+      description: "Orden ascendente o descendente.",
+    }),
+  ),
+});
+
+export type UsuarioQuery = Static<typeof UsuarioQuerySchema>;
+
+// Respuesta de GET /usuarios. `total` es la cantidad de usuarios que cumplen los filtros
+// (no solo los de esta página).
 export const UsuarioListadoSchema = Type.Object({
-	total: Type.Integer(),
-	usuarios: Type.Array(UsuarioTypeSchema),
+  total: Type.Integer(),
+  page: Type.Integer(),
+  limit: Type.Integer(),
+  last_page: Type.Integer(),
+  usuarios: Type.Array(UsuarioTypeSchema),
 });
 
 export const CambiarPasswordSchema = Type.Object({
-	password_actual: Type.String({ minLength: 1 }),
-	password_nueva: Type.String({ minLength: 8 }),
+  password_actual: Type.String({ minLength: 1 }),
+  password_nueva: Type.String({ minLength: 8 }),
 });
 
 export type CambiarPasswordBody = Static<typeof CambiarPasswordSchema>;
@@ -52,234 +156,234 @@ export type CambiarPasswordBody = Static<typeof CambiarPasswordSchema>;
 export type UsuarioListado = Static<typeof UsuarioListadoSchema>;
 
 export const UsuarioAuthSchema = Type.Object(
-	{
-		email: Type.String(),
-		password: Type.String(),
-	},
-	{
-		examples: [
-			{
-				email: "admin@gimnasio.uy",
-				password: "Gimnasio2026!",
-			},
-			{
-				email: "emmanuel@gimnasio.uy",
-				password: "Gimnasio2026!",
-			},
-			{
-				email: "lucas.fernandez@mail.com",
-				password: "Gimnasio2026!",
-			},
-			{
-				email: "joaquin.mendez@mail.com",
-				password: "Gimnasio2026!",
-			},
-		],
-	},
+  {
+    email: Type.String(),
+    password: Type.String(),
+  },
+  {
+    examples: [
+      {
+        email: "admin@gimnasio.uy",
+        password: "Gimnasio2026!",
+      },
+      {
+        email: "emmanuel@gimnasio.uy",
+        password: "Gimnasio2026!",
+      },
+      {
+        email: "lucas.fernandez@mail.com",
+        password: "Gimnasio2026!",
+      },
+      {
+        email: "joaquin.mendez@mail.com",
+        password: "Gimnasio2026!",
+      },
+    ],
+  },
 );
 
 //Esquemas para socios
 
 export const SocioCreateSchema = Type.Object({
-	email: Type.String({ format: "email", maxLength: 120 }),
+  email: Type.String({ format: "email", maxLength: 120 }),
 
-	telefono: Type.Optional(Type.String({ maxLength: 30 })),
+  telefono: Type.Optional(Type.String({ maxLength: 30 })),
 
-	password: Type.String({ minLength: 8 }),
+  password: Type.String({ minLength: 8 }),
 
-	nombre: Type.String({ minLength: 1, maxLength: 60 }),
+  nombre: Type.String({ minLength: 1, maxLength: 60 }),
 
-	apellido: Type.String({ minLength: 1, maxLength: 60 }),
+  apellido: Type.String({ minLength: 1, maxLength: 60 }),
 
-	info_deportiva: Type.Optional(
-		Type.Object({
-			fecha_nacimiento: Type.Optional(
-				Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
-			),
+  info_deportiva: Type.Optional(
+    Type.Object({
+      fecha_nacimiento: Type.Optional(
+        Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+      ),
 
-			altura_cm: Type.Optional(Type.Number({ minimum: 60, maximum: 260 })),
+      altura_cm: Type.Optional(Type.Number({ minimum: 60, maximum: 260 })),
 
-			objetivo: Type.Optional(Type.String({ maxLength: 120 })),
+      objetivo: Type.Optional(Type.String({ maxLength: 120 })),
 
-			observaciones: Type.Optional(Type.String()),
-		}),
-	),
+      observaciones: Type.Optional(Type.String()),
+    }),
+  ),
 });
 
 export const SocioGetSchema = Type.Object({
-	id_usuario: Type.Number(),
-	nombre: Type.String({ minLength: 1, maxLength: 60 }),
-	apellido: Type.String({ minLength: 1, maxLength: 60 }),
-	email: Type.String({ format: "email", maxLength: 120 }),
-	telefono: Type.String({ maxLength: 30 }),
-	estado: Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
-	fecha_alta: Type.String({ maxLength: 11 }),
-	fecha_nacimiento: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
-	altura_cm: Type.Number({ minimum: 60, maximum: 260 }),
-	objetivo: Type.String({ maxLength: 120 }),
-	observaciones: Type.String(),
+  id_usuario: Type.Number(),
+  nombre: Type.String({ minLength: 1, maxLength: 60 }),
+  apellido: Type.String({ minLength: 1, maxLength: 60 }),
+  email: Type.String({ format: "email", maxLength: 120 }),
+  telefono: Type.String({ maxLength: 30 }),
+  estado: Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
+  fecha_alta: Type.String({ maxLength: 11 }),
+  fecha_nacimiento: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+  altura_cm: Type.Number({ minimum: 60, maximum: 260 }),
+  objetivo: Type.String({ maxLength: 120 }),
+  observaciones: Type.String(),
 });
 
 export const SocioPatchSchema = Type.Object(
-	{
-		nombre: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
-		apellido: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
-		email: Type.Optional(Type.String({ format: "email", maxLength: 120 })),
-		telefono: Type.Optional(Type.String({ maxLength: 30 })),
-		estado: Type.Optional(
-			Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
-		),
-		fecha_nacimiento: Type.Optional(
-			Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
-		),
-		altura_cm: Type.Optional(Type.Number({ minimum: 60, maximum: 260 })),
-		objetivo: Type.Optional(Type.String({ maxLength: 120 })),
-		observaciones: Type.Optional(Type.String()),
-	},
-	{
-		examples: [
-			// 1. Actualizar todo completo (incluye datos personales, estado e info deportiva)
-			{
-				nombre: "Candela",
-				apellido: "Carbone",
-				email: "candela@mail.com",
-				telefono: "099300300",
-				estado: "activo",
-				fecha_nacimiento: "2004-06-12",
-				altura_cm: 165.5,
-				objetivo: "Tonificar y ganar fuerza",
-				observaciones: "Sin lesiones previas.",
-			},
-			// 2. Actualizar únicamente la información deportiva
-			{
-				fecha_nacimiento: "1996-01-30",
-				altura_cm: 181.5,
-				objetivo: "Ganar masa muscular",
-				observaciones: "Evitar press militar por molestia en hombro.",
-			},
-			// 3. Actualizar datos personales sin modificar el estado
-			{
-				nombre: "Martin",
-				apellido: "Perez",
-				email: "martin.perez@mail.com",
-				telefono: "099300301",
-			},
-		],
-	},
+  {
+    nombre: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+    apellido: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+    email: Type.Optional(Type.String({ format: "email", maxLength: 120 })),
+    telefono: Type.Optional(Type.String({ maxLength: 30 })),
+    estado: Type.Optional(
+      Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
+    ),
+    fecha_nacimiento: Type.Optional(
+      Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+    ),
+    altura_cm: Type.Optional(Type.Number({ minimum: 60, maximum: 260 })),
+    objetivo: Type.Optional(Type.String({ maxLength: 120 })),
+    observaciones: Type.Optional(Type.String()),
+  },
+  {
+    examples: [
+      // 1. Actualizar todo completo (incluye datos personales, estado e info deportiva)
+      {
+        nombre: "Candela",
+        apellido: "Carbone",
+        email: "candela@mail.com",
+        telefono: "099300300",
+        estado: "activo",
+        fecha_nacimiento: "2004-06-12",
+        altura_cm: 165.5,
+        objetivo: "Tonificar y ganar fuerza",
+        observaciones: "Sin lesiones previas.",
+      },
+      // 2. Actualizar únicamente la información deportiva
+      {
+        fecha_nacimiento: "1996-01-30",
+        altura_cm: 181.5,
+        objetivo: "Ganar masa muscular",
+        observaciones: "Evitar press militar por molestia en hombro.",
+      },
+      // 3. Actualizar datos personales sin modificar el estado
+      {
+        nombre: "Martin",
+        apellido: "Perez",
+        email: "martin.perez@mail.com",
+        telefono: "099300301",
+      },
+    ],
+  },
 );
 
 export const SocioDatosPatchSchema = Type.Object(
-	{
-		nombre: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
-		apellido: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
-		email: Type.Optional(Type.String({ format: "email", maxLength: 120 })),
-		telefono: Type.Optional(Type.String({ maxLength: 30 })),
-	},
-	{
-		description: "Actualizar mis datos de contacto de socio.",
-		examples: [
-			{
-				email: "candela.nueva@mail.com",
-				telefono: "099300300",
-			},
-		],
-	},
+  {
+    nombre: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+    apellido: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+    email: Type.Optional(Type.String({ format: "email", maxLength: 120 })),
+    telefono: Type.Optional(Type.String({ maxLength: 30 })),
+  },
+  {
+    description: "Actualizar mis datos de contacto de socio.",
+    examples: [
+      {
+        email: "candela.nueva@mail.com",
+        telefono: "099300300",
+      },
+    ],
+  },
 );
 
 export const SocioDatosSchema = Type.Object({
-	id_usuario: Type.Integer(),
-	nombre: Type.String({ minLength: 1, maxLength: 60 }),
-	apellido: Type.String({ minLength: 1, maxLength: 60 }),
-	email: Type.String({ format: "email", maxLength: 120 }),
-	telefono: Type.String({ maxLength: 30 }),
+  id_usuario: Type.Integer(),
+  nombre: Type.String({ minLength: 1, maxLength: 60 }),
+  apellido: Type.String({ minLength: 1, maxLength: 60 }),
+  email: Type.String({ format: "email", maxLength: 120 }),
+  telefono: Type.String({ maxLength: 30 }),
 });
 
 export const MisDatosSchema = Type.Object({
-	id_usuario: Type.Integer(),
-	nombre: Type.String({ minLength: 1, maxLength: 60 }),
-	apellido: Type.String({ minLength: 1, maxLength: 60 }),
-	email: Type.String({ format: "email", maxLength: 120 }),
-	telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
+  id_usuario: Type.Integer(),
+  nombre: Type.String({ minLength: 1, maxLength: 60 }),
+  apellido: Type.String({ minLength: 1, maxLength: 60 }),
+  email: Type.String({ format: "email", maxLength: 120 }),
+  telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
 });
 
 export type MisDatos = Static<typeof MisDatosSchema>;
 
 export const SocioEstadoSchema = Type.Object({
-	id_socio: Type.Integer(),
+  id_socio: Type.Integer(),
 
-	nombre: Type.String({ minLength: 1, maxLength: 60 }),
+  nombre: Type.String({ minLength: 1, maxLength: 60 }),
 
-	apellido: Type.String({ minLength: 1, maxLength: 60 }),
+  apellido: Type.String({ minLength: 1, maxLength: 60 }),
 
-	email: Type.String({ format: "email", maxLength: 120 }),
+  email: Type.String({ format: "email", maxLength: 120 }),
 
-	estado_usuario: Type.Union([
-		Type.Literal("activo"),
-		Type.Literal("inactivo"),
-	]),
+  estado_usuario: Type.Union([
+    Type.Literal("activo"),
+    Type.Literal("inactivo"),
+  ]),
 
-	plan: Type.Union([Type.String(), Type.Null()]),
+  plan: Type.Union([Type.String(), Type.Null()]),
 
-	id_membresia: Type.Union([Type.Integer(), Type.Null()]),
+  id_membresia: Type.Union([Type.Integer(), Type.Null()]),
 
-	fecha_inicio: Type.Union([Type.String(), Type.Null()]),
+  fecha_inicio: Type.Union([Type.String(), Type.Null()]),
 
-	fecha_vencimiento: Type.Union([Type.String(), Type.Null()]),
+  fecha_vencimiento: Type.Union([Type.String(), Type.Null()]),
 
-	precio_acordado: Type.Union([Type.Number(), Type.Null()]),
+  precio_acordado: Type.Union([Type.Number(), Type.Null()]),
 
-	total_pagado: Type.Number(),
+  total_pagado: Type.Number(),
 
-	saldo_pendiente: Type.Union([Type.Number(), Type.Null()]),
+  saldo_pendiente: Type.Union([Type.Number(), Type.Null()]),
 
-	situacion: Type.Union([Type.Literal("Al dia"), Type.Literal("Moroso")]),
+  situacion: Type.Union([Type.Literal("Al dia"), Type.Literal("Moroso")]),
 });
 
 export const SocioBajaSchema = Type.Object({
-	id_usuario: Type.Integer(),
-	nombre: Type.String(),
-	apellido: Type.String(),
-	estado: EstadoUsuario,
-	membresia_cancelada: Type.Boolean(),
+  id_usuario: Type.Integer(),
+  nombre: Type.String(),
+  apellido: Type.String(),
+  estado: EstadoUsuario,
+  membresia_cancelada: Type.Boolean(),
 });
 
 //Esquemas para entrenadores
 
 export const EntrenadorCreateSchema = Type.Object({
-	email: Type.String({ format: "email", maxLength: 120 }),
+  email: Type.String({ format: "email", maxLength: 120 }),
 
-	telefono: Type.Optional(Type.String({ maxLength: 30 })),
+  telefono: Type.Optional(Type.String({ maxLength: 30 })),
 
-	password: Type.String({ minLength: 8 }),
+  password: Type.String({ minLength: 8 }),
 
-	nombre: Type.String({ minLength: 1, maxLength: 60 }),
+  nombre: Type.String({ minLength: 1, maxLength: 60 }),
 
-	apellido: Type.String({ minLength: 1, maxLength: 60 }),
+  apellido: Type.String({ minLength: 1, maxLength: 60 }),
 });
 
 export const EntrenadorResponseSchema = Type.Object({
-	id_usuario: Type.Integer(),
+  id_usuario: Type.Integer(),
 
-	email: Type.String({ format: "email", maxLength: 120 }),
+  email: Type.String({ format: "email", maxLength: 120 }),
 
-	telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
+  telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
 
-	nombre: Type.String({ minLength: 1, maxLength: 60 }),
+  nombre: Type.String({ minLength: 1, maxLength: 60 }),
 
-	apellido: Type.String({ minLength: 1, maxLength: 60 }),
+  apellido: Type.String({ minLength: 1, maxLength: 60 }),
 
-	rol: Type.Literal("entrenador"),
+  rol: Type.Literal("entrenador"),
 
-	estado: Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
+  estado: Type.Union([Type.Literal("activo"), Type.Literal("inactivo")]),
 
-	fecha_alta: Type.String({ maxLength: 11 }),
+  fecha_alta: Type.String({ maxLength: 11 }),
 });
 
 export const EntrenadorBajaSchema = Type.Object({
-	id_usuario: Type.Integer(),
-	nombre: Type.String(),
-	apellido: Type.String(),
-	estado: EstadoUsuario,
+  id_usuario: Type.Integer(),
+  nombre: Type.String(),
+  apellido: Type.String(),
+  estado: EstadoUsuario,
 });
 
 //Tipo usuario
@@ -301,9 +405,9 @@ export type Entrenador = Static<typeof EntrenadorResponseSchema>;
 export type EntrenadorBaja = Static<typeof EntrenadorBajaSchema>;
 
 export const EntrenadorPatchSchema = Type.Object({
-	nombre: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
-	apellido: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
-	email: Type.Optional(Type.String({ format: "email", maxLength: 120 })),
-	telefono: Type.Optional(Type.String({ maxLength: 30 })),
+  nombre: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+  apellido: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
+  email: Type.Optional(Type.String({ format: "email", maxLength: 120 })),
+  telefono: Type.Optional(Type.String({ maxLength: 30 })),
 });
 export type EntrenadorPatchBody = Static<typeof EntrenadorPatchSchema>;
