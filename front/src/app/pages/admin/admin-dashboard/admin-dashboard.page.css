@@ -1,0 +1,7 @@
+.cantidad-socios {
+  color: greenyellow;
+}
+
+ion-card {
+  --border-radius: var(--radius-card);
+}

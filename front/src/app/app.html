@@ -1,64 +1,64 @@
-<!--Header con logo y botón de login (o logout)-->
-<ion-header>
-  <ion-toolbar>
-    <ion-title slot="start">
-      <a class="app-brand" routerLink="/inicio">
-        <span class="app-brand-icon">S</span>
-        <span>SoyFitness</span>
-      </a>
-    </ion-title>
+<ion-app>
+  <ion-tabs>
+    <!-- Header dentro de las tabs, en el slot superior -->
+    <ion-header slot="top">
+      <ion-toolbar>
+        <ion-title>
+          <a class="app-brand" routerLink="/inicio">
+            <span class="app-brand-icon">S</span>
+            <span>SoyFitness</span>
+          </a>
+        </ion-title>
 
-    <ion-buttons slot="end">
+        <ion-buttons slot="end">
+          @if (authService.isAuthenticated()) {
+            <ion-chip>
+              <ion-avatar>
+                <img
+                  alt="Ícono de usuario"
+                  src="https://ionicframework.com/docs/img/demos/avatar.svg"
+                />
+              </ion-avatar>
+              <ion-label class="user-label">
+                {{ authService.user()?.nombre }}, {{ authService.user()?.rol }}
+              </ion-label>
+            </ion-chip>
+
+            <ion-button aria-label="Cerrar sesión" (click)="logout()">
+              <ion-icon slot="icon-only" name="log-out"></ion-icon>
+            </ion-button>
+          } @else {
+            <ion-button routerLink="/login">
+              Iniciar sesión
+              <ion-icon slot="end" name="log-in"></ion-icon>
+            </ion-button>
+          }
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="inicio" routerLink="/inicio">
+        <ion-icon name="home"></ion-icon>
+        Inicio
+      </ion-tab-button>
+
+      <ion-tab-button tab="novedades" routerLink="/novedades">
+        <ion-icon name="newspaper"></ion-icon>
+        Novedades
+      </ion-tab-button>
+
       @if (authService.isAuthenticated()) {
-        <ion-chip>
-          <ion-avatar>
-            <!--Lo dejo por si nos sobra tiempo capaz ponemos fotos de perfil (lo dudo)-->
-            <img alt="Usuario icon" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
-          </ion-avatar>
-          <ion-label>{{ authService.user()?.nombre }}, {{ authService.user()?.rol }}</ion-label>
-        </ion-chip>
+        <ion-tab-button (click)="irAlDashboard()">
+          <ion-icon name="grid"></ion-icon>
+          Dashboard
+        </ion-tab-button>
 
-        <ion-button (click)="logout()">
-          <ion-icon slot="icon-only" name="log-out"></ion-icon>
-        </ion-button>
-      } @else {
-        <ion-button routerLink="/login">
-          Iniciar Sesión
-          <ion-icon slot="end" name="log-in"></ion-icon>
-        </ion-button>
+        <ion-tab-button tab="mi-cuenta" routerLink="/mi-cuenta">
+          <ion-icon name="person"></ion-icon>
+          Mi cuenta
+        </ion-tab-button>
       }
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
-<!--Contenedor de tabs-->
-<ion-tabs>
-  <ion-tab-bar slot="bottom">
-    <!-- Tab pública: Inicio -->
-    <ion-tab-button tab="inicio" routerLink="/inicio">
-      <ion-icon name="home"></ion-icon>
-      Inicio
-    </ion-tab-button>
-
-    <!-- Tab pública: Novedades -->
-    <ion-tab-button tab="novedades" routerLink="/novedades">
-      <ion-icon name="newspaper"></ion-icon>
-      Novedades
-    </ion-tab-button>
-
-    <!-- Tabs exclusivas para usuarios autenticados -->
-    @if (authService.isAuthenticated()) {
-      <!-- Dashboard dinámico según rol -->
-      <ion-tab-button (click)="irAlDashboard()">
-        <ion-icon name="grid"></ion-icon>
-        Dashboard
-      </ion-tab-button>
-
-      <!-- Mi Cuenta -->
-      <ion-tab-button tab="mi-cuenta" routerLink="/mi-cuenta">
-        <ion-icon name="person"></ion-icon>
-        Mi cuenta
-      </ion-tab-button>
-    }
-  </ion-tab-bar>
-</ion-tabs>
+    </ion-tab-bar>
+  </ion-tabs>
+</ion-app>

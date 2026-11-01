@@ -1,9 +1,40 @@
-<h1>Dashboard del administrador</h1>
+<ion-content>
+  <ion-grid>
+    <!--FILA 1-->
+    <ion-row>
+      <!--COLUMNA 1-->
+      <ion-col size="6" size-md="8" size-lg="4">
+        <!-- CARD SOCIOS -->
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>
+              <ion-icon name="people"></ion-icon>
+              Socios</ion-card-title
+            >
+            <ion-card-subtitle class="cantidad-socios">
+              @if (!sociosResource.error()) {
+                {{ sociosResource.value()?.total }} socios
+              } @else {
+                Error: No se pudieron cargar los socios
+              }
+            </ion-card-subtitle>
+          </ion-card-header>
 
-<ul>
+          <ion-card-content>
+            <ion-button shape="round" class="socios-btn" [routerLink]="['socios']"
+              >Gestionar Socios <ion-icon name="arrow-forward"></ion-icon
+            ></ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+<!-- <ul>
   <li><a routerLink="socios">Socios</a></li>
   <li><a routerLink="entrenadores">Entrenadores</a></li>
   <li><a routerLink="membresias">Membresías</a></li>
   <li><a routerLink="pagos">Pagos</a></li>
   <li><a routerLink="novedades">Novedades</a></li>
-</ul>
+</ul> -->

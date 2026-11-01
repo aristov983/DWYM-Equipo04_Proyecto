@@ -1,51 +1,73 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* ========================================
-   1. Variables globales
+   1. Variables globales y tema Ionic
+
+   Las variables --ion-* son la fuente de verdad: Ionic las usa
+   para body, ion-content, botones, tabs, etc. Las variables
+   --color-* son alias propios que apuntan a ellas.
 ======================================== */
 
 :root {
-  font-family: 'Inter', sans-serif;
-  color: #18181b;
-  background: #f8fafc;
+  /* --- Tema Ionic --- */
+  --ion-font-family: 'Inter', sans-serif;
 
-  --color-primary: #2563eb;
+  --ion-background-color: #f8fafc;
+  --ion-background-color-rgb: 248, 250, 252;
+  --ion-text-color: #18181b;
+  --ion-text-color-rgb: 24, 24, 27;
+
+  --ion-color-primary: #2563eb;
+  --ion-color-primary-rgb: 37, 99, 235;
+  --ion-color-primary-contrast: #fff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #2157cf;
+  --ion-color-primary-tint: #3b73ed;
+
+  --ion-color-danger: #dc2626;
+  --ion-color-danger-rgb: 220, 38, 38;
+  --ion-color-danger-contrast: #fff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #c22121;
+  --ion-color-danger-tint: #e03c3c;
+
+  /* --- Alias propios --- */
+  --color-primary: var(--ion-color-primary);
   --color-primary-hover: #1d4ed8;
-  --color-text: #18181b;
+  --color-danger: var(--ion-color-danger);
+  --color-danger-hover: #b91c1c;
+  --color-text: var(--ion-text-color);
+  --color-text-soft: #3f3f46;
   --color-muted: #71717a;
+  --color-placeholder: #a1a1aa;
   --color-border: #e4e4e7;
-  --color-danger: #dc2626;
+  --color-surface: #fff;
+  --color-surface-muted: #f4f4f5;
 
   --radius-md: 10px;
   --radius-lg: 16px;
+  --radius-card: 10px;
 
   --shadow-sm: 0 2px 8px rgb(15 23 42 / 4%);
   --shadow-md: 0 8px 24px rgb(15 23 42 / 8%);
+
+  /* Separación de las páginas respecto a los bordes */
+  --app-page-gutter: 16px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --app-page-gutter: 24px;
+  }
 }
 
 /* ========================================
-   2. Normalización y estilos base
+   2. Base
+
+   No se tocan html ni body: Ionic ya define su layout
+   (alto 100%, sin scroll en body, fondo y color de texto
+   a partir de las variables --ion-*).
 ======================================== */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  min-width: 320px;
-  min-height: 100%;
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  margin: 0;
-  font-family: 'Inter', sans-serif;
-  color: var(--color-text);
-  background: #f8fafc;
-}
 
 button,
 input,
@@ -54,18 +76,11 @@ select {
   font: inherit;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
 a {
   font-weight: 500;
 }
 
-img,
-svg {
-  display: block;
+ion-content img {
   max-width: 100%;
 }
 
@@ -78,7 +93,24 @@ p {
 }
 
 /* ========================================
-   3. Formularios reutilizables
+   3. Layout de páginas Ionic
+======================================== */
+
+ion-content {
+  --padding-start: var(--app-page-gutter);
+  --padding-end: var(--app-page-gutter);
+  --padding-top: var(--app-page-gutter);
+  --padding-bottom: var(--app-page-gutter);
+}
+
+/* Contenedor opcional para limitar el ancho en pantallas grandes */
+.page-container {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+/* ========================================
+   4. Formularios reutilizables
 ======================================== */
 
 .form {
@@ -109,7 +141,7 @@ p {
   padding: 12px 14px;
 
   color: var(--color-text);
-  background: #fff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 
@@ -127,13 +159,13 @@ p {
 
 .campo input::placeholder,
 .campo textarea::placeholder {
-  color: #a1a1aa;
+  color: var(--color-placeholder);
 }
 
 .campo input:hover,
 .campo textarea:hover,
 .campo select:hover {
-  border-color: #a1a1aa;
+  border-color: var(--color-placeholder);
 }
 
 .campo input:focus-visible,
@@ -158,66 +190,29 @@ p {
 .campo input:read-only,
 .campo textarea:read-only {
   color: var(--color-muted);
-  background: #f4f4f5;
+  background: var(--color-surface-muted);
   cursor: not-allowed;
 }
 
-/* Variante chica, para botones dentro de tablas y listados. */
-
-.btn-sm {
-  min-height: 32px;
-  padding: 6px 12px;
-  font-size: 13px;
+.ayuda {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-td .btn-sm + .btn-sm {
-  margin-left: 6px;
+.campo output {
+  color: var(--color-danger);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-/* margenes */
-span + button {
-  margin-top: 10px;
-}
-
-span + span {
-  margin-top: 10px;
-}
-
-/* Variante destructiva: dar de baja, eliminar. */
-
-.btn-peligro {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #fff;
-  background: var(--color-danger);
-  border: 0;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-
-  font-family: inherit;
-  font-weight: 600;
-
-  transition: background-color 0.2s ease;
-}
-
-.btn-peligro:hover {
-  background: #b91c1c;
-}
-
-.btn-peligro:focus-visible {
-  outline: 3px solid rgb(220 38 38 / 30%);
-  outline-offset: 3px;
-}
-
-/* Error que no pertenece a un campo: api caida, email repetido, etc. */
+/* Error que no pertenece a un campo: api caída, email repetido, etc. */
 
 .error-api {
   margin: 0 0 12px;
   padding: 10px 12px;
 
-  color: #b91c1c;
+  color: var(--color-danger-hover);
   background: #fee2e2;
   border: 1px solid #fecaca;
   border-radius: 8px;
@@ -225,7 +220,7 @@ span + span {
   font-size: 14px;
 }
 
-/* Campo de contraseña con boton de mostrar/ocultar */
+/* Campo de contraseña con botón de mostrar/ocultar */
 
 .campo-password {
   position: relative;
@@ -262,7 +257,7 @@ span + span {
 
 .btn-ojo:hover {
   color: var(--color-text);
-  background: #f4f4f5;
+  background: var(--color-surface-muted);
 }
 
 .btn-ojo:focus-visible {
@@ -275,20 +270,8 @@ span + span {
   height: 18px;
 }
 
-.ayuda {
-  color: var(--color-muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.campo output {
-  color: var(--color-danger);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
 /* ========================================
-   4. Botones reutilizables
+   5. Botones reutilizables
 ======================================== */
 
 .btn-primary {
@@ -336,15 +319,10 @@ span + span {
   box-shadow: none;
 }
 
-/* Version chica, para botones dentro de tablas y listados */
+/* Variante destructiva: dar de baja, eliminar.
+   Va después de .btn-primary y repite :not(:disabled) en el hover
+   para ganarle en especificidad si se usan las dos clases juntas. */
 
-.btn-sm {
-  min-height: 32px;
-  padding: 6px 12px;
-  font-size: 13px;
-}
-
-/* Para dar de baja o eliminar en rojo */
 .btn-peligro {
   display: inline-flex;
   align-items: center;
@@ -356,38 +334,53 @@ span + span {
   border-radius: var(--radius-md);
   cursor: pointer;
 
+  font-family: inherit;
+  font-weight: 600;
+
   transition: background-color 0.2s ease;
 }
 
-.btn-peligro:hover {
-  background: #b91c1c;
+.btn-peligro:hover:not(:disabled) {
+  background: var(--color-danger-hover);
+  box-shadow: 0 4px 12px rgb(220 38 38 / 20%);
+}
+
+.btn-peligro:focus-visible {
+  outline: 3px solid rgb(220 38 38 / 30%);
+  outline-offset: 3px;
+}
+
+.btn-peligro:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Variante chica, para botones dentro de tablas y listados */
+
+.btn-sm {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+td .btn-sm + .btn-sm {
+  margin-left: 6px;
 }
 
 /* ========================================
-   5. Accesibilidad y movimiento
+   6. Inicio: accesos
 ======================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
-/* home */
 .intro {
-  color: #666;
-  margin: 0 0 1.5rem;
   max-width: 34rem;
+  margin: 0 0 1.5rem;
+  color: var(--color-muted);
 }
 
 .accesos {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
 }
 
@@ -395,100 +388,114 @@ span + span {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  width: 15rem;
   padding: 1.25rem;
-  background: white;
-  border: 1px solid #e4e4e4;
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
   color: inherit;
   text-decoration: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+
   transition:
     box-shadow 0.15s,
     transform 0.15s;
 }
 
-.acceso:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
+.acceso:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 30%);
+  outline-offset: 3px;
 }
 
 .acceso__numero {
   font-size: 2rem;
   font-weight: 700;
   line-height: 1;
-  color: #3f68b5;
+  color: var(--color-primary);
 }
 
 .acceso__titulo {
   font-weight: 600;
-  color: #3f68b5;
+  color: var(--color-primary);
 }
 
 .acceso__texto {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--color-muted);
 }
 
-/* tarjetas de novedades */
+/* ========================================
+   7. Novedades: tarjetas
+======================================== */
+
 .tarjetas {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
   gap: 1rem;
 }
 
 .tarjeta {
-  background: white;
-  border: 1px solid #e4e4e4;
   padding: 1.25rem;
-  width: 17rem;
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+
   transition:
     box-shadow 0.15s,
     transform 0.15s;
 }
 
-.tarjeta:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
-}
-
 .tarjeta h2 {
   margin: 0 0 0.75rem;
   font-size: 1.05rem;
-  color: #1a1a1a;
+  color: var(--color-text);
 }
 
 /* los datos (grupo, prioridad, estado, creada) en gris */
 .tarjeta p {
   margin: 0 0 0.4rem;
   font-size: 0.85rem;
-  color: #666;
+  color: var(--color-muted);
 }
 
-/* el primer parrafo es la descripcion */
+/* el primer párrafo es la descripción */
 .tarjeta p:first-of-type {
-  color: #333;
   margin-bottom: 0.9rem;
+  color: var(--color-text-soft);
 }
 
-/* el ultimo parrafo lleva la linea que separa de los botones */
+/* el último párrafo lleva la línea que separa de los botones */
 .tarjeta p:last-of-type {
   margin-bottom: 0;
   padding-bottom: 0.9rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .tarjeta button {
   margin-top: 0.9rem;
 }
 
-/* ======== ESTILOS A PARTIR DE REFACTOR CON IONIC ========*/
+/* El efecto hover solo donde hay mouse (evita hover "pegado" en táctiles) */
+@media (hover: hover) {
+  .acceso:hover,
+  .tarjeta:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+}
 
-ion-content {
-  --padding-start: 16px;
-  --padding-end: 16px;
-  --padding-top: 16px;
-  --padding-bottom: 16px;
+/* ========================================
+   8. Accesibilidad y movimiento
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
