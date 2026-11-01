@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AdminDashboardPage } from '../../admin/admin-dashboard/admin-dashboard.page';
+import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [RouterLink, AdminDashboardPage],
+  imports: [RouterLink, AdminDashboardPage, IonContent],
   selector: 'app-novedades',
   styleUrl: './novedades.page.css',
   templateUrl: './novedades.page.html',

@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, IonContent],
   selector: 'app-admin-membresias',
   styleUrl: './admin-membresias.page.css',
   templateUrl: './admin-membresias.page.html',

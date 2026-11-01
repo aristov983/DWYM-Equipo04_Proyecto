@@ -4,9 +4,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { SociosForm } from '../../../../../components/socios/socios.form';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { SocioFormValue } from '../../../../../models/socio';
+import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [SociosForm, RouterLink],
+  imports: [SociosForm, RouterLink, IonContent],
   selector: 'app-admin-socios-nuevo',
   styleUrl: './admin-socios-nuevo.page.css',
   templateUrl: './admin-socios-nuevo.page.html',

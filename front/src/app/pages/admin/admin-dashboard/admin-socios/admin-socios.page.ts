@@ -2,9 +2,10 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { UsuarioService } from '../../../../services/usuario.service';
+import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, IonContent],
   selector: 'app-admin-socios',
   styleUrl: './admin-socios.page.css',
   templateUrl: './admin-socios.page.html',
