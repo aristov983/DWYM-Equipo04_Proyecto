@@ -17,7 +17,7 @@ export class AdminEntrenadoresPage {
 
   //GET/usuarios?rol=entrenador
   protected readonly entrenadoresResource = resource({
-    defaultValue: { total: 0, usuarios: [] },
+    defaultValue: { total: 0, page: 1, limit: 10, last_page: 1, usuarios: [] },
     params: () => ({}),
     loader: async () => this.#usuarioService.getUsuarios('entrenador'),
   });

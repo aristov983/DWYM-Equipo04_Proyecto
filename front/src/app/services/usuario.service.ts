@@ -1,8 +1,8 @@
 import { inject, Service } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { UsuarioListado, RolUsuario } from '../models/usuario';
+import { UsuarioListado, UsuarioFiltros, RolUsuario } from '../models/usuario';
 import { Socio, SocioCreate, SocioPatch, SocioEstado, SocioBaja } from '../models/socio';
 import { Entrenador, EntrenadorCreate } from '../models/entrenador';
 import { MisDatos } from '../models/usuario';
@@ -16,6 +16,18 @@ export class UsuarioService {
   public async getUsuarios(rol?: RolUsuario) {
     const url = rol ? `${this.#baseUrl}?rol=${rol}` : this.#baseUrl;
     return firstValueFrom(this.#httpClient.get<UsuarioListado>(url));
+  }
+
+  //usuarios paginados y filtrados (GET /usuarios?page=1&limit=10&nombre=ana&rol=socio...)
+  public async getUsuariosPaginados(filtros: UsuarioFiltros = {}) {
+    // HttpParams codifica los valores (espacios, &, #, tildes...) y evita armar la URL a mano.
+    let params = new HttpParams();
+    for (const [clave, valor] of Object.entries(filtros)) {
+      if (valor !== undefined && valor !== null && valor !== '') {
+        params = params.set(clave, String(valor));
+      }
+    }
+    return firstValueFrom(this.#httpClient.get<UsuarioListado>(this.#baseUrl, { params }));
   }
 
   //socios

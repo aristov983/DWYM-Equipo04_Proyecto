@@ -14,6 +14,7 @@ import {
   SocioDatosPatchSchema,
   SocioDatosSchema,
   UsuarioListadoSchema,
+  UsuarioQuerySchema,
   MisDatosSchema,
   EntrenadorPatchSchema,
 } from "../../schemas/usuario-schemas.ts";
@@ -31,20 +32,39 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
       schema: {
         summary: "Listar usuarios",
         description:
-          "Devuelve el listado de usuarios y la cantidad total. Filtro opcional por rol. Requiere ser administrador.",
+          "Devuelve usuarios paginados y la cantidad total que cumple los filtros. Filtros opcionales por nombre, apellido, rol, estado, rango de fecha de nacimiento y rango de fecha de alta. Admite orden por columna. Requiere ser administrador.",
         tags: ["Usuarios"],
-        querystring: Type.Object({
-          rol: Type.Optional(
-            Type.String({ enum: ["administrador", "entrenador", "socio"] }),
-          ),
-        }),
+        querystring: UsuarioQuerySchema,
         response: { 200: UsuarioListadoSchema },
         security: [{ bearerAuth: [] }],
       },
       onRequest: [fastify.authenticate, fastify.checkAdmin],
     },
     async (request, reply) => {
-      const listado = await usuarioRepository.getAll(request.query.rol);
+      const filtros = request.query;
+
+      // Las fechas ISO (YYYY-MM-DD) se pueden comparar como texto.
+      if (
+        filtros.fecha_nacimiento_desde &&
+        filtros.fecha_nacimiento_hasta &&
+        filtros.fecha_nacimiento_desde > filtros.fecha_nacimiento_hasta
+      ) {
+        throw fastify.httpErrors.badRequest(
+          "fecha_nacimiento_desde no puede ser posterior a fecha_nacimiento_hasta",
+        );
+      }
+
+      if (
+        filtros.fecha_alta_desde &&
+        filtros.fecha_alta_hasta &&
+        filtros.fecha_alta_desde > filtros.fecha_alta_hasta
+      ) {
+        throw fastify.httpErrors.badRequest(
+          "fecha_alta_desde no puede ser posterior a fecha_alta_hasta",
+        );
+      }
+
+      const listado = await usuarioRepository.getAll(filtros);
       return reply.status(200).send(listado);
     },
   );

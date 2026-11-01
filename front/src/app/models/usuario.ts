@@ -19,10 +19,43 @@ export type Usuario = {
   fecha_alta: string;
 };
 
-//el GET /usuarios tenia total en UsuarioListadoSchema
+//el GET /usuarios devuelve el listado paginado (UsuarioListadoSchema en la api)
+//total = cantidad de usuarios que cumplen los filtros (no solo los de esta página)
 export type UsuarioListado = {
   total: number;
+  page: number;
+  limit: number;
+  last_page: number;
   usuarios: Usuario[];
+};
+
+//columnas por las que la api permite ordenar GET /usuarios
+export type OrdenarUsuarioPor =
+  | 'id_usuario'
+  | 'nombre'
+  | 'apellido'
+  | 'email'
+  | 'rol'
+  | 'estado'
+  | 'fecha_nacimiento'
+  | 'fecha_alta';
+
+export type OrdenUsuario = 'asc' | 'desc';
+
+//parametros de query de GET /usuarios (UsuarioQuerySchema en la api), todos opcionales
+export type UsuarioFiltros = {
+  page?: number;
+  limit?: number;
+  nombre?: string;
+  apellido?: string;
+  rol?: RolUsuario;
+  estado?: EstadoUsuario;
+  fecha_nacimiento_desde?: string;
+  fecha_nacimiento_hasta?: string;
+  fecha_alta_desde?: string;
+  fecha_alta_hasta?: string;
+  ordenar_por?: OrdenarUsuarioPor;
+  orden?: OrdenUsuario;
 };
 
 //mis datos

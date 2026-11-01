@@ -4,7 +4,7 @@ import { AdminDashboardPage } from '../../admin/admin-dashboard/admin-dashboard.
 import { IonContent } from '@ionic/angular';
 
 @Component({
-  imports: [RouterLink, AdminDashboardPage, IonContent],
+  imports: [RouterLink, IonContent],
   selector: 'app-novedades',
   styleUrl: './novedades.page.css',
   templateUrl: './novedades.page.html',
