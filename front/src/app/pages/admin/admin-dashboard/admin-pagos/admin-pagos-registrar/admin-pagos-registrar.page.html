@@ -1,3 +1,64 @@
 <ion-content>
-<p>admin-pagos-registrar works!</p>
+  <h2>Registrar pago</h2>
+
+  @if (error(); as mensaje) {
+    <p class="error-api">{{ mensaje }}</p>
+  }
+
+  <form class="form" novalidate (submit)="onSubmit($event)">
+    <div class="campo">
+      <label for="socio">Socio</label>
+      <select
+        id="socio"
+        [formField]="pagoForm.id_membresia"
+        [class.invalid]="pagoForm.id_membresia().touched() && pagoForm.id_membresia().invalid()"
+      >
+        <option value="">Elegí un socio</option>
+        @for (s of socios(); track s.id_membresia) {
+          <option [value]="s.id_membresia">{{ s.apellido }}, {{ s.nombre }} — {{ s.plan }}</option>
+        }
+      </select>
+      @if (pagoForm.id_membresia().touched() && pagoForm.id_membresia().invalid()) {
+        <output>{{ pagoForm.id_membresia().errors()[0].message }}</output>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="monto">Monto</label>
+      <input
+        id="monto"
+        type="number"
+        step="0.01"
+        [formField]="pagoForm.monto_pagado"
+        [class.invalid]="pagoForm.monto_pagado().touched() && pagoForm.monto_pagado().invalid()"
+      />
+      @if (pagoForm.monto_pagado().touched() && pagoForm.monto_pagado().invalid()) {
+        <output>{{ pagoForm.monto_pagado().errors()[0].message }}</output>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="metodo">Método</label>
+      <select id="metodo" [formField]="pagoForm.metodo">
+        <option value="efectivo">Efectivo</option>
+        <option value="tarjeta">Tarjeta</option>
+        <option value="transferencia">Transferencia</option>
+        <option value="otro">Otro</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="fecha">Fecha (opcional)</label>
+      <input id="fecha" type="date" [formField]="pagoForm.fecha_pago" />
+    </div>
+
+    <div class="campo">
+      <label for="comentarios">Comentarios (opcional)</label>
+      <textarea id="comentarios" [formField]="pagoForm.comentarios"></textarea>
+    </div>
+
+    <button class="btn-primary" type="submit">Registrar pago</button>
+  </form>
+
+  <p><a routerLink="/admin/pagos">Volver a pagos</a></p>
 </ion-content>

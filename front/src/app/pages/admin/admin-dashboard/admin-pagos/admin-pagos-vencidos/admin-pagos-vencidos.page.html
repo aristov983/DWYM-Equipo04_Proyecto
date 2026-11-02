@@ -1,3 +1,46 @@
 <ion-content>
-<p>admin-pagos-vencidos works!</p>
+  <h2>Pagos vencidos</h2>
+
+  <p>
+    Socios morosos: <strong>{{ morosos().length }}</strong>
+  </p>
+
+  @if (error(); as mensaje) {
+    <p class="error-api">{{ mensaje }}</p>
+  }
+
+  @if (morososResource.isLoading()) {
+    <p>Cargando...</p>
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th>Socio</th>
+        <th>Email</th>
+        <th>Plan</th>
+        <th>Vencimiento</th>
+        <th>Pagado</th>
+        <th>Saldo pendiente</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (s of morosos(); track s.id_socio) {
+        <tr>
+          <td>{{ s.nombre }} {{ s.apellido }}</td>
+          <td>{{ s.email }}</td>
+          <td>{{ s.plan ?? '—' }}</td>
+          <td>{{ s.fecha_vencimiento ?? '—' }}</td>
+          <td>{{ s.total_pagado | number: '1.2-2' }}</td>
+          <td>{{ s.saldo_pendiente ?? 0 | number: '1.2-2' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">No hay socios morosos.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <p><a routerLink="/admin/pagos">Volver a pagos</a></p>
 </ion-content>
