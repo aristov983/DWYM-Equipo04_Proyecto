@@ -317,7 +317,8 @@ ion-content {
   background: var(--color-primary);
   border: 0;
   border-radius: var(--radius-md);
-
+  
+  text-decoration: none;      
   font-size: 14px;
   font-weight: 600;
 

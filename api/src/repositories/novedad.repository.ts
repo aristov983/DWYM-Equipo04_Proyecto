@@ -8,7 +8,11 @@ import type {
 
 export class NovedadRepository {
   async getActivas(): Promise<Novedad[]> {
-    const consulta = `SELECT titulo, contenido, fecha_publicacion FROM public.novedades WHERE publicada=TRUE`;
+    const consulta = `
+      SELECT id_novedad, titulo, contenido, fecha_publicacion, imagen_url
+      FROM public.novedades
+      WHERE publicada = TRUE
+      ORDER BY fecha_publicacion DESC`;
 
     const res = await myPool.query(consulta);
 
@@ -16,7 +20,10 @@ export class NovedadRepository {
   }
 
   async getTodas(): Promise<NovedadAdmin[]> {
-    const consulta = `SELECT id_novedad, titulo, contenido, fecha_publicacion, publicada FROM public.novedades`;
+    const consulta = `
+      SELECT id_novedad, titulo, contenido, fecha_publicacion, publicada, imagen_url
+      FROM public.novedades
+      ORDER BY fecha_publicacion DESC`;
 
     const res = await myPool.query(consulta);
 
@@ -49,9 +56,14 @@ export class NovedadRepository {
     // Si no se envió ningún campo a actualizar
     if (campos.length === 0) {
       const res = await myPool.query(
-        `SELECT id_novedad, titulo, contenido, fecha_publicacion, publicada FROM public.novedades WHERE id_novedad = $1`,
+        `SELECT id_novedad, titulo, contenido, fecha_publicacion, publicada, imagen_url FROM public.novedades WHERE id_novedad = $1`,
         [id],
       );
+
+      if (datos.imagen_url !== undefined) {
+        campos.push(`imagen_url = $${contador++}`);
+        valores.push(datos.imagen_url);
+      }
       return res.rows[0] || null;
     }
 

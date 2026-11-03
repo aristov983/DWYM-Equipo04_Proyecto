@@ -3,14 +3,17 @@ export type Novedad = {
   id_novedad: number;
   titulo: string;
   contenido: string;
+  imagen_url: string | null;
   fecha_publicacion: string;
   publicada: boolean;
 };
 
 //para cualquier usuario con NovedadPublicSchema
 export type NovedadPublica = {
+  id_novedad: number;
   titulo: string;
   contenido: string;
+  imagen_url: string | null;
   fecha_publicacion: string;
 };
 
@@ -18,6 +21,7 @@ export type NovedadPublica = {
 export type NovedadCreate = {
   titulo: string;
   contenido: string;
+  imagen_url?: string | null;
   publicada?: boolean;
 };
 
@@ -25,5 +29,6 @@ export type NovedadCreate = {
 export type NovedadPatch = {
   titulo?: string;
   contenido?: string;
+  imagen_url?: string | null;
   publicada?: boolean;
 };

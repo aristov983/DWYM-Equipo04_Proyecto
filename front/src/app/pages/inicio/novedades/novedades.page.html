@@ -1,18 +1,33 @@
-<ion-content>
+<ion-content class="ion-padding">
   <h2>Novedades</h2>
-  <p class="intro">Descubre las últimas novedades.</p>
+  <p class="intro">Enterate de lo último del gimnasio.</p>
 
-  <div class="accesos">
-    @for (n of novedades; track n.id) {
-      <a class="acceso" [routerLink]="['/novedades', n.id]">
-        <span class="acceso__titulo">{{ n.titulo }}</span>
-        <span class="acceso__texto"
-          >Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae quisquam eius, velit
-          voluptates neque quod laborum iusto, cupiditate assumenda maxime quas corporis minima
-          excepturi culpa sit eum ipsum natus beatae.</span
-        >
-        <button class="btn-primary btn-sm">Ver más</button>
-      </a>
-    }
-  </div>
+  @if (novedadResource.isLoading()) {
+    <p class="ayuda">Cargando novedades…</p>
+  } @else if (novedadResource.error()) {
+    <p class="error-api" role="alert">
+      No pudimos cargar las novedades. Probá de nuevo en un rato.
+    </p>
+  } @else {
+    <div class="novedades">
+      @for (n of novedadResource.value(); track n.id_novedad) {
+        <ion-card>
+          @if (n.imagen_url) {
+            <img class="novedad__imagen" [src]="n.imagen_url" [alt]="n.titulo" />
+          }
+          <ion-card-header>
+            <ion-card-subtitle>{{ n.fecha_publicacion }}</ion-card-subtitle>
+            <ion-card-title>{{ n.titulo }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p class="novedad__texto">{{ n.contenido }}</p>
+            <a class="btn-primary btn-sm" [routerLink]="['/novedades', n.id_novedad]">Ver más</a>
+          </ion-card-content>
+        </ion-card>
+      } @empty {
+        <p class="ayuda">Todavía no hay novedades publicadas.</p>
+      }
+    </div>
+  }
 </ion-content>

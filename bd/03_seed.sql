@@ -133,22 +133,37 @@ JOIN usuarios   adm ON adm.email = 'admin@gimnasio.uy';
 -- ---------------------------------------------------------------------
 -- 6. NOVEDADES  (HU14, HU15)
 -- ---------------------------------------------------------------------
-INSERT INTO novedades (id_autor, titulo, contenido, fecha_publicacion, publicada)
-SELECT a.id_usuario, d.titulo, d.contenido, d.fecha, d.publicada
+INSERT INTO novedades (id_autor, titulo, contenido, fecha_publicacion, publicada, imagen_url)
+SELECT a.id_usuario, d.titulo, d.contenido, d.fecha, d.publicada, d.imagen
 FROM (VALUES
     ('Nuevos horarios de verano',
      'A partir del lunes el gimnasio abre de 6:00 a 23:00 de lunes a viernes y de 8:00 a 14:00 los sabados.',
-     now() - INTERVAL '2 days',  TRUE),
+     now() - INTERVAL '2 days',  TRUE, '/img/novedades/horarios.png'),
     ('Promocion Plan Anual',
      'Contratando el Plan Anual Libre antes de fin de mes obtenes 20% de descuento y dos clases de evaluacion fisica sin costo.',
-     now() - INTERVAL '9 days',  TRUE),
+     now() - INTERVAL '9 days',  TRUE, '/img/novedades/discount.png'),
     ('Mantenimiento de cintas',
      'El sector de cardio permanecera cerrado el jueves de 14:00 a 18:00 por mantenimiento preventivo.',
-     now() - INTERVAL '20 days', TRUE),
+     now() - INTERVAL '20 days', TRUE, '/img/novedades/cintas.jpg'),
+    ('Conoce nuestras nuevas maquinas',
+     'Sumamos cuatro equipos a la sala de musculacion: prensa inclinada 45 grados, ' ||
+     'remo sentado con apoyo pectoral, maquina de gemelos de pie y un rack de ' ||
+     'mancuernas hasta 50 kg. Estan en el sector norte, al lado de las poleas. ' ||
+     'Si no sabes como usarlas, pedile una demostracion a cualquiera de nuestros entrenadores.',
+     now() - INTERVAL '1 day',   TRUE, '/img/novedades/equipment.jpg'),
+    ('Clases de funcional los sabados',
+     'Arrancamos con funcional en grupo los sabados de 10:00 a 11:00 en la sala 2. ' ||
+     'Entran hasta 15 personas por clase y esta incluido en todos los planes. ' ||
+     'Los cupos se anotan en recepcion durante la semana.',
+     now() - INTERVAL '5 days',  TRUE, '/img/novedades/funcional.jpg'),
+    ('Nuevos vestuarios',
+     'Terminamos la reforma de los vestuarios: mas lockers, duchas nuevas y ' ||
+     'secadores de pelo. Acordate de traer tu candado, los lockers no lo incluyen.',
+     now() - INTERVAL '14 days', TRUE, '/img/novedades/vestuarios.jpg'),
     ('Torneo interno de sentadilla',
      'Borrador: definir fecha, categorias y premios antes de publicar.',
-     now(),                      FALSE)
-) AS d(titulo, contenido, fecha, publicada)
+     now(),                      FALSE, NULL)
+) AS d(titulo, contenido, fecha, publicada, imagen)
 JOIN usuarios a ON a.email = 'admin@gimnasio.uy';
 
 -- ---------------------------------------------------------------------

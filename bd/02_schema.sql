@@ -280,6 +280,7 @@ CREATE TABLE novedades (
     id_autor            INT             NOT NULL,
     titulo              VARCHAR(150)    NOT NULL,
     contenido           TEXT            NOT NULL,
+    imagen_url          VARCHAR(255), 
     fecha_publicacion   TIMESTAMPTZ     NOT NULL DEFAULT now(),
     publicada           BOOLEAN         NOT NULL DEFAULT TRUE,
 
@@ -289,6 +290,7 @@ CREATE TABLE novedades (
 );
 
 COMMENT ON TABLE novedades IS 'Comunicados del centro deportivo publicados por el administrador (HU14, HU15).';
+COMMENT ON COLUMN novedades.imagen_url IS 'Ruta o URL de la imagen de portada. NULL si la novedad no tiene foto.';
 
 CREATE INDEX ix_novedades_fecha ON novedades (fecha_publicacion DESC) WHERE publicada;
 

@@ -1,18 +1,36 @@
-import { Component } from '@angular/core';
+import { Component, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AdminDashboardPage } from '../../admin/admin-dashboard/admin-dashboard.page';
-import { IonContent } from '@ionic/angular';
+import {
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+} from '@ionic/angular';
+import { NovedadService } from '../../../services/novedad.service';
 
 @Component({
-  imports: [RouterLink, IonContent],
+  imports: [
+    RouterLink,
+    IonContent,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
+  ],
   selector: 'app-novedades',
   styleUrl: './novedades.page.css',
   templateUrl: './novedades.page.html',
 })
 export class NovedadesPage {
-  novedades = [
-    { id: 1, titulo: 'Novedad 1' },
-    { id: 2, titulo: 'Novedad 2' },
-    { id: 3, titulo: 'Novedad 3' },
-  ];
+  readonly #novedadService = inject(NovedadService);
+
+  // Ruta publica: solo las novedades publicadas, sin token.
+  protected readonly novedadResource = resource({
+    defaultValue: [],
+    params: () => ({}),
+    loader: async () => this.#novedadService.getPublicadas(),
+  });
 }
