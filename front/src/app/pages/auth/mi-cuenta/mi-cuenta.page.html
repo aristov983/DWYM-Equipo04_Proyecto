@@ -22,6 +22,45 @@
         <output>{{ datosForm.nombre().errors()[0].message }}</output>
       }
     </div>
+    <div class="campo">
+      <label for="apellido">Apellido</label>
+      <input
+        id="apellido"
+        type="text"
+        [formField]="datosForm.apellido"
+        [class.invalid]="datosForm.apellido().touched() && datosForm.apellido().invalid()"
+      />
+      @if (datosForm.apellido().touched() && datosForm.apellido().invalid()) {
+        <output>{{ datosForm.apellido().errors()[0].message }}</output>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        [formField]="datosForm.email"
+        [class.invalid]="datosForm.email().touched() && datosForm.email().invalid()"
+      />
+      @if (datosForm.email().touched() && datosForm.email().invalid()) {
+        <output>{{ datosForm.email().errors()[0].message }}</output>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input
+        id="telefono"
+        type="tel"
+        [formField]="datosForm.telefono"
+        [class.invalid]="datosForm.telefono().touched() && datosForm.telefono().invalid()"
+      />
+      <small class="ayuda">Opcional.</small>
+      @if (datosForm.telefono().touched() && datosForm.telefono().invalid()) {
+        <output>{{ datosForm.telefono().errors()[0].message }}</output>
+      }
+    </div>
 
     <button class="btn-primary" type="submit">Guardar cambios</button>
   </form>

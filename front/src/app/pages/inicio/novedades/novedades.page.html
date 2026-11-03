@@ -11,9 +11,10 @@
   } @else {
     <div class="novedades">
       @for (n of novedadResource.value(); track n.id_novedad) {
-        <ion-card>
+        <ion-card button [routerLink]="['/novedades', n.id_novedad]">
+          <!-- alt vacio: la imagen es decorativa, el titulo ya nombra el link. -->
           @if (n.imagen_url) {
-            <img class="novedad__imagen" [src]="n.imagen_url" [alt]="n.titulo" />
+            <img class="novedad__imagen" [src]="n.imagen_url" alt="" />
           }
           <ion-card-header>
             <ion-card-subtitle>{{ n.fecha_publicacion | date: 'longDate' }}</ion-card-subtitle>
@@ -22,7 +23,6 @@
 
           <ion-card-content>
             <p class="novedad__texto">{{ n.contenido }}</p>
-            <a class="btn-primary btn-sm" [routerLink]="['/novedades', n.id_novedad]">Ver más</a>
           </ion-card-content>
         </ion-card>
       } @empty {

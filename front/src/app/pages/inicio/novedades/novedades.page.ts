@@ -2,6 +2,7 @@ import { Component, inject, resource } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
+  IonRouterLink,
   IonCard,
   IonCardContent,
   IonCardHeader,
@@ -13,8 +14,11 @@ import { NovedadService } from '../../../services/novedad.service';
 
 @Component({
   imports: [
-    RouterLink,
     DatePipe,
+    // RouterLink aporta el input; IonRouterLink le suma la navegacion de Ionic
+    // sobre elementos que no son <a>, como ion-card.
+    RouterLink,
+    IonRouterLink,
     IonContent,
     IonCard,
     IonCardHeader,

@@ -57,6 +57,11 @@ export class NovedadRepository {
       valores.push(datos.publicada);
     }
 
+    if (datos.imagen_url !== undefined) {
+      campos.push(`imagen_url = $${contador++}`);
+      valores.push(datos.imagen_url);
+    }
+
     // Si no se envió ningún campo a actualizar
     if (campos.length === 0) {
       const res = await myPool.query(
@@ -67,10 +72,6 @@ export class NovedadRepository {
         [id],
       );
 
-      if (datos.imagen_url !== undefined) {
-        campos.push(`imagen_url = $${contador++}`);
-        valores.push(datos.imagen_url);
-      }
       return res.rows[0] || null;
     }
 
@@ -118,6 +119,18 @@ export class NovedadRepository {
     const res = await myPool.query(consulta, [id]);
 
     return (res.rowCount ?? 0) > 0;
+  }
+  async getPublicadaPorId(id: number): Promise<Novedad | null> {
+    const res = await myPool.query(
+      `SELECT id_novedad, titulo, contenido,
+            TO_CHAR(fecha_publicacion, 'YYYY-MM-DD') AS fecha_publicacion,
+            imagen_url
+     FROM public.novedades
+     WHERE id_novedad = $1 AND publicada = TRUE`,
+      [id],
+    );
+
+    return res.rows[0] || null;
   }
 }
 

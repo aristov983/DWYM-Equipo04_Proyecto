@@ -76,7 +76,31 @@ const novedadesRoutes: FastifyPluginAsyncTypebox = async (
       reply.status(201).send(nuevaNovedad);
     },
   );
+  fastify.get(
+    "/:id",
+    {
+      schema: {
+        summary: "Ver una novedad publicada",
+        description:
+          "Devuelve una novedad por su id. Solo las publicadas: los borradores " +
+          "no son accesibles desde esta ruta.",
+        tags: ["Novedades"],
+        params: NovedadParamsSchema,
+        response: { 200: NovedadPublicSchema },
+      },
+    },
+    async (request, reply) => {
+      const novedad = await novedadRepository.getPublicadaPorId(
+        request.params.id,
+      );
 
+      if (!novedad) {
+        throw fastify.httpErrors.notFound("Novedad no encontrada");
+      }
+
+      return reply.status(200).send(novedad);
+    },
+  );
   fastify.patch(
     "/:id",
     {

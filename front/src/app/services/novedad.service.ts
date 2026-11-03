@@ -30,4 +30,8 @@ export class NovedadService {
   public async eliminar(id: number) {
     return firstValueFrom(this.#httpClient.delete(`${this.#baseUrl}/${id}`));
   }
+
+  public async getPublicadaPorId(id: number) {
+    return firstValueFrom(this.#httpClient.get<NovedadPublica>(`${this.#baseUrl}/${id}`));
+  }
 }
