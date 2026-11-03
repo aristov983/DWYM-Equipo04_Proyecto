@@ -138,6 +138,38 @@ estado y la baja lógica.
 Las contraseñas se guardan hasheadas con bcrypt en la tabla
 `usuarios_credenciales`, usando `crypt()` de la extensión `pgcrypto`.
 
+## 📧 Recuperación de contraseña
+
+El flujo de "olvidé mi contraseña" usa tokens de un solo uso que se envían por mail.
+
+### Cómo se envía el mail
+
+En desarrollo usamos [Ethereal](https://ethereal.email/), un servidor SMTP de
+prueba: nodemailer crea una cuenta descartable al iniciar la aplicación, el mail
+no se entrega a nadie real, y la URL donde se puede leer queda impresa en la
+consola de la API.
+
+No hace falta configurar credenciales. Para producción se reemplaza el
+transporte en `api/src/services/mail.ts` por uno real; el resto del código no
+cambia.
+
+### Cómo probarlo
+
+1. Levantar la base, la API y el frontend (ver sección de instalación).
+2. Entrar a `http://localhost:4200/login` y hacer clic en
+   **¿Olvidaste tu contraseña?**
+3. Ingresar `candela@mail.com` y enviar.
+4. En la consola de la API aparece una línea como:
+
+   ```
+   Mail de recuperación: https://ethereal.email/message/aBcD1234...
+   ```
+
+5. Abrir esa URL en el navegador: se ve el mail con el enlace de recuperación.
+6. Hacer clic en el enlace del mail. Lleva a
+   `/restablecer-password?token=...`
+7. Ingresar la contraseña nueva dos veces y confirmar.
+8. Iniciar sesión con la contraseña nueva.
 ---
 
 _Proyecto desarrollado con fines académicos para la Universidad Católica del Uruguay._
