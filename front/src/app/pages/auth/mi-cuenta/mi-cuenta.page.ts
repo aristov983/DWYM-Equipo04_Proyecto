@@ -11,10 +11,10 @@ import {
 } from '@angular/forms/signals';
 import { AuthService } from '../../../services/auth.service';
 import { UsuarioService } from '../../../services/usuario.service';
-import { IonContent, IonButton } from '@ionic/angular';
+import { IonContent, IonButton, IonText, IonCard, IonCardHeader, IonCardContent, IonCardTitle, IonNote, IonInput } from '@ionic/angular';
 
 @Component({
-  imports: [FormField, IonContent, IonButton],
+  imports: [FormField, IonContent, IonButton, IonText, IonCard, IonCardHeader, IonCardContent, IonCardTitle, IonNote, IonInput],
   selector: 'app-mi-cuenta',
   styleUrl: './mi-cuenta.page.css',
   templateUrl: './mi-cuenta.page.html',

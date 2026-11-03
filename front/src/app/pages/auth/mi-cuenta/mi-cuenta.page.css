@@ -1,0 +1,16 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 28rem;
+}
+
+ion-note[color='danger'] {
+  font-size: 0.8rem;
+  margin-top: -0.75rem;
+}
+
+ion-card {
+  max-width: 28rem;
+  margin-inline: 0;
+}
