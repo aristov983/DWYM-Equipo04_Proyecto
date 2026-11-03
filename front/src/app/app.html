@@ -49,10 +49,26 @@
       </ion-tab-button>
 
       @if (authService.isAuthenticated()) {
-        <ion-tab-button (click)="irAlDashboard()">
-          <ion-icon name="grid"></ion-icon>
-          Dashboard
-        </ion-tab-button>
+        @switch (authService.user()?.rol) {
+          @case ('administrador') {
+            <ion-tab-button tab="admin" routerLink="/admin">
+              <ion-icon name="grid"></ion-icon>
+              Dashboard
+            </ion-tab-button>
+          }
+          @case ('entrenador') {
+            <ion-tab-button tab="entrenador" routerLink="/entrenador">
+              <ion-icon name="grid"></ion-icon>
+              Dashboard
+            </ion-tab-button>
+          }
+          @case ('socio') {
+            <ion-tab-button tab="socio" routerLink="/socio">
+              <ion-icon name="grid"></ion-icon>
+              Dashboard
+            </ion-tab-button>
+          }
+        }
 
         <ion-tab-button tab="mi-cuenta" routerLink="/mi-cuenta">
           <ion-icon name="person"></ion-icon>
