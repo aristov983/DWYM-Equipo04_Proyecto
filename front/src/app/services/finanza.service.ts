@@ -34,7 +34,16 @@ export class FinanzaService {
   public async registrarPago(pago: PagoCreate) {
     return firstValueFrom(this.#httpClient.post<Pago>(`${this.#baseUrl}/pagos`, pago));
   }
+
   public async getMiEstadoDeCuenta() {
     return firstValueFrom(this.#httpClient.get<MiEstadoCuenta>(`${this.#baseUrl}/mis-pagos`));
+  }
+
+  public async getPlanes(soloActivos?: boolean) {
+    return firstValueFrom(
+      this.#httpClient.get<Plan[]>(`${this.#baseUrl}/planes`, {
+        params: soloActivos === undefined ? {} : { activo: soloActivos },
+      }),
+    );
   }
 }

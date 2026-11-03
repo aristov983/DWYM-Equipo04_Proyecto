@@ -39,6 +39,25 @@ export class PlanRepository {
     return res.rows[0];
   }
 
+  async getAll(soloActivos?: boolean): Promise<Plan[]> {
+    const consulta = `
+    SELECT
+      id_plan,
+      nombre,
+      descripcion,
+      precio::float AS precio,
+      dias_duracion,
+      activo
+    FROM public.planes
+    WHERE ($1::boolean IS NULL OR activo = $1)
+    ORDER BY activo DESC, precio;
+  `;
+
+    const res = await myPool.query(consulta, [soloActivos ?? null]);
+
+    return res.rows;
+  }
+
   async asociate(id_socio: number, id_plan: number): Promise<boolean> {
     const consulta = `INSERT INTO membresias (id_socio, id_plan, fecha_vencimiento, precio_acordado)
           SELECT 

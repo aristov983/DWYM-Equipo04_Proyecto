@@ -1,7 +1,17 @@
-import { Type, type FastifyPluginAsyncTypebox,} from "@fastify/type-provider-typebox";
-import { PlanCreateSchema, PlanResponseSchema} from "../../schemas/plan-schemas.ts";
+import {
+  Type,
+  type FastifyPluginAsyncTypebox,
+} from "@fastify/type-provider-typebox";
+import {
+  PlanCreateSchema,
+  PlanResponseSchema,
+} from "../../schemas/plan-schemas.ts";
 import { planRepository } from "../../repositories/plan.repository.ts";
-import { PagoCreateSchema, PagoResponseSchema, MiEstadoCuentaSchema} from "../../schemas/pago-schemas.ts";
+import {
+  PagoCreateSchema,
+  PagoResponseSchema,
+  MiEstadoCuentaSchema,
+} from "../../schemas/pago-schemas.ts";
 import { pagoRepository } from "../../repositories/pago.repository.ts";
 
 const finanzasRoutes: FastifyPluginAsyncTypebox = async (
@@ -9,6 +19,33 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
   opts,
 ): Promise<void> => {
   //Rutas /planes
+  fastify.get(
+    "/planes",
+    {
+      schema: {
+        summary: "Listar los planes",
+        description:
+          "Devuelve los planes de membresía.",
+        tags: ["Planes"],
+        querystring: Type.Object({
+          activo: Type.Optional(Type.Boolean()),
+        }),
+        response: {
+          200: Type.Array(PlanResponseSchema),
+        },
+        security: [{ bearerAuth: [] }],
+      },
+
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
+    },
+
+    async (request, reply) => {
+      const planes = await planRepository.getAll(request.query.activo);
+
+      return reply.status(200).send(planes);
+    },
+  );
+
   fastify.post(
     "/planes",
     {
