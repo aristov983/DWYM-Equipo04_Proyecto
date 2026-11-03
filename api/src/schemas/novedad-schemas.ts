@@ -1,13 +1,12 @@
 import { Type } from "@sinclair/typebox";
 import type { Static } from "@sinclair/typebox";
-import { FECHA_NACIMIENTO_FORMAT } from "./validators/fecha-nacimiento.ts";
 
 export const NovedadPublicSchema = Type.Object({
   id_novedad: Type.Integer(),
   titulo: Type.String(),
   contenido: Type.String(),
   imagen_url: Type.Union([Type.String(), Type.Null()]),
-  fecha_publicacion: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+  fecha_publicacion: Type.String({ format: "date" }),
 });
 
 export const NovedadAdminSchema = Type.Object({
@@ -15,7 +14,7 @@ export const NovedadAdminSchema = Type.Object({
   titulo: Type.String(),
   contenido: Type.String(),
   imagen_url: Type.Union([Type.String(), Type.Null()]),
-  fecha_publicacion: Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+  fecha_publicacion: Type.String({ format: "date" }),
   publicada: Type.Boolean(),
 });
 

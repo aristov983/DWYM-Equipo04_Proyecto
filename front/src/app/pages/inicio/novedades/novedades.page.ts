@@ -1,4 +1,5 @@
 import { Component, inject, resource } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
   IonCard,
@@ -13,6 +14,7 @@ import { NovedadService } from '../../../services/novedad.service';
 @Component({
   imports: [
     RouterLink,
+    DatePipe,
     IonContent,
     IonCard,
     IonCardHeader,

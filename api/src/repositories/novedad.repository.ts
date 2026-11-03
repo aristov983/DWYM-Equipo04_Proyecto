@@ -9,7 +9,9 @@ import type {
 export class NovedadRepository {
   async getActivas(): Promise<Novedad[]> {
     const consulta = `
-      SELECT id_novedad, titulo, contenido, fecha_publicacion, imagen_url
+      SELECT id_novedad, titulo, contenido,
+             TO_CHAR(fecha_publicacion, 'YYYY-MM-DD') AS fecha_publicacion,
+             imagen_url
       FROM public.novedades
       WHERE publicada = TRUE
       ORDER BY fecha_publicacion DESC`;
@@ -21,7 +23,9 @@ export class NovedadRepository {
 
   async getTodas(): Promise<NovedadAdmin[]> {
     const consulta = `
-      SELECT id_novedad, titulo, contenido, fecha_publicacion, publicada, imagen_url
+      SELECT id_novedad, titulo, contenido,
+             TO_CHAR(fecha_publicacion, 'YYYY-MM-DD') AS fecha_publicacion,
+             publicada, imagen_url
       FROM public.novedades
       ORDER BY fecha_publicacion DESC`;
 
@@ -56,7 +60,10 @@ export class NovedadRepository {
     // Si no se envió ningún campo a actualizar
     if (campos.length === 0) {
       const res = await myPool.query(
-        `SELECT id_novedad, titulo, contenido, fecha_publicacion, publicada, imagen_url FROM public.novedades WHERE id_novedad = $1`,
+        `SELECT id_novedad, titulo, contenido,
+                TO_CHAR(fecha_publicacion, 'YYYY-MM-DD') AS fecha_publicacion,
+                publicada, imagen_url
+         FROM public.novedades WHERE id_novedad = $1`,
         [id],
       );
 
@@ -72,7 +79,9 @@ export class NovedadRepository {
       UPDATE public.novedades 
       SET ${campos.join(", ")} 
       WHERE id_novedad = $${contador} 
-      RETURNING id_novedad, titulo, contenido, fecha_publicacion, publicada
+      RETURNING id_novedad, titulo, contenido,
+                TO_CHAR(fecha_publicacion, 'YYYY-MM-DD') AS fecha_publicacion,
+                publicada, imagen_url
     `;
 
     const res = await myPool.query(consulta, valores);
@@ -86,9 +95,11 @@ export class NovedadRepository {
     const publicada = datos.publicada ?? true;
 
     const consulta = `
-      INSERT INTO public.novedades (titulo, contenido, fecha_publicacion, publicada, id_autor)
-      VALUES ($1, $2, CURRENT_DATE, $3, $4)
-      RETURNING id_novedad, titulo, contenido, fecha_publicacion, publicada
+      INSERT INTO public.novedades (titulo, contenido, fecha_publicacion, publicada, id_autor, imagen_url)
+      VALUES ($1, $2, CURRENT_DATE, $3, $4, $5)
+      RETURNING id_novedad, titulo, contenido,
+                TO_CHAR(fecha_publicacion, 'YYYY-MM-DD') AS fecha_publicacion,
+                publicada, imagen_url
     `;
 
     const res = await myPool.query(consulta, [
@@ -96,6 +107,7 @@ export class NovedadRepository {
       datos.contenido,
       publicada,
       idAutor,
+      datos.imagen_url ?? null,
     ]);
 
     return res.rows[0];

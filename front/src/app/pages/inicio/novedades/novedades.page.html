@@ -16,7 +16,7 @@
             <img class="novedad__imagen" [src]="n.imagen_url" [alt]="n.titulo" />
           }
           <ion-card-header>
-            <ion-card-subtitle>{{ n.fecha_publicacion }}</ion-card-subtitle>
+            <ion-card-subtitle>{{ n.fecha_publicacion | date: 'longDate' }}</ion-card-subtitle>
             <ion-card-title>{{ n.titulo }}</ion-card-title>
           </ion-card-header>
 
