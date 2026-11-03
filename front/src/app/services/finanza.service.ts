@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Plan, PlanCreate } from '../models/plan';
-import { Pago, PagoCreate } from '../models/pago';
+import { Pago, PagoCreate, MiEstadoCuenta } from '../models/pago';
 
 @Service()
 export class FinanzaService {
@@ -33,5 +33,8 @@ export class FinanzaService {
 
   public async registrarPago(pago: PagoCreate) {
     return firstValueFrom(this.#httpClient.post<Pago>(`${this.#baseUrl}/pagos`, pago));
+  }
+  public async getMiEstadoDeCuenta() {
+    return firstValueFrom(this.#httpClient.get<MiEstadoCuenta>(`${this.#baseUrl}/mis-pagos`));
   }
 }

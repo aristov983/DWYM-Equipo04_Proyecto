@@ -24,7 +24,6 @@ import { AuthService } from '../../../../services/auth.service';
   imports: [
     DatePipe,
     RouterLink,
-    IonBadge,
     IonButton,
     IonCard,
     IonCardContent,

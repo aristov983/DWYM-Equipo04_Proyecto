@@ -1,3 +1,114 @@
 <ion-content>
-<p>socio-pagos works!</p>
+  <h2>Mis pagos</h2>
+
+  @if (estado.isLoading()) {
+    <ion-card>
+      <ion-card-content>
+        <ion-skeleton-text [animated]="true" style="width: 50%"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 65%"></ion-skeleton-text>
+      </ion-card-content>
+    </ion-card>
+  } @else if (estado.error()) {
+    <p class="error-api" role="alert">No pudimos cargar tu estado de cuenta.</p>
+    <ion-button fill="outline" shape="round" (click)="estado.reload()">Reintentar</ion-button>
+  } @else if (estado.hasValue()) {
+    @let cuenta = estado.value();
+
+    @if (cuenta.situacion === 'Sin membresia') {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Todavía no tenés un plan</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>Acercate al mostrador del gimnasio para contratar uno.</p>
+        </ion-card-content>
+      </ion-card>
+    } @else {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>{{ cuenta.plan }}</ion-card-title>
+          <div class="ion-margin-top">
+            <ion-chip outline [color]="colorSituacion()">
+              <ion-icon
+                [name]="cuenta.situacion === 'Al dia' ? 'checkmark-circle' : 'alert-circle'"
+              ></ion-icon>
+              <ion-label>{{ cuenta.situacion }}</ion-label>
+            </ion-chip>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-list lines="full">
+            <ion-item>
+              <ion-icon slot="start" name="pricetag"></ion-icon>
+              <ion-label>
+                <p>Precio del plan</p>
+                <h3>{{ cuenta.precio_acordado | currency: 'UYU' : 'symbol-narrow' }}</h3>
+              </ion-label>
+            </ion-item>
+
+            <ion-item>
+              <ion-icon slot="start" name="cash"></ion-icon>
+              <ion-label>
+                <p>Pagado</p>
+                <h3>{{ cuenta.total_pagado | currency: 'UYU' : 'symbol-narrow' }}</h3>
+              </ion-label>
+            </ion-item>
+
+            <ion-item>
+              <ion-icon slot="start" name="wallet"></ion-icon>
+              <ion-label>
+                <p>Saldo pendiente</p>
+                <h3>{{ cuenta.saldo_pendiente | currency: 'UYU' : 'symbol-narrow' }}</h3>
+              </ion-label>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-icon slot="start" name="calendar"></ion-icon>
+              <ion-label>
+                <p>Vence el</p>
+                <h3>{{ cuenta.fecha_vencimiento | date: 'longDate' }}</h3>
+              </ion-label>
+              @if (diasRestantes(); as dias) {
+                <ion-note slot="end" [color]="dias < 0 ? 'danger' : 'medium'">
+                  {{ dias < 0 ? 'vencido' : 'en ' + dias + ' días' }}
+                </ion-note>
+              }
+            </ion-item>
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Historial de pagos</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-list lines="full">
+            @for (p of cuenta.pagos; track p.id_pago) {
+              <ion-item>
+                <ion-label>
+                  <h3>{{ p.monto_pagado | currency: 'UYU' : 'symbol-narrow' }}</h3>
+                  <p class="ion-text-capitalize">
+                    {{ p.fecha_pago | date: 'longDate' }} · {{ p.metodo }}
+                  </p>
+                  @if (p.comentarios) {
+                    <p>{{ p.comentarios }}</p>
+                  }
+                </ion-label>
+              </ion-item>
+            } @empty {
+              <ion-item lines="none">
+                <ion-label>
+                  <p>Todavía no registramos ningún pago de este plan.</p>
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+    }
+  }
 </ion-content>

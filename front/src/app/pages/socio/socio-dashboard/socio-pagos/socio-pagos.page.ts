@@ -1,10 +1,78 @@
-import { Component } from '@angular/core';
-import { IonContent } from '@ionic/angular';
+import { Component, computed, inject, resource } from '@angular/core';
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import {
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardTitle,
+  IonChip,
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonNote,
+  IonSkeletonText,
+} from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { alertCircle, calendar, cash, checkmarkCircle, pricetag, wallet } from 'ionicons/icons';
+import { FinanzaService } from '../../../../services/finanza.service';
 
 @Component({
-  imports: [IonContent],
+  imports: [
+    CurrencyPipe,
+    DatePipe,
+    IonButton,
+    IonCard,
+    IonCardContent,
+    IonCardHeader,
+    IonCardTitle,
+    IonChip,
+    IonContent,
+    IonIcon,
+    IonItem,
+    IonLabel,
+    IonList,
+    IonNote,
+    IonSkeletonText,
+  ],
   selector: 'app-socio-pagos',
   styleUrl: './socio-pagos.page.css',
   templateUrl: './socio-pagos.page.html',
 })
-export class SocioPagosPage {}
+export class SocioPagosPage {
+  readonly #finanzaService = inject(FinanzaService);
+
+  //es un objeto, no una lista: no lleva defaultValue, se chequea con hasValue()
+  protected readonly estado = resource({
+    loader: () => this.#finanzaService.getMiEstadoDeCuenta(),
+  });
+
+  protected readonly colorSituacion = computed(() => {
+    switch (this.estado.value()?.situacion) {
+      case 'Al dia':
+        return 'success';
+      case 'Moroso':
+        return 'danger';
+      default:
+        return 'medium';
+    }
+  });
+
+  //dias que faltan para el vencimiento: negativo si ya vencio
+  protected readonly diasRestantes = computed(() => {
+    const vencimiento = this.estado.value()?.fecha_vencimiento;
+    if (!vencimiento) return null;
+
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const fin = new Date(`${vencimiento}T00:00:00`);
+
+    return Math.round((fin.getTime() - hoy.getTime()) / 86400000);
+  });
+
+  constructor() {
+    addIcons({ alertCircle, calendar, cash, checkmarkCircle, pricetag, wallet });
+  }
+}

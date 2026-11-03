@@ -1,20 +1,7 @@
-import {
-  Type,
-  type FastifyPluginAsyncTypebox,
-} from "@fastify/type-provider-typebox";
-
-import {
-  PlanCreateSchema,
-  PlanResponseSchema,
-} from "../../schemas/plan-schemas.ts";
-
+import { Type, type FastifyPluginAsyncTypebox,} from "@fastify/type-provider-typebox";
+import { PlanCreateSchema, PlanResponseSchema} from "../../schemas/plan-schemas.ts";
 import { planRepository } from "../../repositories/plan.repository.ts";
-
-import {
-  PagoCreateSchema,
-  PagoResponseSchema,
-} from "../../schemas/pago-schemas.ts";
-
+import { PagoCreateSchema, PagoResponseSchema, MiEstadoCuentaSchema} from "../../schemas/pago-schemas.ts";
 import { pagoRepository } from "../../repositories/pago.repository.ts";
 
 const finanzasRoutes: FastifyPluginAsyncTypebox = async (
@@ -76,6 +63,26 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
       return reply
         .status(201)
         .send({ message: "Membresía creada exitosamente" });
+    },
+  );
+  fastify.get(
+    "/mis-pagos",
+    {
+      schema: {
+        summary: "Ver mi estado de cuenta",
+        description:
+          "Devuelve la membresia activa del socio autenticado, su saldo y el historial de pagos.",
+        tags: ["Finanzas"],
+        response: { 200: MiEstadoCuentaSchema },
+        security: [{ bearerAuth: [] }],
+      },
+      onRequest: [fastify.authenticate],
+    },
+    async (request, reply) => {
+      const estado = await pagoRepository.getMiEstadoDeCuenta(
+        request.user.id_usuario,
+      );
+      return reply.status(200).send(estado);
     },
   );
 
