@@ -1,0 +1,37 @@
+.saludo {
+  margin: 1rem 1rem 0.5rem;
+  font-size: 1.6rem;
+}
+
+ion-col {
+  display: flex;
+}
+
+ion-col > ion-card,
+ion-card.rutina {
+  flex: 1;
+  margin-inline: 0;
+}
+
+ion-card.rutina {
+  margin: 1rem;
+}
+
+ion-card-title ion-icon {
+  margin-right: 6px;
+  vertical-align: text-bottom;
+}
+
+.cantidad {
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.card-btn {
+  margin: 0;
+}
+
+.vacio {
+  color: var(--ion-color-medium);
+}

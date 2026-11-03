@@ -1,10 +1,126 @@
 <ion-content>
-<h1>Dashboard del socio</h1>
+  <div class="page-container">
+    <h1 class="saludo">Hola, {{ authService.user()?.nombre }}</h1>
 
-<ul>
-  <li><a routerLink="perfil">Mi perfil</a></li>
-  <li><a routerLink="perfil/editar">Editar perfil</a></li>
-  <li><a routerLink="mi-rutina">Mi rutina</a></li>
-  <li><a routerLink="pagos">Mis pagos</a></li>
-</ul>
+    <!-- RUTINA DE HOY -->
+    <ion-card class="rutina">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="barbell"></ion-icon>
+          Tu rutina de hoy
+        </ion-card-title>
+        <ion-card-subtitle class="cantidad">
+          @if (rutinaDeHoy.error()) {
+            No se pudo cargar tu rutina
+          } @else if (rutinaDeHoy.hasValue()) {
+            {{ rutinaDeHoy.value().length }} ejercicios
+          } @else {
+            Cargando…
+          }
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        @if (rutinaDeHoy.isLoading()) {
+          <ion-list>
+            @for (fila of [1, 2, 3]; track fila) {
+              <ion-item lines="full">
+                <ion-label>
+                  <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+                  <ion-skeleton-text [animated]="true" style="width: 35%"></ion-skeleton-text>
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        } @else if (rutinaDeHoy.error()) {
+          <p>Volvé a intentar en un momento.</p>
+          <ion-button fill="outline" shape="round" (click)="rutinaDeHoy.reload()">
+            Reintentar
+          </ion-button>
+        } @else {
+          <ion-list>
+            @for (ejercicio of rutinaDeHoy.value(); track ejercicio.id_asignacion) {
+              <ion-item lines="full">
+                <ion-label>
+                  <h3>{{ ejercicio.ejercicio }}</h3>
+                  <p>{{ ejercicio.parte_cuerpo }} · {{ ejercicio.equipamiento }}</p>
+                </ion-label>
+                <ion-note slot="end">
+                  {{ ejercicio.series }}×{{ ejercicio.repeticiones }}
+                </ion-note>
+              </ion-item>
+            } @empty {
+              <p class="vacio">Hoy no tenés ejercicios asignados. Día de descanso.</p>
+            }
+          </ion-list>
+
+          @if (rutinaDeHoy.value().length > 0) {
+            <ion-button shape="round" class="card-btn" [routerLink]="['mi-rutina']">
+              Ver la semana completa
+              <ion-icon slot="end" name="arrow-forward"></ion-icon>
+            </ion-button>
+          }
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <!-- ACCESOS -->
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="person"></ion-icon>
+                Mi perfil
+              </ion-card-title>
+              <ion-card-subtitle class="cantidad">Tus datos deportivos</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-button shape="round" class="card-btn" [routerLink]="['perfil']">
+                Ver mi perfil
+                <ion-icon slot="end" name="arrow-forward"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="card"></ion-icon>
+                Mis pagos
+              </ion-card-title>
+              <ion-card-subtitle class="cantidad">Tu plan y tus cuotas</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-button shape="round" class="card-btn" [routerLink]="['pagos']">
+                Ver mis pagos
+                <ion-icon slot="end" name="arrow-forward"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title>
+                <ion-icon name="person-circle"></ion-icon>
+                Mi cuenta
+              </ion-card-title>
+              <ion-card-subtitle class="cantidad">Contacto y contraseña</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-button shape="round" class="card-btn" routerLink="/mi-cuenta">
+                Ir a mi cuenta
+                <ion-icon slot="end" name="arrow-forward"></ion-icon>
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
 </ion-content>
