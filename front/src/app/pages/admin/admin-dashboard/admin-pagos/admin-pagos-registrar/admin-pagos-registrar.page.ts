@@ -87,4 +87,8 @@ export class AdminPagosRegistrarPage {
     }
     return 'Ocurrió un error inesperado.';
   }
+
+  public ionViewWillEnter(): void {
+    this.sociosResource.reload();
+  }
 }

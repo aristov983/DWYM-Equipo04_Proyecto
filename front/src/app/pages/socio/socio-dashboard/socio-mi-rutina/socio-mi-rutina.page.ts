@@ -41,4 +41,8 @@ export class SocioMiRutinaPage {
   protected cambiarDia(dia: number) {
     this.diaSeleccionado.set(dia);
   }
+
+  public ionViewWillEnter(): void {
+    this.ejerciciosResource.reload();
+  }
 }

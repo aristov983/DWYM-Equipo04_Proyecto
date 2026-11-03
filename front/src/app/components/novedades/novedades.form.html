@@ -1,0 +1,55 @@
+<form novalidate (submit)="submitForm($event)">
+  <ion-input
+    label="Título"
+    labelPlacement="floating"
+    fill="outline"
+    type="text"
+    [formField]="novedadForm.titulo"
+    [class.ion-invalid]="novedadForm.titulo().invalid()"
+    [class.ion-touched]="novedadForm.titulo().touched()"
+  ></ion-input>
+  @if (novedadForm.titulo().touched() && novedadForm.titulo().invalid()) {
+    <ion-note color="danger">{{ novedadForm.titulo().errors()[0].message }}</ion-note>
+  }
+
+  <ion-textarea
+    label="Contenido"
+    labelPlacement="floating"
+    fill="outline"
+    [autoGrow]="true"
+    [rows]="6"
+    [formField]="novedadForm.contenido"
+    [class.ion-invalid]="novedadForm.contenido().invalid()"
+    [class.ion-touched]="novedadForm.contenido().touched()"
+  ></ion-textarea>
+  @if (novedadForm.contenido().touched() && novedadForm.contenido().invalid()) {
+    <ion-note color="danger">{{ novedadForm.contenido().errors()[0].message }}</ion-note>
+  }
+
+  <ion-input
+    label="URL de la imagen"
+    labelPlacement="floating"
+    fill="outline"
+    type="url"
+    inputmode="url"
+    helperText="Opcional. Pegá el enlace de una imagen."
+    [formField]="novedadForm.imagen_url"
+    [class.ion-invalid]="novedadForm.imagen_url().invalid()"
+    [class.ion-touched]="novedadForm.imagen_url().touched()"
+  ></ion-input>
+  @if (novedadForm.imagen_url().touched() && novedadForm.imagen_url().invalid()) {
+    <ion-note color="danger">{{ novedadForm.imagen_url().errors()[0].message }}</ion-note>
+  }
+
+  @if (novedadForm.imagen_url().value(); as url) {
+    <img class="vista-previa" [src]="url" alt="Vista previa de la imagen" />
+  }
+
+  <ion-toggle [formField]="novedadForm.publicada" labelPlacement="end">
+    Publicada
+  </ion-toggle>
+ 
+  <ion-button type="submit" expand="block">
+    {{ editando() ? 'Guardar cambios' : 'Crear novedad' }}
+  </ion-button>
+</form>

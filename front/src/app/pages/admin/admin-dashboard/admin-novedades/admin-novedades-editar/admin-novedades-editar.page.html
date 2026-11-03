@@ -1,3 +1,17 @@
 <ion-content>
-<p>admin-novedades-editar works!</p>
+  <h2>Editar novedad</h2>
+
+  @if (error(); as mensaje) {
+    <p class="error-api" role="alert">{{ mensaje }}</p>
+  }
+
+  @if (novedades.isLoading()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (novedades.error()) {
+    <p class="error-api" role="alert">No pudimos cargar la novedad.</p>
+  } @else if (novedad(); as n) {
+    <app-novedades-form [novedad]="n" (novedadSubmit)="guardar($event)" />
+  } @else {
+    <p class="ayuda">Esa novedad no existe.</p>
+  }
 </ion-content>

@@ -9,6 +9,7 @@ import {
   IonCardSubtitle,
   IonCardTitle,
   IonContent,
+  ViewWillEnter,
 } from '@ionic/angular';
 import { NovedadService } from '../../../services/novedad.service';
 
@@ -30,7 +31,7 @@ import { NovedadService } from '../../../services/novedad.service';
   styleUrl: './novedades.page.css',
   templateUrl: './novedades.page.html',
 })
-export class NovedadesPage {
+export class NovedadesPage implements ViewWillEnter {
   readonly #novedadService = inject(NovedadService);
 
   // Ruta publica: solo las novedades publicadas, sin token.
@@ -39,4 +40,9 @@ export class NovedadesPage {
     params: () => ({}),
     loader: async () => this.#novedadService.getPublicadas(),
   });
+
+  //ion-router-outlet complica y no actualiza la pagina y el resource se corre una vez sola y si tenes cambios no se ven
+  ionViewWillEnter() {
+    this.novedadResource.reload();
+  }
 }

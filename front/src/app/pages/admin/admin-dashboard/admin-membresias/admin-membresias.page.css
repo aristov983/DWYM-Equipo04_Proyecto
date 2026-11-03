@@ -1,0 +1,32 @@
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+ion-col {
+  display: flex;
+}
+
+ion-col > ion-card {
+  flex: 1;
+  margin-inline: 0;
+}
+
+.precio {
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.descripcion {
+  margin: 0 0 1rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

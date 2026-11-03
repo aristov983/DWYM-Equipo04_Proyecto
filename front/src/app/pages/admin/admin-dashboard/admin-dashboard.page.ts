@@ -97,12 +97,11 @@ export class AdminDashboardPage implements OnInit {
     },
   });
 
-  // EL AMIGO RECOMENDO ESTO, QUIERO PREGUNTAR EN CLASE O AVERIGUAR BIEN PORQUE AL USAR ION TABS ES NECESARIO SUPUESTAMENTE.
-  //  public ionViewWillEnter(): void {
-  //   this.sociosResource.reload();
-  //   this.entrenadoresResource.reload();
-  //   this.morososResource.reload();
-  //   this.novedadesResource.reload();
-  //   this.publicadasResource.reload();
-  // }
+  public ionViewWillEnter(): void {
+    this.sociosResource.reload();
+    this.entrenadoresResource.reload();
+    this.morososResource.reload();
+    this.novedadesResource.reload();
+    this.publicadasResource.reload();
+  }
 }

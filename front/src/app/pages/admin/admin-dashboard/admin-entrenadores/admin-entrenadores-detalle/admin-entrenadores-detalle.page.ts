@@ -62,4 +62,8 @@ export class AdminEntrenadoresDetallePage {
     }
     return 'Ocurrió un error inesperado.';
   }
+
+  public ionViewWillEnter(): void {
+    this.entrenadorResource.reload();
+  }
 }

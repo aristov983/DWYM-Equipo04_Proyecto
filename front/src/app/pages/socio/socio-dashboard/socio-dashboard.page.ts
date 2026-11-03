@@ -60,4 +60,10 @@ export class SocioDashboardPage {
   constructor() {
     addIcons({ arrowForward, barbell, card, person, personCircle });
   }
+
+  // Las pages de Ionic no se destruyen al navegar: al volver, este hook (y no
+  // ngOnInit) es el que corre, asi los datos se vuelven a pedir.
+  public ionViewWillEnter(): void {
+    this.rutinaDeHoy.reload();
+  }
 }

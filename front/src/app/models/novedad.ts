@@ -32,3 +32,10 @@ export type NovedadPatch = {
   imagen_url?: string | null;
   publicada?: boolean;
 };
+
+export type NovedadFormValue = {
+  titulo: string;
+  contenido: string;
+  imagen_url: string;
+  publicada: boolean;
+};

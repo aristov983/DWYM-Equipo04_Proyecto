@@ -22,4 +22,8 @@ export class NovedadDetallePage {
     params: () => ({ id: this.id() }),
     loader: async ({ params }) => this.#novedadService.getPublicadaPorId(params.id),
   });
+
+  public ionViewWillEnter(): void {
+    this.novedadResource.reload();
+  }
 }

@@ -1,13 +1,88 @@
 <ion-content>
-<button type="button" routerLink="crear">Crear membresía</button>
+  <div class="encabezado">
+    <h2>Planes</h2>
+    <ion-button shape="round" routerLink="crear">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Crear plan
+    </ion-button>
+  </div>
 
-<h2>Membresías</h2>
-<ul>
-  @for (m of membresias; track m.id) {
-    <li>
-      {{ m.nombre }}
-      <button type="button" routerLink="asignar" [queryParams]="{ membresia: m.id }">Asignar</button>
-    </li>
+  @if (planes.isLoading()) {
+    <ion-grid>
+      <ion-row>
+        @for (fila of [1, 2, 3]; track fila) {
+          <ion-col size="12" size-md="6" size-lg="4">
+            <ion-card>
+              <ion-card-content>
+                <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+                <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
+                <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  } @else if (planes.error()) {
+    <p class="error-api" role="alert">No pudimos cargar los planes.</p>
+    <ion-button fill="outline" shape="round" (click)="planes.reload()">Reintentar</ion-button>
+  } @else {
+    <ion-grid>
+      <ion-row>
+        @for (plan of planes.value(); track plan.id_plan) {
+          <ion-col size="12" size-md="6" size-lg="4">
+            <ion-card>
+              <ion-card-header>
+                <ion-card-title>{{ plan.nombre }}</ion-card-title>
+                <ion-card-subtitle class="precio">
+                  {{ plan.precio | currency: 'UYU' : 'symbol-narrow' }} ·
+                  {{ plan.dias_duracion }} días
+                </ion-card-subtitle>
+
+                <div class="ion-margin-top">
+                  <ion-chip outline [color]="plan.activo ? 'success' : 'medium'">
+                    <ion-label>{{ plan.activo ? 'Vigente' : 'Dado de baja' }}</ion-label>
+                  </ion-chip>
+                </div>
+              </ion-card-header>
+
+              <ion-card-content>
+                @if (plan.descripcion) {
+                  <p class="descripcion">{{ plan.descripcion }}</p>
+                }
+
+                <div class="acciones">
+                  @if (plan.activo) {
+                    <ion-button
+                      shape="round"
+                      size="small"
+                      routerLink="asignar"
+                      [queryParams]="{ id_plan: plan.id_plan }"
+                    >
+                      <ion-icon slot="start" name="person-add"></ion-icon>
+                      Asignar
+                    </ion-button>
+                  }
+
+                  <ion-button
+                    shape="round"
+                    size="small"
+                    fill="outline"
+                    [routerLink]="[plan.id_plan, 'editar']"
+                  >
+                    <ion-icon slot="start" name="create"></ion-icon>
+                    Editar
+                  </ion-button>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        } @empty {
+          <ion-col size="12">
+            <p class="ayuda">Todavía no hay planes creados.</p>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
   }
-</ul>
 </ion-content>

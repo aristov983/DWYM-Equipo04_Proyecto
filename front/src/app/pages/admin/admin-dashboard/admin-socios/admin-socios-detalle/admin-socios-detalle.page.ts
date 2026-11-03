@@ -55,4 +55,8 @@ export class AdminSociosDetallePage {
     }
     return 'Ocurrió un error inesperado.';
   }
+
+  public ionViewWillEnter(): void {
+    this.socioResource.reload();
+  }
 }

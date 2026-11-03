@@ -75,4 +75,8 @@ export class SocioPagosPage {
   constructor() {
     addIcons({ alertCircle, calendar, cash, checkmarkCircle, pricetag, wallet });
   }
+
+  public ionViewWillEnter(): void {
+    this.estado.reload();
+  }
 }

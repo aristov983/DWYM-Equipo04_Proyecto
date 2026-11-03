@@ -1,0 +1,18 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+ion-note[color='danger'] {
+  font-size: 0.8rem;
+  margin-top: -0.75rem;
+}
+
+.vista-previa {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+}

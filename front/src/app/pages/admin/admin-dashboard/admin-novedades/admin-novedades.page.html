@@ -1,10 +1,67 @@
 <ion-content>
-<button type="button" routerLink="crear">Crear novedad</button>
+  <div class="encabezado">
+    <h2>Novedades</h2>
+    <ion-button shape="round" routerLink="crear">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Crear novedad
+    </ion-button>
+  </div>
 
-<h2>Novedades</h2>
-<ul>
-  @for (n of novedades; track n.id) {
-    <li>{{ n.titulo }} <button type="button" [routerLink]="[n.id, 'editar']">Editar</button></li>
+  @if (error(); as mensaje) {
+    <p class="error-api" role="alert">{{ mensaje }}</p>
   }
-</ul>
+
+  @if (novedades.isLoading()) {
+    <ion-list>
+      @for (fila of [1, 2, 3]; track fila) {
+        <ion-item lines="full">
+          <ion-label>
+            <ion-skeleton-text [animated]="true" style="width: 55%"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 30%"></ion-skeleton-text>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  } @else if (novedades.error()) {
+    <p class="error-api" role="alert">No pudimos cargar las novedades.</p>
+    <ion-button fill="outline" shape="round" (click)="novedades.reload()">Reintentar</ion-button>
+  } @else {
+    <ion-list lines="full">
+      @for (n of novedades.value(); track n.id_novedad) {
+        <ion-item>
+          <ion-label>
+            <h3>{{ n.titulo }}</h3>
+            <p>{{ n.fecha_publicacion | date: 'longDate' }}</p>
+            <ion-chip outline [color]="n.publicada ? 'success' : 'medium'">
+              {{ n.publicada ? 'Publicada' : 'Borrador' }}
+            </ion-chip>
+          </ion-label>
+
+          <div class="acciones" slot="end">
+            <ion-button
+              fill="clear"
+              [attr.aria-label]="n.publicada ? 'Pasar a borrador' : 'Publicar'"
+              (click)="alternarPublicada(n)"
+            >
+              <ion-icon slot="icon-only" [name]="n.publicada ? 'eye-off' : 'eye'"></ion-icon>
+            </ion-button>
+
+            <ion-button fill="clear" aria-label="Editar" [routerLink]="[n.id_novedad, 'editar']">
+              <ion-icon slot="icon-only" name="create"></ion-icon>
+            </ion-button>
+
+            <ion-button fill="clear" color="danger" aria-label="Eliminar" (click)="eliminar(n)">
+              <ion-icon slot="icon-only" name="trash"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-item>
+      } @empty {
+        <ion-item lines="none">
+          <ion-label>
+            <p>Todavía no hay novedades. Creá la primera.</p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
 </ion-content>

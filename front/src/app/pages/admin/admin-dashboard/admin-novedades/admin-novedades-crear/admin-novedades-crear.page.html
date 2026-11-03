@@ -1,3 +1,9 @@
 <ion-content>
-<p>admin-novedades-crear works!</p>
+  <h2>Crear novedad</h2>
+
+  @if (error(); as mensaje) {
+    <p class="error-api" role="alert">{{ mensaje }}</p>
+  }
+
+  <app-novedades-form (novedadSubmit)="crear($event)" />
 </ion-content>

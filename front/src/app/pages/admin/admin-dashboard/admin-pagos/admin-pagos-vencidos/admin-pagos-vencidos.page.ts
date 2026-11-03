@@ -34,4 +34,8 @@ export class AdminPagosVencidosPage {
     }
     return 'Ocurrió un error inesperado.';
   }
+
+  public ionViewWillEnter(): void {
+    this.morososResource.reload();
+  }
 }
