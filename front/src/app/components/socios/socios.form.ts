@@ -61,7 +61,6 @@ export class SociosForm {
   });
 
   public readonly socioForm = form(this.#socioModel, (s) => {
-
     //cuando editamos el socio se ve la info deportiva pero no se pude editar porque en el schema no se acepta asiq hacemos esto por ahora
     readonly(s.fecha_nacimiento, { when: () => this.editando() });
     readonly(s.altura_cm, { when: () => this.editando() });

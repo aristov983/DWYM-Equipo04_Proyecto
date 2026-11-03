@@ -1,5 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, resource, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { IonContent } from '@ionic/angular';
+import { RutinaService } from '../../../../services/rutina.service';
+import { EjercicioDelDia } from '../../../../models/rutina';
+
+const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
 @Component({
   imports: [IonContent],
@@ -7,4 +12,33 @@ import { IonContent } from '@ionic/angular';
   styleUrl: './socio-mi-rutina.page.css',
   templateUrl: './socio-mi-rutina.page.html',
 })
-export class SocioMiRutinaPage {}
+export class SocioMiRutinaPage {
+  readonly #rutinaService = inject(RutinaService);
+
+  protected readonly dias = DIAS;
+
+  protected readonly diaSeleccionado = signal(new Date().getDay() || 7);
+
+  protected readonly ejerciciosResource = resource({
+    defaultValue: [] as EjercicioDelDia[],
+    params: () => ({ dia: this.diaSeleccionado() }),
+    loader: ({ params }) => this.#rutinaService.getMisRutinasdia(params.dia),
+  });
+
+  protected readonly ejercicios = computed(() =>
+    [...this.ejerciciosResource.value()].sort((a, b) => a.orden - b.orden),
+  );
+  protected readonly nombreRutina = computed(() => this.ejercicios()[0]?.rutina ?? null);
+  protected readonly error = computed(() => {
+    const e = this.ejerciciosResource.error();
+    return e instanceof HttpErrorResponse
+      ? (e.error?.message ?? 'No se pudo cargar la rutina.')
+      : e
+        ? 'No se pudo cargar la rutina.'
+        : null;
+  });
+
+  protected cambiarDia(dia: number) {
+    this.diaSeleccionado.set(dia);
+  }
+}

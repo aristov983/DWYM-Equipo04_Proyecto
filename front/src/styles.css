@@ -61,6 +61,17 @@
   }
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text-soft: #d4d4d8;
+    --color-muted: #a1a1aa;
+    --color-placeholder: #71717a;
+    --color-border: #3f3f46;
+    --color-surface: #18181b;
+    --color-surface-muted: #27272a;
+  }
+}
+
 /* ========================================
    2. Base
 

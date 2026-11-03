@@ -1,3 +1,47 @@
 <ion-content>
-<p>socio-mi-rutina works!</p>
+  <h2>Mi rutina</h2>
+
+  <div class="dias">
+    @for (d of dias; track $index) {
+      <button
+        type="button"
+        class="btn-sm"
+        [class.btn-primary]="diaSeleccionado() === $index + 1"
+        (click)="cambiarDia($index + 1)"
+      >
+        {{ d }}
+      </button>
+    }
+  </div>
+
+  @if (error(); as mensaje) {
+    <p class="error-api">{{ mensaje }}</p>
+  }
+
+  @if (ejerciciosResource.isLoading()) {
+    <p>Cargando...</p>
+  } @else {
+    @if (nombreRutina(); as nombre) {
+      <h3>{{ nombre }}</h3>
+    }
+
+    @for (e of ejercicios(); track e.id_ejercicio) {
+      <article class="ejercicio">
+        @if (e.gif_url) {
+          <img [src]="e.gif_url" [alt]="e.ejercicio" width="120" />
+        }
+        <h4>{{ e.ejercicio }}</h4>
+        <p>{{ e.parte_cuerpo }} · {{ e.equipamiento }}</p>
+        <p>{{ e.series }} series × {{ e.repeticiones }} repeticiones</p>
+        @if (e.descanso_segundos !== null) {
+          <p>Descanso: {{ e.descanso_segundos }} s</p>
+        }
+        @if (e.observaciones) {
+          <p>{{ e.observaciones }}</p>
+        }
+      </article>
+    } @empty {
+      <p>No tenés ejercicios asignados para este día.</p>
+    }
+  }
 </ion-content>
