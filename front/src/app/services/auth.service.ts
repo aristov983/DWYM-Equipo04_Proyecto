@@ -22,7 +22,6 @@ export class AuthService {
   readonly #user = signal<Usuario | null>(null);
   public readonly user = this.#user.asReadonly();
 
-
   public readonly token = this.#token.asReadonly();
 
   public readonly isAuthenticated = computed(() => this.#user() !== null);
@@ -57,5 +56,18 @@ export class AuthService {
   public logout() {
     this.#token.set(null);
     this.#user.set(null);
+  }
+
+  public async pedirRecuperacion(email: string) {
+    return firstValueFrom(this.#httpClient.post(`${this.#baseUrl}/recuperar-password`, { email }));
+  }
+
+  public async restablecerPassword(token: string, passwordNueva: string) {
+    return firstValueFrom(
+      this.#httpClient.post(`${this.#baseUrl}/restablecer-password`, {
+        token,
+        password_nueva: passwordNueva,
+      }),
+    );
   }
 }

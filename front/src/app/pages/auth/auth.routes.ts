@@ -32,6 +32,14 @@ export const authRoutes: Routes = [
     },
   },
   {
+    path: 'restablecer-password',
+    title: 'Restablecer contraseña',
+    loadComponent: async () => {
+      const module = await import('./restablecer-password/restablecer-password.page');
+      return module.RestablecerPasswordPage;
+    },
+  },
+  {
     path: 'cambiar-password',
     title: 'Cambiar contraseña',
     canActivate: [authenticatedGuard],

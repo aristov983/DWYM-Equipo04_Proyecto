@@ -12,6 +12,12 @@ export const UltimoAdmin = createError(
 	409,
 );
 
+export const TokenInvalido = createError(
+	"ERR_RESET_TOKEN",
+	"El enlace de recuperación no es válido o ya venció",
+	400,
+);
+
 /**
  *
  * --- 2xx: ÉXITO (El servidor procesó bien la petición) ---

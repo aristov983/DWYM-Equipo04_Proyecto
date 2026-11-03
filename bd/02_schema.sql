@@ -29,6 +29,7 @@ DROP TABLE IF EXISTS novedades                      CASCADE;
 DROP TABLE IF EXISTS pagos                          CASCADE;
 DROP TABLE IF EXISTS membresias                     CASCADE;
 DROP TABLE IF EXISTS planes                         CASCADE;
+DROP TABLE IF EXISTS password_resets                CASCADE;
 DROP TABLE IF EXISTS usuarios_credenciales           CASCADE;
 DROP TABLE IF EXISTS usuarios                       CASCADE;
 
@@ -82,6 +83,8 @@ CREATE TABLE usuarios (
     CONSTRAINT ck_usuarios_nac      CHECK (fecha_nacimiento IS NULL OR fecha_nacimiento < CURRENT_DATE)
 );
 
+
+
 COMMENT ON TABLE  usuarios      IS 'Usuarios del sistema. El rol define el perfil (HU01, HU04-HU08).';
 COMMENT ON COLUMN usuarios.rol  IS 'Discriminador de la generalizacion: administrador | entrenador | socio.';
 COMMENT ON COLUMN usuarios.estado IS 'La baja es logica: nunca se borra un usuario con historial (HU05, HU08).';
@@ -105,6 +108,29 @@ CREATE TABLE usuarios_credenciales (
 );
 
 COMMENT ON TABLE usuarios_credenciales IS 'Password hash de cada usuario, separado de usuarios (HU01). Relacion 1 a 1: id_usuario es PK y FK a la vez.';
+
+-- PASSWORD_RESETS: tokens de un solo uso para recuperar la contrasena (HU0X).
+-- Se guarda el hash del token y no el token, con el mismo criterio que
+-- usuarios_credenciales: si alguien lee la tabla, no puede usar los tokens.
+CREATE TABLE password_resets (
+    id_reset        SERIAL          PRIMARY KEY,
+    id_usuario      INT             NOT NULL,
+    token_hash      VARCHAR(255)    NOT NULL,
+    expira          TIMESTAMPTZ     NOT NULL,
+    usado           TIMESTAMPTZ,
+    creado          TIMESTAMPTZ     NOT NULL DEFAULT now(),
+
+    CONSTRAINT fk_reset_usuario
+        FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario) ON DELETE CASCADE,
+
+    CONSTRAINT uq_reset_token UNIQUE (token_hash)
+);
+
+COMMENT ON TABLE  password_resets IS 'Tokens de recuperacion de contrasena. Un solo uso y con vencimiento.';
+COMMENT ON COLUMN password_resets.token_hash IS 'SHA-256 del token que viaja en el mail. El token en claro no se guarda.';
+COMMENT ON COLUMN password_resets.usado      IS 'Momento en que se uso. NULL = todavia disponible.';
+
+CREATE INDEX ix_reset_usuario ON password_resets (id_usuario);
 
 -- Funcion generica para validar que una FK apunte a un usuario con el rol
 -- correcto (por ejemplo, que id_entrenador sea realmente un entrenador).

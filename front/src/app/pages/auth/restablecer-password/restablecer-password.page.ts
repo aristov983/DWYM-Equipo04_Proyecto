@@ -1,0 +1,76 @@
+import { Component, inject, signal, input } from '@angular/core';
+import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { FormField, form, required, minLength, validate, submit } from '@angular/forms/signals';
+import { AuthService } from '../../../services/auth.service';
+import { IonContent } from '@ionic/angular';
+
+
+@Component({
+  selector: 'app-restablecer-password',
+  templateUrl: './restablecer-password.page.html',
+  styleUrls: ['./restablecer-password.page.css'],
+  imports: [FormField, IonContent],
+})
+export class RestablecerPasswordPage {
+  // Viene de ?token=... gracias a withComponentInputBinding().
+  public readonly token = input<string>('');
+
+  readonly #authService = inject(AuthService);
+  readonly #router = inject(Router);
+
+  protected readonly error = signal<string | null>(null);
+
+  readonly #model = signal({ password_nueva: '', password_repetida: '' });
+
+  protected readonly passwordForm = form(this.#model, (s) => {
+    required(s.password_nueva, { message: 'Ingresá la contraseña nueva.' });
+    minLength(s.password_nueva, 8, {
+      message: 'La contraseña debe tener al menos 8 caracteres.',
+    });
+
+    required(s.password_repetida, { message: 'Repetí la contraseña nueva.' });
+    validate(s.password_repetida, ({ value, valueOf }) => {
+      if (value() !== valueOf(s.password_nueva)) {
+        return { kind: 'noCoincide', message: 'Las contraseñas no coinciden.' };
+      }
+      return null;
+    });
+  });
+
+  // Mostrar/ocultar cada campo por separado.
+  public readonly verNueva = signal(false);
+  public readonly verRepetida = signal(false);
+
+  public toggle(campo: { update: (fn: (v: boolean) => boolean) => void }) {
+    campo.update((v) => !v);
+  }
+
+  protected submitForm(evento: Event) {
+    evento.preventDefault();
+    this.error.set(null);
+
+    submit(this.passwordForm, async (f) => {
+      try {
+        await this.#authService.restablecerPassword(
+          this.token(),
+          f().value().password_nueva,
+        );
+        await this.#router.navigateByUrl('/login');
+      } catch (e) {
+        this.error.set(this.#mensajeDeError(e));
+      }
+    });
+  }
+
+  #mensajeDeError(e: unknown): string {
+    if (e instanceof HttpErrorResponse) {
+      if (e.status === 0) return 'No se pudo conectar con el servidor.';
+      if (e.status === 400) {
+        return 'El enlace no es válido o ya venció. Pedí uno nuevo.';
+      }
+      return e.error?.message ?? 'Ocurrió un error inesperado.';
+    }
+    return 'Ocurrió un error inesperado.';
+  }
+}

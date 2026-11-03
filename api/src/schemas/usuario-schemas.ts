@@ -134,8 +134,6 @@ export const UsuarioQuerySchema = Type.Object({
   ),
 });
 
-export type UsuarioQuery = Static<typeof UsuarioQuerySchema>;
-
 // Respuesta de GET /usuarios. `total` es la cantidad de usuarios que cumplen los filtros
 // (no solo los de esta página).
 export const UsuarioListadoSchema = Type.Object({
@@ -151,9 +149,30 @@ export const CambiarPasswordSchema = Type.Object({
   password_nueva: Type.String({ minLength: 8 }),
 });
 
-export type CambiarPasswordBody = Static<typeof CambiarPasswordSchema>;
+export const RecuperarPasswordSchema = Type.Object(
+  {
+    email: Type.String({ format: "email", maxLength: 120 }),
+  },
+  {
+    examples: [{ email: "candela@mail.com" }],
+  },
+);
 
-export type UsuarioListado = Static<typeof UsuarioListadoSchema>;
+export const RestablecerPasswordSchema = Type.Object(
+  {
+    token: Type.String({ minLength: 64, maxLength: 64 }),
+    password_nueva: Type.String({ minLength: 8 }),
+  },
+  {
+    examples: [
+      {
+        token:
+          "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+        password_nueva: "NuevaClave2026!",
+      },
+    ],
+  },
+);
 
 export const UsuarioAuthSchema = Type.Object(
   {
@@ -388,7 +407,12 @@ export const EntrenadorBajaSchema = Type.Object({
 
 //Tipo usuario
 export type Usuario = Static<typeof UsuarioTypeSchema>;
+export type UsuarioQuery = Static<typeof UsuarioQuerySchema>;
 export type UsuarioPayload = Static<typeof UsuarioPayloadSchema>;
+export type RecuperarPasswordBody = Static<typeof RecuperarPasswordSchema>;
+export type RestablecerPasswordBody = Static<typeof RestablecerPasswordSchema>;
+export type CambiarPasswordBody = Static<typeof CambiarPasswordSchema>;
+export type UsuarioListado = Static<typeof UsuarioListadoSchema>;
 
 //Tipos para socios
 export type Socio = Static<typeof SocioGetSchema>;

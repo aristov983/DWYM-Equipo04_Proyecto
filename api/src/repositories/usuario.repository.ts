@@ -1,157 +1,159 @@
 import { BadCredentials, WrongCurrentPassword } from "../errors/authErrors.ts";
-import { NotFound, UltimoAdmin } from "../errors/usuariosErrors.ts";
+import { NotFound, UltimoAdmin, TokenInvalido } from "../errors/usuariosErrors.ts";
 import { myPool } from "../plugins/db.ts";
 import type {
-	PatchSocioBody,
-	Socio,
-	SocioBaja,
-	Usuario,
-	UsuarioPayload,
-	SocioCreateBody,
-	EntrenadorCreateBody,
-	Entrenador,
-	EntrenadorBaja,
-	SocioEstado,
-	SocioDatosPatchBody,
-	SocioDatos,
-	UsuarioListado,
-	UsuarioQuery,
-	MisDatos,
-	EntrenadorPatchBody,
+  PatchSocioBody,
+  Socio,
+  SocioBaja,
+  Usuario,
+  UsuarioPayload,
+  SocioCreateBody,
+  EntrenadorCreateBody,
+  Entrenador,
+  EntrenadorBaja,
+  SocioEstado,
+  SocioDatosPatchBody,
+  SocioDatos,
+  UsuarioListado,
+  UsuarioQuery,
+  MisDatos,
+  EntrenadorPatchBody,
 } from "../schemas/usuario-schemas.ts";
+import crypto from "node:crypto";
 
 // Columnas permitidas para ORDER BY. Los identificadores no se pueden mandar como
 // parámetro ($1), así que lo que llega por la URL se usa SOLO como clave de este mapa:
 // al SQL llega siempre una de estas cadenas fijas, nunca el texto del usuario.
 const COLUMNAS_ORDEN: Record<UsuarioQuery["ordenar_por"], string> = {
-	id_usuario: "id_usuario",
-	nombre: "nombre",
-	apellido: "apellido",
-	email: "email",
-	rol: "rol",
-	estado: "estado",
-	fecha_nacimiento: "fecha_nacimiento",
-	fecha_alta: "fecha_alta",
+  id_usuario: "id_usuario",
+  nombre: "nombre",
+  apellido: "apellido",
+  email: "email",
+  rol: "rol",
+  estado: "estado",
+  fecha_nacimiento: "fecha_nacimiento",
+  fecha_alta: "fecha_alta",
 };
 
 // Escapa los comodines de LIKE/ILIKE (\, % y _) para que el texto buscado se tome literal.
 // Sin esto, buscar "%" o "_" devolvería todos los usuarios.
 function escaparLike(texto: string): string {
-	return texto.replace(/[\\%_]/g, "\\$&");
+  return texto.replace(/[\\%_]/g, "\\$&");
 }
 
 export class UsuarioRepository {
-	async auth(email: string, password: string): Promise<UsuarioPayload> {
-		const consulta = `SELECT u.id_usuario, u.nombre, u.apellido, u.email, u.rol, u.estado FROM public.usuarios u 
+  async auth(email: string, password: string): Promise<UsuarioPayload> {
+    const consulta = `SELECT u.id_usuario, u.nombre, u.apellido, u.email, u.rol, u.estado FROM public.usuarios u 
 	JOIN public.usuarios_credenciales p ON u.id_usuario = p.id_usuario 
 	WHERE u.email = $1 AND p.password_hash = crypt($2, p.password_hash) AND u.estado = $3`;
 
-		const res = await myPool.query(consulta, [email, password, "activo"]);
+    const res = await myPool.query(consulta, [email, password, "activo"]);
 
-		if (res.rowCount === 0) {
-			//Si no hay coincidencias del password_hash de la contraseña que se ingresó en el body con algún password_hash de la base de datos
-			// entonces no está autorizado.
-			throw new BadCredentials("");
-		}
+    if (res.rowCount === 0) {
+      //Si no hay coincidencias del password_hash de la contraseña que se ingresó en el body con algún password_hash de la base de datos
+      // entonces no está autorizado.
+      throw new BadCredentials("");
+    }
 
-		//Devuelve la fila del usuario con sus datos, o sea {usuario: Renzo, contraseña: MelnikSoyTuFan123...}
-		return res.rows[0];
-	}
+    //Devuelve la fila del usuario con sus datos, o sea {usuario: Renzo, contraseña: MelnikSoyTuFan123...}
+    return res.rows[0];
+  }
 
-	async getAll(filtros: UsuarioQuery): Promise<UsuarioListado> {
-		const { page, limit, orden } = filtros;
+  async getAll(filtros: UsuarioQuery): Promise<UsuarioListado> {
+    const { page, limit, orden } = filtros;
 
-		const condiciones: string[] = [];
-		const valores: unknown[] = [];
+    const condiciones: string[] = [];
+    const valores: unknown[] = [];
 
-		// Guarda el valor y devuelve su placeholder ($1, $2...). Los valores del usuario
-		// SIEMPRE viajan como parámetros: nunca se concatenan dentro del SQL.
-		const param = (valor: unknown): string => {
-			valores.push(valor);
-			return `$${valores.length}`;
-		};
+    // Guarda el valor y devuelve su placeholder ($1, $2...). Los valores del usuario
+    // SIEMPRE viajan como parámetros: nunca se concatenan dentro del SQL.
+    const param = (valor: unknown): string => {
+      valores.push(valor);
+      return `$${valores.length}`;
+    };
 
-		if (filtros.nombre) {
-			condiciones.push(
-				`nombre ILIKE ${param(`%${escaparLike(filtros.nombre)}%`)} ESCAPE '\\'`,
-			);
-		}
-		if (filtros.apellido) {
-			condiciones.push(
-				`apellido ILIKE ${param(`%${escaparLike(filtros.apellido)}%`)} ESCAPE '\\'`,
-			);
-		}
-		if (filtros.rol) {
-			condiciones.push(`rol = ${param(filtros.rol)}`);
-		}
-		if (filtros.estado) {
-			condiciones.push(`estado = ${param(filtros.estado)}`);
-		}
-		if (filtros.fecha_nacimiento_desde) {
-			condiciones.push(
-				`fecha_nacimiento >= ${param(filtros.fecha_nacimiento_desde)}::date`,
-			);
-		}
-		if (filtros.fecha_nacimiento_hasta) {
-			condiciones.push(
-				`fecha_nacimiento <= ${param(filtros.fecha_nacimiento_hasta)}::date`,
-			);
-		}
-		if (filtros.fecha_alta_desde) {
-			condiciones.push(
-				`fecha_alta::date >= ${param(filtros.fecha_alta_desde)}::date`,
-			);
-		}
-		if (filtros.fecha_alta_hasta) {
-			condiciones.push(
-				`fecha_alta::date <= ${param(filtros.fecha_alta_hasta)}::date`,
-			);
-		}
+    if (filtros.nombre) {
+      condiciones.push(
+        `nombre ILIKE ${param(`%${escaparLike(filtros.nombre)}%`)} ESCAPE '\\'`,
+      );
+    }
+    if (filtros.apellido) {
+      condiciones.push(
+        `apellido ILIKE ${param(`%${escaparLike(filtros.apellido)}%`)} ESCAPE '\\'`,
+      );
+    }
+    if (filtros.rol) {
+      condiciones.push(`rol = ${param(filtros.rol)}`);
+    }
+    if (filtros.estado) {
+      condiciones.push(`estado = ${param(filtros.estado)}`);
+    }
+    if (filtros.fecha_nacimiento_desde) {
+      condiciones.push(
+        `fecha_nacimiento >= ${param(filtros.fecha_nacimiento_desde)}::date`,
+      );
+    }
+    if (filtros.fecha_nacimiento_hasta) {
+      condiciones.push(
+        `fecha_nacimiento <= ${param(filtros.fecha_nacimiento_hasta)}::date`,
+      );
+    }
+    if (filtros.fecha_alta_desde) {
+      condiciones.push(
+        `fecha_alta::date >= ${param(filtros.fecha_alta_desde)}::date`,
+      );
+    }
+    if (filtros.fecha_alta_hasta) {
+      condiciones.push(
+        `fecha_alta::date <= ${param(filtros.fecha_alta_hasta)}::date`,
+      );
+    }
 
-		const where = condiciones.length
-			? `WHERE ${condiciones.join(" AND ")}`
-			: "";
+    const where = condiciones.length
+      ? `WHERE ${condiciones.join(" AND ")}`
+      : "";
 
-		// Columna y sentido salen de valores fijos (lista blanca), no del texto del usuario.
-		const columna = COLUMNAS_ORDEN[filtros.ordenar_por] ?? COLUMNAS_ORDEN.apellido;
-		const sentido = orden === "desc" ? "DESC" : "ASC";
+    // Columna y sentido salen de valores fijos (lista blanca), no del texto del usuario.
+    const columna =
+      COLUMNAS_ORDEN[filtros.ordenar_por] ?? COLUMNAS_ORDEN.apellido;
+    const sentido = orden === "desc" ? "DESC" : "ASC";
 
-		// El conteo usa solo los parámetros de los filtros (antes de agregar limit/offset).
-		const valoresConteo = [...valores];
-		const limitSql = param(limit);
-		const offsetSql = param((page - 1) * limit);
+    // El conteo usa solo los parámetros de los filtros (antes de agregar limit/offset).
+    const valoresConteo = [...valores];
+    const limitSql = param(limit);
+    const offsetSql = param((page - 1) * limit);
 
-		const consultaConteo = `SELECT COUNT(*)::int AS total FROM public.usuarios ${where}`;
+    const consultaConteo = `SELECT COUNT(*)::int AS total FROM public.usuarios ${where}`;
 
-		const consultaPagina = [
-			"SELECT id_usuario, email, telefono, nombre, apellido, rol, estado,",
-			"TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,",
-			"TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta",
-			"FROM public.usuarios",
-			where,
-			// Desempates fijos: sin ellos, la paginación puede repetir o saltear filas.
-			`ORDER BY ${columna} ${sentido}, apellido ASC, nombre ASC, id_usuario ASC`,
-			`LIMIT ${limitSql} OFFSET ${offsetSql}`,
-		].join(" ");
+    const consultaPagina = [
+      "SELECT id_usuario, email, telefono, nombre, apellido, rol, estado,",
+      "TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,",
+      "TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta",
+      "FROM public.usuarios",
+      where,
+      // Desempates fijos: sin ellos, la paginación puede repetir o saltear filas.
+      `ORDER BY ${columna} ${sentido}, apellido ASC, nombre ASC, id_usuario ASC`,
+      `LIMIT ${limitSql} OFFSET ${offsetSql}`,
+    ].join(" ");
 
-		const [conteo, pagina] = await Promise.all([
-			myPool.query(consultaConteo, valoresConteo),
-			myPool.query(consultaPagina, valores),
-		]);
+    const [conteo, pagina] = await Promise.all([
+      myPool.query(consultaConteo, valoresConteo),
+      myPool.query(consultaPagina, valores),
+    ]);
 
-		const total: number = conteo.rows[0].total;
+    const total: number = conteo.rows[0].total;
 
-		return {
-			total,
-			page,
-			limit,
-			last_page: Math.max(1, Math.ceil(total / limit)),
-			usuarios: pagina.rows,
-		};
-	}
+    return {
+      total,
+      page,
+      limit,
+      last_page: Math.max(1, Math.ceil(total / limit)),
+      usuarios: pagina.rows,
+    };
+  }
 
-	async getUsuarioById(id: number): Promise<Usuario> {
-		const consulta = `
+  async getUsuarioById(id: number): Promise<Usuario> {
+    const consulta = `
       SELECT
         id_usuario,
         email,
@@ -166,43 +168,43 @@ export class UsuarioRepository {
       WHERE id_usuario = $1
     `;
 
-		const res = await myPool.query(consulta, [id]);
+    const res = await myPool.query(consulta, [id]);
 
-		if (res.rowCount === 0) {
-			throw new NotFound("");
-		}
+    if (res.rowCount === 0) {
+      throw new NotFound("");
+    }
 
-		return res.rows[0];
-	}
+    return res.rows[0];
+  }
 
-	async getById(id: string): Promise<Socio> {
-		const socioConsulta = `SELECT id_usuario, email, telefono, nombre, apellido, estado, fecha_nacimiento, altura_cm, objetivo, observaciones, fecha_alta FROM public.usuarios WHERE id_usuario = $1 AND rol='socio'`;
+  async getById(id: string): Promise<Socio> {
+    const socioConsulta = `SELECT id_usuario, email, telefono, nombre, apellido, estado, fecha_nacimiento, altura_cm, objetivo, observaciones, fecha_alta FROM public.usuarios WHERE id_usuario = $1 AND rol='socio'`;
 
-		const resUsuario = await myPool.query(socioConsulta, [id]);
+    const resUsuario = await myPool.query(socioConsulta, [id]);
 
-		if (resUsuario.rowCount === 0) {
-			throw new NotFound("");
-		}
+    if (resUsuario.rowCount === 0) {
+      throw new NotFound("");
+    }
 
-		return resUsuario.rows[0];
-	}
+    return resUsuario.rows[0];
+  }
 
-	async getOneBy(data: Partial<Usuario>): Promise<Usuario> {
-		throw new Error("Not implemented");
-	}
+  async getOneBy(data: Partial<Usuario>): Promise<Usuario> {
+    throw new Error("Not implemented");
+  }
 
-	async findAll(data: Partial<Usuario>): Promise<Usuario[]> {
-		throw new Error("Not implemented");
-	}
+  async findAll(data: Partial<Usuario>): Promise<Usuario[]> {
+    throw new Error("Not implemented");
+  }
 
-	async createSocio(data: SocioCreateBody): Promise<Socio> {
-		const client = await myPool.connect();
+  async createSocio(data: SocioCreateBody): Promise<Socio> {
+    const client = await myPool.connect();
 
-		try {
-			await client.query("BEGIN");
+    try {
+      await client.query("BEGIN");
 
-			const res = await client.query(
-				`
+      const res = await client.query(
+        `
           INSERT INTO public.usuarios (
             email,
             telefono,
@@ -229,42 +231,42 @@ export class UsuarioRepository {
             objetivo,
             observaciones;
         `,
-				[
-					data.email,
-					data.telefono ?? null,
-					data.nombre,
-					data.apellido,
-					data.info_deportiva?.fecha_nacimiento ?? null,
-					data.info_deportiva?.altura_cm ?? null,
-					data.info_deportiva?.objetivo ?? null,
-					data.info_deportiva?.observaciones ?? null,
-				],
-			);
+        [
+          data.email,
+          data.telefono ?? null,
+          data.nombre,
+          data.apellido,
+          data.info_deportiva?.fecha_nacimiento ?? null,
+          data.info_deportiva?.altura_cm ?? null,
+          data.info_deportiva?.objetivo ?? null,
+          data.info_deportiva?.observaciones ?? null,
+        ],
+      );
 
-			await client.query(
-				`
+      await client.query(
+        `
           INSERT INTO public.usuarios_credenciales (id_usuario, password_hash)
           VALUES ($1, crypt($2, gen_salt('bf')));
         `,
-				[res.rows[0].id_usuario, data.password],
-			);
+        [res.rows[0].id_usuario, data.password],
+      );
 
-			await client.query("COMMIT");
+      await client.query("COMMIT");
 
-			return res.rows[0];
-		} catch (error) {
-			await client.query("ROLLBACK");
-			throw error;
-		} finally {
-			client.release();
-		}
-	}
+      return res.rows[0];
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
 
-	async update(
-		id: string,
-		data: Partial<PatchSocioBody>,
-	): Promise<PatchSocioBody> {
-		const userConsulta = `UPDATE public.usuarios SET 
+  async update(
+    id: string,
+    data: Partial<PatchSocioBody>,
+  ): Promise<PatchSocioBody> {
+    const userConsulta = `UPDATE public.usuarios SET 
       nombre           = COALESCE($1, nombre), 
       apellido         = COALESCE($2, apellido), 
       email            = COALESCE($3, email), 
@@ -286,28 +288,28 @@ export class UsuarioRepository {
       objetivo, 
       observaciones;`;
 
-		const resUsuarios = await myPool.query(userConsulta, [
-			data.nombre ?? null,
-			data.apellido ?? null,
-			data.email ?? null,
-			data.telefono ?? null,
-			data.estado ?? null,
-			data.fecha_nacimiento ?? null,
-			data.altura_cm ?? null,
-			data.objetivo ?? null,
-			data.observaciones ?? null,
-			id,
-		]);
+    const resUsuarios = await myPool.query(userConsulta, [
+      data.nombre ?? null,
+      data.apellido ?? null,
+      data.email ?? null,
+      data.telefono ?? null,
+      data.estado ?? null,
+      data.fecha_nacimiento ?? null,
+      data.altura_cm ?? null,
+      data.objetivo ?? null,
+      data.observaciones ?? null,
+      id,
+    ]);
 
-		if (resUsuarios.rowCount === 0) {
-			throw new NotFound("");
-		}
+    if (resUsuarios.rowCount === 0) {
+      throw new NotFound("");
+    }
 
-		return resUsuarios.rows[0];
-	}
+    return resUsuarios.rows[0];
+  }
 
-	async updateMisDatos(id: number, data: Partial<MisDatos>): Promise<MisDatos> {
-		const consulta = `
+  async updateMisDatos(id: number, data: Partial<MisDatos>): Promise<MisDatos> {
+    const consulta = `
       UPDATE public.usuarios SET
         nombre   = COALESCE($1, nombre),
         apellido = COALESCE($2, apellido),
@@ -322,33 +324,33 @@ export class UsuarioRepository {
         telefono;
     `;
 
-		const res = await myPool.query(consulta, [
-			data.nombre ?? null,
-			data.apellido ?? null,
-			data.email ?? null,
-			data.telefono ?? null,
-			id,
-		]);
+    const res = await myPool.query(consulta, [
+      data.nombre ?? null,
+      data.apellido ?? null,
+      data.email ?? null,
+      data.telefono ?? null,
+      id,
+    ]);
 
-		if (res.rowCount === 0) {
-			throw new NotFound("");
-		}
+    if (res.rowCount === 0) {
+      throw new NotFound("");
+    }
 
-		return res.rows[0];
-	}
+    return res.rows[0];
+  }
 
-	async erase(id: number): Promise<void> {
-		throw new Error("Not implemented");
-	}
+  async erase(id: number): Promise<void> {
+    throw new Error("Not implemented");
+  }
 
-	async createEntrenador(data: EntrenadorCreateBody): Promise<Entrenador> {
-		const client = await myPool.connect();
+  async createEntrenador(data: EntrenadorCreateBody): Promise<Entrenador> {
+    const client = await myPool.connect();
 
-		try {
-			await client.query("BEGIN");
+    try {
+      await client.query("BEGIN");
 
-			const res = await client.query(
-				`
+      const res = await client.query(
+        `
           INSERT INTO public.usuarios (
             email,
             telefono,
@@ -368,51 +370,51 @@ export class UsuarioRepository {
             estado,
             TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta;
         `,
-				[data.email, data.telefono ?? null, data.nombre, data.apellido],
-			);
+        [data.email, data.telefono ?? null, data.nombre, data.apellido],
+      );
 
-			await client.query(
-				`
+      await client.query(
+        `
           INSERT INTO public.usuarios_credenciales (id_usuario, password_hash)
           VALUES ($1, crypt($2, gen_salt('bf')));
         `,
-				[res.rows[0].id_usuario, data.password],
-			);
+        [res.rows[0].id_usuario, data.password],
+      );
 
-			await client.query("COMMIT");
+      await client.query("COMMIT");
 
-			return res.rows[0];
-		} catch (error) {
-			await client.query("ROLLBACK");
-			throw error;
-		} finally {
-			client.release();
-		}
-	}
+      return res.rows[0];
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
 
-	async cambiarPassword(
-		id: number,
-		actual: string,
-		nueva: string,
-	): Promise<void> {
-		const consulta = `
+  async cambiarPassword(
+    id: number,
+    actual: string,
+    nueva: string,
+  ): Promise<void> {
+    const consulta = `
       UPDATE public.usuarios_credenciales
       SET password_hash = crypt($3, gen_salt('bf'))
       WHERE id_usuario = $1
         AND password_hash = crypt($2, password_hash);
     `;
 
-		const res = await myPool.query(consulta, [id, actual, nueva]);
+    const res = await myPool.query(consulta, [id, actual, nueva]);
 
-		if (res.rowCount === 0) {
-			throw new WrongCurrentPassword();
-		}
-	}
+    if (res.rowCount === 0) {
+      throw new WrongCurrentPassword();
+    }
+  }
 
-	async getSociosBySituacion(
-		situacion: "Al dia" | "Moroso",
-	): Promise<SocioEstado[]> {
-		const consulta = `
+  async getSociosBySituacion(
+    situacion: "Al dia" | "Moroso",
+  ): Promise<SocioEstado[]> {
+    const consulta = `
       SELECT
         id_socio,
         nombre,
@@ -432,13 +434,13 @@ export class UsuarioRepository {
       ORDER BY apellido, nombre;
     `;
 
-		const res = await myPool.query(consulta, [situacion]);
+    const res = await myPool.query(consulta, [situacion]);
 
-		return res.rows;
-	}
+    return res.rows;
+  }
 
-	async darDeBajaSocio(id: string): Promise<SocioBaja> {
-		const consulta = `
+  async darDeBajaSocio(id: string): Promise<SocioBaja> {
+    const consulta = `
     WITH usuario_actualizado AS (
       UPDATE public.usuarios
       SET estado = 'inactivo'
@@ -460,20 +462,20 @@ export class UsuarioRepository {
     FROM usuario_actualizado u;
   `;
 
-		const res = await myPool.query(consulta, [id]);
+    const res = await myPool.query(consulta, [id]);
 
-		if (res.rowCount === 0) {
-			throw new NotFound("");
-		}
+    if (res.rowCount === 0) {
+      throw new NotFound("");
+    }
 
-		return res.rows[0];
-	}
+    return res.rows[0];
+  }
 
-	async updateEntrenador(
-		id: string,
-		data: EntrenadorPatchBody,
-	): Promise<MisDatos> {
-		const consulta = `
+  async updateEntrenador(
+    id: string,
+    data: EntrenadorPatchBody,
+  ): Promise<MisDatos> {
+    const consulta = `
 		UPDATE public.usuarios SET
 		nombre   = COALESCE($1, nombre),
 		apellido = COALESCE($2, apellido),
@@ -482,19 +484,19 @@ export class UsuarioRepository {
 		WHERE id_usuario = $5 AND rol = 'entrenador'
 		RETURNING id_usuario, nombre, apellido, email, telefono;
 	`;
-		const res = await myPool.query(consulta, [
-			data.nombre ?? null,
-			data.apellido ?? null,
-			data.email ?? null,
-			data.telefono ?? null,
-			id,
-		]);
-		if (res.rowCount === 0) throw new NotFound("");
-		return res.rows[0];
-	}
+    const res = await myPool.query(consulta, [
+      data.nombre ?? null,
+      data.apellido ?? null,
+      data.email ?? null,
+      data.telefono ?? null,
+      id,
+    ]);
+    if (res.rowCount === 0) throw new NotFound("");
+    return res.rows[0];
+  }
 
-	async darDeBajaEntrenador(id: string): Promise<EntrenadorBaja> {
-		const consulta = `
+  async darDeBajaEntrenador(id: string): Promise<EntrenadorBaja> {
+    const consulta = `
     UPDATE public.usuarios
     SET estado = 'inactivo'
     WHERE id_usuario = $1
@@ -506,46 +508,46 @@ export class UsuarioRepository {
       estado;
   `;
 
-		const res = await myPool.query(consulta, [id]);
+    const res = await myPool.query(consulta, [id]);
 
-		if (res.rowCount === 0) {
-			throw new NotFound("");
-		}
+    if (res.rowCount === 0) {
+      throw new NotFound("");
+    }
 
-		return res.rows[0];
-	}
+    return res.rows[0];
+  }
 
-	async anonimizarUsuario(id: number): Promise<void> {
-		const client = await myPool.connect();
+  async anonimizarUsuario(id: number): Promise<void> {
+    const client = await myPool.connect();
 
-		try {
-			await client.query("BEGIN");
+    try {
+      await client.query("BEGIN");
 
-			const usuario = await client.query(
-				`SELECT rol FROM public.usuarios
+      const usuario = await client.query(
+        `SELECT rol FROM public.usuarios
 				WHERE id_usuario = $1 AND estado = 'activo' FOR UPDATE`,
-				[id],
-			);
-			if (usuario.rowCount === 0) {
-				throw new NotFound("");
-			}
-			const rol = usuario.rows[0].rol;
+        [id],
+      );
+      if (usuario.rowCount === 0) {
+        throw new NotFound("");
+      }
+      const rol = usuario.rows[0].rol;
 
-			// No dejar el sistema sin administradores
-			if (rol === "administrador") {
-				const otros = await client.query(
-					`SELECT 1 FROM public.usuarios
+      // No dejar el sistema sin administradores
+      if (rol === "administrador") {
+        const otros = await client.query(
+          `SELECT 1 FROM public.usuarios
     				WHERE rol = 'administrador' AND estado = 'activo' AND id_usuario <> $1`,
-					[id],
-				);
-				if (otros.rowCount === 0) {
-					throw new UltimoAdmin();
-				}
-			}
+          [id],
+        );
+        if (otros.rowCount === 0) {
+          throw new UltimoAdmin();
+        }
+      }
 
-			// Se pisan los datos personales; la fila queda para no romper el historial
-			await client.query(
-				`UPDATE public.usuarios SET
+      // Se pisan los datos personales; la fila queda para no romper el historial
+      await client.query(
+        `UPDATE public.usuarios SET
 			nombre = 'Usuario',
 			apellido = 'eliminado',
 			email = 'eliminado-' || id_usuario || '@eliminado.invalid',
@@ -556,32 +558,118 @@ export class UsuarioRepository {
 			observaciones = NULL,
 			estado = 'inactivo'
 			WHERE id_usuario = $1`,
-				[id],
-			);
+        [id],
+      );
 
-			// Sin credenciales ya no puede iniciar sesión
-			await client.query(
-				`DELETE FROM public.usuarios_credenciales WHERE id_usuario = $1`,
-				[id],
-			);
+      // Sin credenciales ya no puede iniciar sesión
+      await client.query(
+        `DELETE FROM public.usuarios_credenciales WHERE id_usuario = $1`,
+        [id],
+      );
 
-			// Si es socio, se cancela su membresía activa
-			if (rol === "socio") {
-				await client.query(
-					`UPDATE public.membresias SET estado = 'cancelada'
+      // Si es socio, se cancela su membresía activa
+      if (rol === "socio") {
+        await client.query(
+          `UPDATE public.membresias SET estado = 'cancelada'
 					WHERE id_socio = $1 AND estado = 'activa'`,
-					[id],
-				);
-			}
+          [id],
+        );
+      }
 
-			await client.query("COMMIT");
-		} catch (error) {
-			await client.query("ROLLBACK");
-			throw error;
-		} finally {
-			client.release();
-		}
-	}
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  // RESET PASSWORD
+
+  // 1.Crea un token de recuperacion y devuelve el token EN CLARO, que es lo unico que viaja al mail. En la base queda solo su hash. Null si no existe o el usuario esta inactivo
+  async crearTokenReset(
+    email: string,
+  ): Promise<{ token: string; id_usuario: number; nombre: string } | null> {
+    const usuario = await myPool.query(
+      `SELECT id_usuario, nombre FROM public.usuarios
+     WHERE email = $1 AND estado = 'activo'`,
+      [email],
+    );
+
+    if (usuario.rowCount === 0) {
+      return null;
+    }
+
+    const { id_usuario, nombre } = usuario.rows[0];
+
+    // 32 bytes aleatorios en hex: imposible de adivinar por fuerza bruta.
+    const token = crypto.randomBytes(32).toString("hex");
+    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+
+    // Invalidamos los pedidos anteriores que siguieran abiertos.
+    await myPool.query(
+      `UPDATE public.password_resets
+     SET usado = now()
+     WHERE id_usuario = $1 AND usado IS NULL`,
+      [id_usuario],
+    );
+
+    await myPool.query(
+      `INSERT INTO public.password_resets (id_usuario, token_hash, expira)
+     VALUES ($1, $2, now() + interval '30 minutes')`,
+      [id_usuario, tokenHash],
+    );
+
+    return { token, id_usuario, nombre };
+  }
+
+  // 2.Canjea el token por una contrasena nueva, sino no hace nada.
+  async restablecerPassword(
+    token: string,
+    passwordNueva: string,
+  ): Promise<void> {
+    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+    const client = await myPool.connect();
+
+    try {
+      await client.query("BEGIN");
+
+      const reset = await client.query(
+        `SELECT id_usuario FROM public.password_resets
+       WHERE token_hash = $1
+         AND usado IS NULL
+         AND expira > now()
+       FOR UPDATE`,
+        [tokenHash],
+      );
+
+      if (reset.rowCount === 0) {
+        throw new TokenInvalido();
+      }
+
+      const { id_usuario } = reset.rows[0];
+
+      await client.query(
+        `UPDATE public.usuarios_credenciales
+       SET password_hash = crypt($1, gen_salt('bf'))
+       WHERE id_usuario = $2`,
+        [passwordNueva, id_usuario],
+      );
+
+      await client.query(
+        `UPDATE public.password_resets SET usado = now() WHERE token_hash = $1`,
+        [tokenHash],
+      );
+
+      await client.query("COMMIT");
+    } catch (e) {
+      await client.query("ROLLBACK");
+      throw e;
+    } finally {
+      client.release();
+    }
+  }
 }
 
 export const usuarioRepository = new UsuarioRepository();
