@@ -1,13 +1,24 @@
-<ion-content>
-  <div class="login-page">
-    <h2>Iniciar Sesión</h2>
-    <p>Ingresá a tu cuenta para continuar</p>
+<ion-content class="ion-padding">
+  <div class="login-wrap">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Iniciar sesión</ion-card-title>
+        <ion-card-subtitle class="bajada">Ingresá a tu cuenta para continuar</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        @if (error(); as mensaje) {
+          <ion-text color="danger">
+            <p role="alert">{{ mensaje }}</p>
+          </ion-text>
+        }
+
+        <app-login-form (loginSubmit)="onLogin($event)" />
+
+        <ion-button fill="clear" size="small" expand="block" routerLink="/recuperar-password">
+          ¿Olvidaste tu contraseña?
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
   </div>
-
-  @if (error(); as mensaje) {
-    <p class="login-error" role="alert">{{ mensaje }}</p>
-  }
-
-  <app-login-form (loginSubmit)="onLogin($event)" />
-  <a routerLink="/recuperar-password">¿Olvidaste tu contraseña?</a>
 </ion-content>
