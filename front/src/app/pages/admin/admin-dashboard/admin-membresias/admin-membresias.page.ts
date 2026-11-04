@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { IonButton, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonChip, IonCol, IonContent, IonGrid, IonIcon, IonLabel, IonRow, IonSkeletonText } from '@ionic/angular';
 import { FinanzaService } from '../../../../services/finanza.service';
 import { addIcons } from 'ionicons';
-import { add, arrowForward, create, personAdd, pricetag } from 'ionicons/icons';
+import { add, create, personAdd, pricetag } from 'ionicons/icons';
 import { CurrencyPipe } from '@angular/common';
 
 
@@ -23,7 +23,7 @@ export class AdminMembresiasPage {
   });
 
   constructor() {
-    addIcons({ add, arrowForward, create, personAdd, pricetag });
+    addIcons({ add, create, personAdd, pricetag });
   }
 
   public ionViewWillEnter(): void {

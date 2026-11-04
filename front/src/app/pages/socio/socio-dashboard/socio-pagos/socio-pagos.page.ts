@@ -1,5 +1,6 @@
 import { Component, computed, inject, resource } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import {
   IonButton,
   IonCard,
@@ -16,7 +17,7 @@ import {
   IonSkeletonText,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { alertCircle, calendar, cash, checkmarkCircle, pricetag, wallet } from 'ionicons/icons';
+import { alertCircle, calendar, cash, checkmarkCircle, pricetag, wallet, chevronBack } from 'ionicons/icons';
 import { FinanzaService } from '../../../../services/finanza.service';
 
 @Component({
@@ -35,7 +36,7 @@ import { FinanzaService } from '../../../../services/finanza.service';
     IonLabel,
     IonList,
     IonNote,
-    IonSkeletonText,
+    IonSkeletonText, RouterLink
   ],
   selector: 'app-socio-pagos',
   styleUrl: './socio-pagos.page.css',
@@ -73,7 +74,7 @@ export class SocioPagosPage {
   });
 
   constructor() {
-    addIcons({ alertCircle, calendar, cash, checkmarkCircle, pricetag, wallet });
+    addIcons({ alertCircle, calendar, cash, checkmarkCircle, pricetag, wallet, chevronBack });
   }
 
   public ionViewWillEnter(): void {

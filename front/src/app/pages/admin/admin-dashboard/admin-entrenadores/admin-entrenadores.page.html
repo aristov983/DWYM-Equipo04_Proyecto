@@ -1,54 +1,196 @@
 <ion-content>
-<button class="btn-primary" type="button" routerLink="crear">Crear entrenador</button>
+  <div class="page-container">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-<h2>Entrenadores</h2>
+    <div class="encabezado">
+      <h2>Entrenadores</h2>
 
-<p>Total de entrenadores: <strong>{{ total() }}</strong></p>
+      <ion-button shape="round" routerLink="crear">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Crear entrenador
+      </ion-button>
+    </div>
 
-@if (error(); as mensaje) {
-  <p class="error-api">{{ mensaje }}</p>
-}
-
-<table>
-  <thead>
-    <tr>
-      <th>Nombre</th>
-      <th>Email</th>
-      <th>Teléfono</th>
-      <th>Estado</th>
-      <th>Alta</th>
-      <th>Acciones</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (s of entrenadores(); track s.id_usuario) {
-      <tr>
-        <td>{{ s.nombre }} {{ s.apellido }}</td>
-        <td>{{ s.email }}</td>
-        <td>{{ s.telefono ?? '—' }}</td>
-        <td>{{ s.estado }}</td>
-        <td>{{ s.fecha_alta }}</td>
-        <td>
-          <button class="btn-primary btn-sm" type="button" [routerLink]="[s.id_usuario]">
-            Detalle
-          </button>
-
-          @if (s.estado === 'activo') {
-            <button
-              class="btn-peligro btn-sm"
-              type="button"
-              (click)="darDeBaja(s.id_usuario, s.nombre + ' ' + s.apellido)"
-            >
-              Dar de baja
-            </button>
-          }
-        </td>
-      </tr>
-    } @empty {
-      <tr>
-        <td colspan="6">No hay entrenadores.</td>
-      </tr>
+    @if (entrenadoresResource.isLoading()) {
+      <ion-progress-bar type="indeterminate"></ion-progress-bar>
     }
-  </tbody>
-</table>
+
+    <!-- BUSCADOR -->
+    <ion-searchbar
+      placeholder="Buscar por nombre"
+      [debounce]="400"
+      [value]="nombre()"
+      (ionInput)="cambiar(nombre, valorDe($event))"
+    ></ion-searchbar>
+
+    <!-- FILTROS -->
+    <ion-accordion-group>
+      <ion-accordion value="filtros">
+        <ion-item slot="header">
+          <ion-label>Filtros y orden</ion-label>
+        </ion-item>
+
+        <div slot="content" class="filtros">
+          <ion-input
+            label="Apellido"
+            labelPlacement="stacked"
+            fill="outline"
+            placeholder="Buscar por apellido"
+            [debounce]="400"
+            [value]="apellido()"
+            (ionInput)="cambiar(apellido, valorDe($event))"
+          ></ion-input>
+
+          <ion-select
+            label="Estado"
+            labelPlacement="stacked"
+            fill="outline"
+            [value]="estado()"
+            (ionChange)="cambiar(estado, valorDe($event))"
+          >
+            <ion-select-option value="todos">Todos</ion-select-option>
+            <ion-select-option value="activo">Activos</ion-select-option>
+            <ion-select-option value="inactivo">Inactivos</ion-select-option>
+          </ion-select>
+
+          <ion-input
+            label="Alta desde"
+            labelPlacement="stacked"
+            fill="outline"
+            type="date"
+            [value]="fechaAltaDesde()"
+            (ionInput)="cambiar(fechaAltaDesde, valorDe($event))"
+          ></ion-input>
+
+          <ion-input
+            label="Alta hasta"
+            labelPlacement="stacked"
+            fill="outline"
+            type="date"
+            [value]="fechaAltaHasta()"
+            (ionInput)="cambiar(fechaAltaHasta, valorDe($event))"
+          ></ion-input>
+
+          <ion-select
+            label="Ordenar por"
+            labelPlacement="stacked"
+            fill="outline"
+            [value]="ordenarPor()"
+            (ionChange)="cambiar(ordenarPor, valorDe($event))"
+          >
+            @for (opcion of opcionesOrden; track opcion.valor) {
+              <ion-select-option [value]="opcion.valor">{{ opcion.texto }}</ion-select-option>
+            }
+          </ion-select>
+
+          <ion-select
+            label="Orden"
+            labelPlacement="stacked"
+            fill="outline"
+            [value]="orden()"
+            (ionChange)="cambiar(orden, valorDe($event))"
+          >
+            <ion-select-option value="asc">Ascendente</ion-select-option>
+            <ion-select-option value="desc">Descendente</ion-select-option>
+          </ion-select>
+
+          <div class="filtros-acciones">
+            <ion-button fill="clear" (click)="limpiarFiltros()">Limpiar filtros</ion-button>
+          </div>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+
+    <p class="resumen">
+      Entrenadores encontrados: <strong>{{ total() }}</strong>
+    </p>
+
+    @if (error(); as mensaje) {
+      <p class="error-api">{{ mensaje }}</p>
+    }
+
+    @if (!rangosValidos()) {
+      <p class="error-api">Revisá las fechas: "desde" no puede ser posterior a "hasta".</p>
+    } @else {
+      @if (entrenadoresResource.error()) {
+        <p class="error-api">No se pudo cargar el listado de entrenadores.</p>
+        <ion-button fill="outline" (click)="entrenadoresResource.reload()">Reintentar</ion-button>
+      }
+
+      <!-- LISTADO -->
+      <ion-list [inset]="true">
+        @for (e of entrenadores(); track e.id_usuario) {
+          <!-- La fila entera es el link al detalle: el boton del ojo sobraba. -->
+          <ion-item button [detail]="true" [routerLink]="[e.id_usuario]">
+            <ion-label>
+              <h2>{{ e.nombre }} {{ e.apellido }}</h2>
+              <p>{{ e.email }}</p>
+              <p class="estado" [class.estado--inactivo]="e.estado !== 'activo'">
+                {{ e.estado === 'activo' ? 'Activo' : 'Inactivo' }} ·
+                {{ e.telefono ?? 'sin teléfono' }} · Alta {{ e.fecha_alta }}
+              </p>
+            </ion-label>
+
+            @if (e.estado === 'activo') {
+              <ion-button
+                slot="end"
+                fill="clear"
+                color="danger"
+                [attr.aria-label]="'Dar de baja a ' + e.nombre + ' ' + e.apellido"
+                (click)="darDeBaja($event, e.id_usuario, e.nombre + ' ' + e.apellido)"
+              >
+                <ion-icon slot="icon-only" name="person-remove"></ion-icon>
+              </ion-button>
+            }
+          </ion-item>
+        } @empty {
+          @if (!entrenadoresResource.isLoading()) {
+            <ion-item>
+              <ion-label>No hay entrenadores con esos filtros.</ion-label>
+            </ion-item>
+          }
+        }
+      </ion-list>
+
+      <!-- PAGINADOR -->
+      <div class="paginador">
+        <ion-button
+          fill="outline"
+          size="small"
+          aria-label="Página anterior"
+          [disabled]="page() <= 1"
+          (click)="paginaAnterior()"
+        >
+          <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+        </ion-button>
+
+        <span>Página {{ page() }} de {{ lastPage() }}</span>
+
+        <ion-button
+          fill="outline"
+          size="small"
+          aria-label="Página siguiente"
+          [disabled]="page() >= lastPage()"
+          (click)="paginaSiguiente()"
+        >
+          <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+        </ion-button>
+
+        <ion-select
+          label="Por página"
+          interface="popover"
+          [value]="limit()"
+          (ionChange)="cambiarLimite(valorDe($event))"
+        >
+          <ion-select-option [value]="5">5</ion-select-option>
+          <ion-select-option [value]="10">10</ion-select-option>
+          <ion-select-option [value]="20">20</ion-select-option>
+          <ion-select-option [value]="50">50</ion-select-option>
+        </ion-select>
+      </div>
+    }
+  </div>
 </ion-content>

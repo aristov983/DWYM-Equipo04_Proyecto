@@ -5,11 +5,12 @@
         <!-- CARD SOCIOS -->
         <ion-col size="12" size-md="6" size-lg="4">
           <ion-card>
+            <div class="icono-tile icono-tile--esquina">
+              <ion-icon name="people" aria-hidden="true"></ion-icon>
+            </div>
+
             <ion-card-header>
-              <ion-card-title>
-                <ion-icon name="people"></ion-icon>
-                Socios
-              </ion-card-title>
+              <ion-card-title>Socios</ion-card-title>
               <ion-card-subtitle class="cantidad">
                 @if (sociosResource.error()) {
                   Error: No se pudieron cargar los socios
@@ -24,7 +25,6 @@
             <ion-card-content>
               <ion-button shape="round" class="card-btn" [routerLink]="['socios']">
                 Gestionar Socios
-                <ion-icon slot="end" name="arrow-forward"></ion-icon>
               </ion-button>
             </ion-card-content>
           </ion-card>
@@ -33,11 +33,12 @@
         <!-- CARD ENTRENADORES -->
         <ion-col size="12" size-md="6" size-lg="4">
           <ion-card>
+            <div class="icono-tile icono-tile--esquina">
+              <ion-icon name="fitness" aria-hidden="true"></ion-icon>
+            </div>
+
             <ion-card-header>
-              <ion-card-title>
-                <ion-icon name="fitness"></ion-icon>
-                Entrenadores
-              </ion-card-title>
+              <ion-card-title>Entrenadores</ion-card-title>
               <ion-card-subtitle class="cantidad">
                 @if (entrenadoresResource.error()) {
                   Error: No se pudieron cargar los entrenadores
@@ -52,7 +53,6 @@
             <ion-card-content>
               <ion-button shape="round" class="card-btn" [routerLink]="['entrenadores']">
                 Gestionar Entrenadores
-                <ion-icon slot="end" name="arrow-forward"></ion-icon>
               </ion-button>
             </ion-card-content>
           </ion-card>
@@ -61,18 +61,18 @@
         <!-- CARD MEMBRESÍAS -->
         <ion-col size="12" size-md="6" size-lg="4">
           <ion-card>
+            <div class="icono-tile icono-tile--esquina">
+              <ion-icon name="card" aria-hidden="true"></ion-icon>
+            </div>
+
             <ion-card-header>
-              <ion-card-title>
-                <ion-icon name="card"></ion-icon>
-                Membresías
-              </ion-card-title>
+              <ion-card-title>Membresías</ion-card-title>
               <ion-card-subtitle class="cantidad">Planes y asignaciones a socios</ion-card-subtitle>
             </ion-card-header>
 
             <ion-card-content>
               <ion-button shape="round" class="card-btn" [routerLink]="['membresias']">
                 Gestionar Membresías
-                <ion-icon slot="end" name="arrow-forward"></ion-icon>
               </ion-button>
             </ion-card-content>
           </ion-card>
@@ -81,11 +81,12 @@
         <!-- CARD PAGOS -->
         <ion-col size="12" size-md="6" size-lg="4">
           <ion-card>
+            <div class="icono-tile icono-tile--esquina">
+              <ion-icon name="cash" aria-hidden="true"></ion-icon>
+            </div>
+
             <ion-card-header>
-              <ion-card-title>
-                <ion-icon name="cash"></ion-icon>
-                Pagos
-              </ion-card-title>
+              <ion-card-title>Pagos</ion-card-title>
               <ion-card-subtitle class="cantidad">
                 @if (morososResource.error()) {
                   Error: No se pudieron cargar los morosos
@@ -100,7 +101,6 @@
             <ion-card-content>
               <ion-button shape="round" class="card-btn" [routerLink]="['pagos']">
                 Gestionar Pagos
-                <ion-icon slot="end" name="arrow-forward"></ion-icon>
               </ion-button>
             </ion-card-content>
           </ion-card>
@@ -109,11 +109,12 @@
         <!-- CARD NOVEDADES -->
         <ion-col size="12" size-md="6" size-lg="4">
           <ion-card>
+            <div class="icono-tile icono-tile--esquina">
+              <ion-icon name="newspaper" aria-hidden="true"></ion-icon>
+            </div>
+
             <ion-card-header>
-              <ion-card-title>
-                <ion-icon name="newspaper"></ion-icon>
-                Novedades
-              </ion-card-title>
+              <ion-card-title>Novedades</ion-card-title>
               <ion-card-subtitle class="cantidad">
                 @if (novedadesResource.error() || publicadasResource.error()) {
                   Error: No se pudieron cargar las novedades
@@ -129,7 +130,6 @@
             <ion-card-content>
               <ion-button shape="round" class="card-btn" [routerLink]="['novedades']">
                 Gestionar Novedades
-                <ion-icon slot="end" name="arrow-forward"></ion-icon>
               </ion-button>
             </ion-card-content>
           </ion-card>

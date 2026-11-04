@@ -13,12 +13,8 @@ import {
   AlertController,
   IonAccordion,
   IonAccordionGroup,
-  IonBackButton,
-  IonBadge,
   IonButton,
-  IonButtons,
   IonContent,
-  IonHeader,
   IonIcon,
   IonInput,
   IonItem,
@@ -28,13 +24,10 @@ import {
   IonSearchbar,
   IonSelect,
   IonSelectOption,
-  IonTitle,
-  IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { chevronBack, chevronForward, eye, personAdd, personRemove } from 'ionicons/icons';
+import { add, chevronBack, chevronForward, personRemove } from 'ionicons/icons';
 import { UsuarioService } from '../../../../services/usuario.service';
-import { AuthService } from '../../../../services/auth.service';
 import { OrdenarUsuarioPor, OrdenUsuario, UsuarioListado } from '../../../../models/usuario';
 
 type EstadoFiltro = 'todos' | 'activo' | 'inactivo';
@@ -54,12 +47,8 @@ const OPCIONES_ORDEN: { valor: OrdenarUsuarioPor; texto: string }[] = [
     RouterLink,
     IonAccordion,
     IonAccordionGroup,
-    IonBackButton,
-    IonBadge,
     IonButton,
-    IonButtons,
     IonContent,
-    IonHeader,
     IonIcon,
     IonInput,
     IonItem,
@@ -69,8 +58,6 @@ const OPCIONES_ORDEN: { valor: OrdenarUsuarioPor; texto: string }[] = [
     IonSearchbar,
     IonSelect,
     IonSelectOption,
-    IonTitle,
-    IonToolbar,
   ],
   selector: 'app-admin-socios',
   styleUrl: './admin-socios.page.css',
@@ -79,10 +66,6 @@ const OPCIONES_ORDEN: { valor: OrdenarUsuarioPor; texto: string }[] = [
 export class AdminSociosPage {
   readonly #usuarioService = inject(UsuarioService);
   readonly #alertController = inject(AlertController);
-
-  // Destino del botón volver cuando no hay historial (por ejemplo, al recargar la página):
-  // el dashboard que corresponde al usuario logueado.
-  protected readonly dashboardUrl = inject(AuthService).homeUrl;
 
   protected readonly opcionesOrden = OPCIONES_ORDEN;
 
@@ -162,7 +145,7 @@ export class AdminSociosPage {
   protected readonly lastPage = computed(() => this.listado().last_page);
 
   constructor() {
-    addIcons({ chevronBack, chevronForward, eye, personAdd, personRemove });
+    addIcons({ add, chevronBack, chevronForward, personRemove });
   }
 
   // Las pages de Ionic no se destruyen al navegar: al volver de "Crear socio" o del detalle
@@ -210,7 +193,11 @@ export class AdminSociosPage {
   }
 
   //baja logica
-  protected async darDeBaja(id: number, nombre: string): Promise<void> {
+  protected async darDeBaja(evento: Event, id: number, nombre: string): Promise<void> {
+    // El boton vive dentro de un ion-item button: sin esto el click
+    // tambien navegaria al detalle del socio.
+    evento.stopPropagation();
+
     const alerta = await this.#alertController.create({
       header: 'Dar de baja',
       message: `¿Dar de baja a ${nombre}? Se cancelará su membresía activa.`,

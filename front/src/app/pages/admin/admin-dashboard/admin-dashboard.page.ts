@@ -14,7 +14,7 @@ import {
   IonIcon,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { people, fitness, card, cash, newspaper, arrowForward } from 'ionicons/icons';
+import { people, fitness, card, cash, newspaper } from 'ionicons/icons';
 import { UsuarioService } from '../../../services/usuario.service';
 import { NovedadService } from '../../../services/novedad.service';
 
@@ -39,7 +39,7 @@ import { NovedadService } from '../../../services/novedad.service';
 })
 export class AdminDashboardPage implements OnInit {
   constructor() {
-    addIcons({ people, fitness, card, cash, newspaper, arrowForward });
+    addIcons({ people, fitness, card, cash, newspaper });
   }
 
   ngOnInit(): void {}

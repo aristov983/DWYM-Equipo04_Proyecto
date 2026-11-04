@@ -26,7 +26,7 @@ export async function enviarMailRecuperacion(
 	const url = `${process.env.FRONT_URL ?? "http://localhost:4200"}/restablecer-password?token=${token}`;
 
 	const info = await (await obtenerTransporte()).sendMail({
-		from: '"SoyFitness" <no-responder@soyfitness.uy>',
+		from: '"Cenova" <no-responder@cenova.uy>',
 		to: email,
 		subject: "Recuperá tu contraseña",
 		text:

@@ -2,7 +2,6 @@ import { Component, computed, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
-  IonBadge,
   IonButton,
   IonCard,
   IonCardContent,
@@ -17,7 +16,7 @@ import {
   IonNote,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { calendar, call, create, key, mail, ribbon } from 'ionicons/icons';
+import { calendar, call, chevronBack, create, key, mail, ribbon } from 'ionicons/icons';
 import { AuthService } from '../../../../services/auth.service';
 
 @Component({
@@ -69,6 +68,6 @@ export class SocioPerfilPage {
   });
 
   constructor() {
-    addIcons({ calendar, call, create, key, mail, ribbon });
+    addIcons({ calendar, call, create, key, mail, ribbon, chevronBack });
   }
 }

@@ -1,4 +1,10 @@
 <ion-content>
+
+  <ion-button class="volver" fill="clear" size="small" routerLink="/socio">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
+
   @if (authService.user(); as usuario) {
     <div class="page-container">
       <ion-card class="cabecera">

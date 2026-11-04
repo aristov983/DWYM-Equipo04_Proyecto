@@ -7,19 +7,16 @@ import {
   IonCardHeader,
   IonCardSubtitle,
   IonCardTitle,
-  IonCol,
   IonContent,
-  IonGrid,
   IonIcon,
   IonItem,
   IonLabel,
   IonList,
   IonNote,
-  IonRow,
   IonSkeletonText,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { arrowForward, barbell, card, person, personCircle } from 'ionicons/icons';
+import { barbell, card, person, personCircle } from 'ionicons/icons';
 import { AuthService } from '../../../services/auth.service';
 import { RutinaService } from '../../../services/rutina.service';
 
@@ -32,15 +29,12 @@ import { RutinaService } from '../../../services/rutina.service';
     IonCardHeader,
     IonCardSubtitle,
     IonCardTitle,
-    IonCol,
     IonContent,
-    IonGrid,
     IonIcon,
     IonItem,
     IonLabel,
     IonList,
     IonNote,
-    IonRow,
     IonSkeletonText,
   ],
   selector: 'app-socio-dashboard',
@@ -58,7 +52,7 @@ export class SocioDashboardPage {
   });
 
   constructor() {
-    addIcons({ arrowForward, barbell, card, person, personCircle });
+    addIcons({ barbell, card, person, personCircle });
   }
 
   // Las pages de Ionic no se destruyen al navegar: al volver, este hook (y no

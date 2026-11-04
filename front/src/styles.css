@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap');
+
+/* para el title CENOVA */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..800&display=swap');
 
 /* ========================================
    1. Variables globales y tema Ionic
@@ -10,19 +13,12 @@
 
 :root {
   /* --- Tema Ionic --- */
-  --ion-font-family: 'Inter', sans-serif;
+  --ion-font-family: 'Inter Tight', sans-serif;
 
   --ion-background-color: #f8fafc;
   --ion-background-color-rgb: 248, 250, 252;
   --ion-text-color: #18181b;
   --ion-text-color-rgb: 24, 24, 27;
-
-  --ion-color-primary: #2563eb;
-  --ion-color-primary-rgb: 37, 99, 235;
-  --ion-color-primary-contrast: #fff;
-  --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #2157cf;
-  --ion-color-primary-tint: #3b73ed;
 
   --ion-color-danger: #dc2626;
   --ion-color-danger-rgb: 220, 38, 38;
@@ -33,7 +29,7 @@
 
   /* --- Alias propios --- */
   --color-primary: var(--ion-color-primary);
-  --color-primary-hover: #1d4ed8;
+  --color-primary-hover: #1d548f;
   --color-danger: var(--ion-color-danger);
   --color-danger-hover: #b91c1c;
   --color-text: var(--ion-text-color);
@@ -179,7 +175,7 @@ ion-content {
 .campo textarea:focus-visible,
 .campo select:focus-visible {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+  box-shadow: 0 0 0 3px rgba(var(--ion-color-primary-rgb), 0.12);
 }
 
 .campo textarea {
@@ -202,7 +198,7 @@ ion-content {
 .campo textarea:focus-visible,
 .campo select:focus-visible {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+  box-shadow: 0 0 0 3px rgba(var(--ion-color-primary-rgb), 0.12);
 }
 
 .campo input.invalid,
@@ -291,7 +287,7 @@ ion-content {
 }
 
 .btn-ojo:focus-visible {
-  outline: 3px solid rgb(37 99 235 / 30%);
+  outline: 3px solid rgba(var(--ion-color-primary-rgb), 0.3);
   outline-offset: 2px;
 }
 
@@ -332,7 +328,7 @@ ion-content {
 
 .btn-primary:hover:not(:disabled) {
   background: var(--color-primary-hover);
-  box-shadow: 0 4px 12px rgb(37 99 235 / 20%);
+  box-shadow: 0 4px 12px rgba(var(--ion-color-primary-rgb), 0.2);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -340,7 +336,7 @@ ion-content {
 }
 
 .btn-primary:focus-visible {
-  outline: 3px solid rgb(37 99 235 / 30%);
+  outline: 3px solid rgba(var(--ion-color-primary-rgb), 0.3);
   outline-offset: 3px;
 }
 
@@ -434,7 +430,7 @@ td .btn-sm + .btn-sm {
 }
 
 .acceso:focus-visible {
-  outline: 3px solid rgb(37 99 235 / 30%);
+  outline: 3px solid rgba(var(--ion-color-primary-rgb), 0.3);
   outline-offset: 3px;
 }
 
@@ -529,4 +525,74 @@ td .btn-sm + .btn-sm {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* ========================================
+   9. Baldosa de icono
+
+   El icono en su propia caja: al no compartir linea base con el texto deja
+   de verse desalineado. Sirve dentro de un ion-item (slot="start") o, con
+   la variante --esquina, arriba a la derecha de una ion-card.
+======================================== */
+
+.icono-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 12px;
+  /* --ion-color-primary-rgb viene con comas, por eso rgba() y no rgb( / ) */
+  background: rgba(var(--ion-color-primary-rgb), 0.1);
+  color: var(--ion-color-primary);
+
+  /* decoracion: que no se coma los clicks de lo que haya debajo */
+  pointer-events: none;
+}
+
+.icono-tile ion-icon {
+  font-size: 22px;
+}
+
+/* Variante para tarjetas. La ion-card tiene que ser position: relative. */
+.icono-tile--esquina {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+}
+
+/* ========================================
+   10. Encabezado de pagina
+
+   Titulo a la izquierda y la accion principal a la derecha, dentro del
+   ion-content. Evita una segunda barra de herramientas debajo del header
+   de la app.
+======================================== */
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 1rem;
+}
+
+.encabezado h2 {
+  margin: 0;
+}
+
+/* Link para volver, arriba del encabezado. El padding en 0 lo alinea
+   con el titulo de abajo en vez de dejarlo corrido. */
+.volver {
+  --padding-start: 0;
+  --padding-end: 8px;
+
+  margin: 0 0 0.25rem;
+  font-weight: 500;
 }

@@ -1,4 +1,10 @@
 <ion-content class="ion-padding">
+
+  <ion-button class="volver" fill="clear" size="small" [routerLink]="authService.homeUrl()">
+    <ion-icon slot="start" name="chevron-back"></ion-icon>
+    Volver
+  </ion-button>
+
   <h2>Mi cuenta</h2>
 
   @if (error(); as mensaje) {

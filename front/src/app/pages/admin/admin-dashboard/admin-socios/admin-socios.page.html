@@ -1,26 +1,23 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-back-button [defaultHref]="dashboardUrl()" text="Dashboard"></ion-back-button>
-    </ion-buttons>
-
-    <ion-title>Socios</ion-title>
-
-    <ion-buttons slot="end">
-      <ion-button routerLink="nuevo">
-        <ion-icon slot="start" name="person-add"></ion-icon>
-        Crear socio
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-
-  @if (sociosResource.isLoading()) {
-    <ion-progress-bar type="indeterminate"></ion-progress-bar>
-  }
-</ion-header>
-
 <ion-content>
   <div class="page-container">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
+
+    <div class="encabezado">
+      <h2>Socios</h2>
+
+      <ion-button shape="round" routerLink="nuevo">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Crear socio
+      </ion-button>
+    </div>
+
+    @if (sociosResource.isLoading()) {
+      <ion-progress-bar type="indeterminate"></ion-progress-bar>
+    }
+
     <!-- BUSCADOR -->
     <ion-searchbar
       placeholder="Buscar por nombre"
@@ -144,33 +141,28 @@
       <!-- LISTADO -->
       <ion-list [inset]="true">
         @for (s of socios(); track s.id_usuario) {
-          <ion-item>
+          <!-- La fila entera es el link al detalle: el boton del ojo sobraba. -->
+          <ion-item button [detail]="true" [routerLink]="[s.id_usuario]">
             <ion-label>
               <h2>{{ s.nombre }} {{ s.apellido }}</h2>
               <p>{{ s.email }}</p>
-              <p>{{ s.telefono ?? '—' }} · Alta: {{ s.fecha_alta }}</p>
+              <p class="estado" [class.estado--inactivo]="s.estado !== 'activo'">
+                {{ s.estado === 'activo' ? 'Activo' : 'Inactivo' }} ·
+                {{ s.telefono ?? 'sin teléfono' }} · Alta {{ s.fecha_alta }}
+              </p>
             </ion-label>
 
-            <ion-badge slot="end" [color]="s.estado === 'activo' ? 'success' : 'medium'">
-              {{ s.estado }}
-            </ion-badge>
-
-            <ion-buttons slot="end">
-              <ion-button fill="clear" aria-label="Ver detalle" [routerLink]="[s.id_usuario]">
-                <ion-icon slot="icon-only" name="eye"></ion-icon>
+            @if (s.estado === 'activo') {
+              <ion-button
+                slot="end"
+                fill="clear"
+                color="danger"
+                [attr.aria-label]="'Dar de baja a ' + s.nombre + ' ' + s.apellido"
+                (click)="darDeBaja($event, s.id_usuario, s.nombre + ' ' + s.apellido)"
+              >
+                <ion-icon slot="icon-only" name="person-remove"></ion-icon>
               </ion-button>
-
-              @if (s.estado === 'activo') {
-                <ion-button
-                  fill="clear"
-                  color="danger"
-                  aria-label="Dar de baja"
-                  (click)="darDeBaja(s.id_usuario, s.nombre + ' ' + s.apellido)"
-                >
-                  <ion-icon slot="icon-only" name="person-remove"></ion-icon>
-                </ion-button>
-              }
-            </ion-buttons>
+            }
           </ion-item>
         } @empty {
           @if (!sociosResource.isLoading()) {

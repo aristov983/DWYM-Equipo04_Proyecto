@@ -7,9 +7,13 @@ ion-col > ion-card {
   margin-inline: 0;
 }
 
-ion-card-title ion-icon {
-  margin-right: 6px;
-  vertical-align: text-bottom;
+/* La baldosa (.icono-tile) es global; aca solo lo que necesita la tarjeta. */
+ion-card {
+  position: relative;
+}
+
+ion-card-header {
+  padding-right: 72px;
 }
 
 .cantidad {

@@ -4,11 +4,12 @@
 
     <!-- RUTINA DE HOY -->
     <ion-card class="rutina">
+      <div class="icono-tile icono-tile--esquina">
+        <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+      </div>
+
       <ion-card-header>
-        <ion-card-title>
-          <ion-icon name="barbell"></ion-icon>
-          Tu rutina de hoy
-        </ion-card-title>
+        <ion-card-title>Tu rutina de hoy</ion-card-title>
         <ion-card-subtitle class="cantidad">
           @if (rutinaDeHoy.error()) {
             No se pudo cargar tu rutina
@@ -57,7 +58,6 @@
           @if (rutinaDeHoy.value().length > 0) {
             <ion-button shape="round" class="card-btn" [routerLink]="['mi-rutina']">
               Ver la semana completa
-              <ion-icon slot="end" name="arrow-forward"></ion-icon>
             </ion-button>
           }
         }
@@ -65,62 +65,37 @@
     </ion-card>
 
     <!-- ACCESOS -->
-    <ion-grid>
-      <ion-row>
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <ion-card-header>
-              <ion-card-title>
-                <ion-icon name="person"></ion-icon>
-                Mi perfil
-              </ion-card-title>
-              <ion-card-subtitle class="cantidad">Tus datos deportivos</ion-card-subtitle>
-            </ion-card-header>
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" [routerLink]="['perfil']">
-                Ver mi perfil
-                <ion-icon slot="end" name="arrow-forward"></ion-icon>
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
+    <ion-list [inset]="true" lines="full">
+      <ion-item button [detail]="true" [routerLink]="['perfil']">
+        <div class="icono-tile" slot="start">
+          <ion-icon name="person" aria-hidden="true"></ion-icon>
+        </div>
+        <ion-label>
+          <h2>Mi perfil</h2>
+          <p>Tus datos deportivos</p>
+        </ion-label>
+      </ion-item>
 
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <ion-card-header>
-              <ion-card-title>
-                <ion-icon name="card"></ion-icon>
-                Mis pagos
-              </ion-card-title>
-              <ion-card-subtitle class="cantidad">Tu plan y tus cuotas</ion-card-subtitle>
-            </ion-card-header>
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" [routerLink]="['pagos']">
-                Ver mis pagos
-                <ion-icon slot="end" name="arrow-forward"></ion-icon>
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
+      <ion-item button [detail]="true" [routerLink]="['pagos']">
+        <div class="icono-tile" slot="start">
+          <ion-icon name="card" aria-hidden="true"></ion-icon>
+        </div>
+        <ion-label>
+          <h2>Mis pagos</h2>
+          <p>Tu plan y tus cuotas</p>
+        </ion-label>
+      </ion-item>
 
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <ion-card-header>
-              <ion-card-title>
-                <ion-icon name="person-circle"></ion-icon>
-                Mi cuenta
-              </ion-card-title>
-              <ion-card-subtitle class="cantidad">Contacto y contraseña</ion-card-subtitle>
-            </ion-card-header>
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" routerLink="/mi-cuenta">
-                Ir a mi cuenta
-                <ion-icon slot="end" name="arrow-forward"></ion-icon>
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
+      <ion-item button [detail]="true" routerLink="/mi-cuenta">
+        <div class="icono-tile" slot="start">
+          <ion-icon name="person-circle" aria-hidden="true"></ion-icon>
+        </div>
+        <ion-label>
+          <h2>Mi cuenta</h2>
+          <p>Contacto y contraseña</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
   </div>
 </ion-content>

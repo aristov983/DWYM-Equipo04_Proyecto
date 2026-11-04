@@ -1,0 +1,60 @@
+ion-accordion-group {
+  margin-bottom: 12px;
+}
+
+/* Cuadrícula de filtros: se adapta al ancho disponible */
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.filtros-acciones {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+}
+
+.resumen {
+  margin: 8px 0;
+  color: var(--color-muted);
+}
+
+ion-list {
+  margin-inline: 0;
+}
+
+ion-item h2 {
+  font-weight: 600;
+}
+
+.paginador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.paginador ion-select {
+  max-width: 10rem;
+}
+
+/* Estado como punto de color en vez de badge: menos ruido en la fila. */
+.estado::before {
+  content: '';
+
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+
+  border-radius: 999px;
+  background: var(--ion-color-success);
+}
+
+.estado--inactivo::before {
+  background: var(--ion-color-medium);
+}

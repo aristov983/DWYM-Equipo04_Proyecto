@@ -41,3 +41,20 @@ ion-item h2 {
 .paginador ion-select {
   max-width: 10rem;
 }
+
+/* Estado como punto de color en vez de badge: menos ruido en la fila. */
+.estado::before {
+  content: '';
+
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+
+  border-radius: 999px;
+  background: var(--ion-color-success);
+}
+
+.estado--inactivo::before {
+  background: var(--ion-color-medium);
+}

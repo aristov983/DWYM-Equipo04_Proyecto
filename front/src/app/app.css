@@ -5,25 +5,37 @@
   gap: 10px;
 
   /* ion text color sirve para que el color lo determine ionic en base al tema del sistema */
-  color: var(--ion-text-color);
+  color: inherit;
   text-decoration: none;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.7px;
+  font-size: 25px;
+  font-weight: 700;
+  font-family: 'Archivo', sans-serif;
+  letter-spacing: 1.5px;
+  font-stretch: 115%;
 }
 
+/* El isotipo es un SVG con su propio degrade: no lleva fondo ni color.
+   Es blanco, por eso el toolbar va oscuro. */
 .app-brand-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
 
-  color: #fff;
-  background: var(--color-primary);
-  border-radius: 12px;
+/* Header en azul noche de la marca. El texto, los botones y los iconos
+   de adentro heredan el --color. */
+ion-header ion-toolbar {
+  --background: #0b1f3b;
+  --color: #fff;
+  --border-color: transparent;
+  --min-height: 70px
+}
 
-  font-size: 20px;
-  font-weight: 800;
+/* El chip del usuario: su fondo gris claro sobre el azul quedaria como una
+   pastilla blanca. Blanco al 12% se integra. */
+ion-header ion-chip {
+  --background: rgb(255 255 255 / 12%);
+  --color: #fff;
 }
 
 ion-tab-bar {
