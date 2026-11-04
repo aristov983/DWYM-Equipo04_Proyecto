@@ -1,0 +1,25 @@
+<div class="novedades">
+  @for (n of novedades(); track n.id_novedad; let i = $index) {
+    <ion-card button [routerLink]="['/novedades', n.id_novedad]" class="novedad">
+      <!-- Sin imagen la cabecera queda igual de viva: el tono rota por posicion. -->
+      <div class="novedad__media tono-{{ i % 3 }}">
+        @if (n.imagen_url) {
+          <!-- alt vacio: la imagen es decorativa, el titulo ya nombra el link. -->
+          <img class="novedad__imagen" [src]="n.imagen_url" alt="" />
+        }
+
+        <span class="novedad__fecha">{{ n.fecha_publicacion | date: 'd MMM yyyy' }}</span>
+      </div>
+
+      <ion-card-header>
+        <ion-card-title class="novedad__titulo">{{ n.titulo }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="novedad__texto">{{ n.contenido }}</p>
+      </ion-card-content>
+    </ion-card>
+  } @empty {
+    <p class="ayuda">Todavía no hay novedades publicadas.</p>
+  }
+</div>
