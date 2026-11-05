@@ -10,6 +10,8 @@ import { planRepository } from "../../repositories/plan.repository.ts";
 import {
   PagoCreateSchema,
   PagoResponseSchema,
+  PagoQuerySchema,
+  PagoListadoSchema,
   MiEstadoCuentaSchema,
 } from "../../schemas/pago-schemas.ts";
 import { pagoRepository } from "../../repositories/pago.repository.ts";
@@ -24,8 +26,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
     {
       schema: {
         summary: "Listar los planes",
-        description:
-          "Devuelve los planes de membresía.",
+        description: "Devuelve los planes de membresía.",
         tags: ["Planes"],
         querystring: Type.Object({
           activo: Type.Optional(Type.Boolean()),
@@ -151,13 +152,48 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
   );
 
   //Rutas /pagos
+  fastify.get(
+    "/pagos",
+    {
+      schema: {
+        summary: "Listar pagos",
+        description:
+          "Devuelve los pagos paginados junto con el socio y el plan de cada uno, la cantidad total y el monto total que cumplen los filtros. Filtros opcionales por id de membresía, id de socio y rango de fecha de pago. Requiere ser administrador.",
+        tags: ["Pagos"],
+        querystring: PagoQuerySchema,
+        response: { 200: PagoListadoSchema },
+        security: [{ bearerAuth: [] }],
+      },
+
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
+    },
+
+    async (request, reply) => {
+      const filtros = request.query;
+
+      // Las fechas ISO (YYYY-MM-DD) se pueden comparar como texto.
+      if (
+        filtros.fecha_desde &&
+        filtros.fecha_hasta &&
+        filtros.fecha_desde > filtros.fecha_hasta
+      ) {
+        throw fastify.httpErrors.badRequest(
+          "fecha_desde no puede ser posterior a fecha_hasta",
+        );
+      }
+
+      const listado = await pagoRepository.getAll(filtros);
+      return reply.status(200).send(listado);
+    },
+  );
+
   fastify.post(
     "/pagos",
     {
       schema: {
         summary: "Registrar un pago",
         description:
-          "Registra un pago realizado por un socio contra una de sus membresías, para mantener el historial financiero al día. Requiere ser administrador.",
+          "Registra un pago contra una membresía (id_membresia) o contra el socio (id_socio), en cuyo caso se aplica a su membresía activa. Hay que mandar uno de los dos. Requiere ser administrador.",
         tags: ["Pagos"],
         body: PagoCreateSchema,
         response: {
@@ -170,6 +206,15 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
     },
 
     async (request, reply) => {
+      const { id_membresia, id_socio } = request.body;
+
+      // Exactamente uno de los dos: ni ninguno, ni los dos.
+      if ((id_membresia === undefined) === (id_socio === undefined)) {
+        throw fastify.httpErrors.badRequest(
+          "Debe enviar id_membresia o id_socio (uno solo de los dos)",
+        );
+      }
+
       const pago = await pagoRepository.create(
         request.user.id_usuario,
         request.body,

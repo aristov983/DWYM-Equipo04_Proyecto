@@ -5,3 +5,9 @@ export const MembresiaNotFound = createError(
   "La membresía especificada no existe.",
   404,
 );
+
+export const SocioSinMembresiaActiva = createError(
+  "ERR_NO_ACTIVE_MEMBERSHIP",
+  "El socio no tiene una membresía activa.",
+  409,
+);
