@@ -53,6 +53,12 @@ export default fp(async (fastify) => {
 			}
 		}
 
+		//restriccion CHECK de PostgreSQL
+		if (err.code === "23514" && err.constraint === "ck_pagos_fecha") {
+			statusCode = 400;
+			message = "La fecha de pago no puede ser posterior a hoy.";
+		}
+
 		if (statusCode >= 500) {
 			console.log("Error 500 lanzado:");
 			request.log.error(err);

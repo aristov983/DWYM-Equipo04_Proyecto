@@ -11,25 +11,45 @@ const MetodoPago = Type.Union([
 // Se registra contra una membresía (id_membresia) o contra un socio (id_socio).
 // Hay que mandar exactamente uno de los dos: esa regla se valida en la ruta.
 // Con id_socio se usa la membresía activa del socio.
-export const PagoCreateSchema = Type.Object({
-  id_membresia: Type.Optional(
-    Type.Integer({
-      description: "ID de la membresía a la que se aplica el pago.",
+export const PagoCreateSchema = Type.Object(
+  {
+    id_membresia: Type.Optional(
+      Type.Integer({
+        description: "ID de la membresía a la que se aplica el pago.",
+      }),
+    ),
+    id_socio: Type.Optional(
+      Type.Integer({
+        description:
+          "ID del socio. Se aplica a su membresía activa (debe tener una).",
+      }),
+    ),
+    monto_pagado: Type.Number({
+      exclusiveMinimum: 0,
     }),
-  ),
-  id_socio: Type.Optional(
-    Type.Integer({
-      description:
-        "ID del socio. Se aplica a su membresía activa (debe tener una).",
-    }),
-  ),
-  monto_pagado: Type.Number({
-    exclusiveMinimum: 0,
-  }),
-  fecha_pago: Type.Optional(Type.String({ format: "date" })),
-  metodo: Type.Optional(MetodoPago),
-  comentarios: Type.Optional(Type.String()),
-});
+    fecha_pago: Type.Optional(Type.String({ format: "date" })),
+    metodo: Type.Optional(MetodoPago),
+    comentarios: Type.Optional(Type.String()),
+  },
+  {
+    // Sin fecha_pago a propósito: si no se manda, la base usa la fecha de hoy.
+    // (Swagger autocompleta las fechas con el día en UTC, que de noche en
+    // Uruguay ya es "mañana" y la base rechaza fechas futuras.)
+    examples: [
+      {
+        id_socio: 10,
+        monto_pagado: 1800,
+        metodo: "efectivo",
+        comentarios: "Pago de la cuota mensual",
+      },
+      {
+        id_membresia: 4,
+        monto_pagado: 900,
+        metodo: "transferencia",
+      },
+    ],
+  },
+);
 
 // Query de GET /pagos: paginación + filtros.
 export const PagoQuerySchema = Type.Object({
