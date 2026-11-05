@@ -1,3 +1,31 @@
-<ion-content class="ion-no-padding">
-  <app-novedades />
+<ion-content>
+  <section class="hero">
+    <div class="hero__cols">
+      <div>
+        <span class="hero__chip">
+          <span aria-hidden="true"></span>
+          Gestión deportiva integral
+        </span>
+
+        <h1 class="hero__titulo">
+          Tu gimnasio,<br />
+          <span class="hero__resalte">en orden</span>
+        </h1>
+
+        <p class="hero__bajada">
+          Socios, membresías y pagos en un solo lugar. Y cada persona entra a ver la rutina que su
+          entrenador le asignó, el día que le toca.
+        </p>
+
+      </div>
+      <img class="hero_marca" src="marca/cenova-icono.svg" alt="" />
+    </div>
+  </section>
+
+  <h2>Últimas novedades</h2>
+  <app-novedades-lista [novedades]="ultimas()" />
+
+  <ion-button class="ver-todas" fill="outline" shape="round" routerLink="/novedades">
+    Ver todas las novedades
+  </ion-button>
 </ion-content>

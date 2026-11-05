@@ -1,7 +1,6 @@
 <div class="novedades">
   @for (n of novedades(); track n.id_novedad; let i = $index) {
     <ion-card button [routerLink]="['/novedades', n.id_novedad]" class="novedad">
-      <!-- Sin imagen la cabecera queda igual de viva: el tono rota por posicion. -->
       <div class="novedad__media tono-{{ i % 3 }}">
         @if (n.imagen_url) {
           <!-- alt vacio: la imagen es decorativa, el titulo ya nombra el link. -->

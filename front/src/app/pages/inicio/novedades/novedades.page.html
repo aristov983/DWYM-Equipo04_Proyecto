@@ -9,25 +9,6 @@
       No pudimos cargar las novedades. Probá de nuevo en un rato.
     </p>
   } @else {
-    <div class="novedades">
-      @for (n of novedadResource.value(); track n.id_novedad) {
-        <ion-card button [routerLink]="['/novedades', n.id_novedad]">
-          <!-- alt vacio: la imagen es decorativa, el titulo ya nombra el link. -->
-          @if (n.imagen_url) {
-            <img class="novedad__imagen" [src]="n.imagen_url" alt="" />
-          }
-          <ion-card-header>
-            <ion-card-subtitle>{{ n.fecha_publicacion | date: 'longDate' }}</ion-card-subtitle>
-            <ion-card-title>{{ n.titulo }}</ion-card-title>
-          </ion-card-header>
-
-          <ion-card-content>
-            <p class="novedad__texto">{{ n.contenido }}</p>
-          </ion-card-content>
-        </ion-card>
-      } @empty {
-        <p class="ayuda">Todavía no hay novedades publicadas.</p>
-      }
-    </div>
+    <app-novedades-lista [novedades]="novedadResource.value()" />
   }
 </ion-content>

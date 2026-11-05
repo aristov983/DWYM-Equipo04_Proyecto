@@ -12,20 +12,12 @@ import {
   ViewWillEnter,
 } from '@ionic/angular';
 import { NovedadService } from '../../../services/novedad.service';
+import { NovedadesLista } from '../../../components/novedades/novedades.lista';
 
 @Component({
   imports: [
-    DatePipe,
-    // RouterLink aporta el input; IonRouterLink le suma la navegacion de Ionic
-    // sobre elementos que no son <a>, como ion-card.
-    RouterLink,
-    IonRouterLink,
+    NovedadesLista,
     IonContent,
-    IonCard,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardSubtitle,
-    IonCardContent,
   ],
   selector: 'app-novedades',
   styleUrl: './novedades.page.css',

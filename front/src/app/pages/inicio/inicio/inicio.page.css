@@ -1,0 +1,154 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+
+  margin-bottom: 2.5rem;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(760px 420px at 4% 0%, rgb(43 221 200 / 20%), transparent 62%),
+    radial-gradient(620px 420px at 88% 110%, rgb(34 211 238 / 16%), transparent 58%),
+    linear-gradient(126deg, #0b1f3b 0%, #11294b 52%, #0a1733 100%);
+  color: #fff;
+}
+
+.hero__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+/* En celular el mock va debajo del texto */
+@media (max-width: 767px) {
+  .hero__cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 1.5rem;
+  padding: 7px 14px;
+
+  border: 1px solid rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 6%);
+  border-radius: 999px;
+
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c6d6e8;
+}
+
+.hero__titulo {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #fff;
+  font-weight: 600;
+}
+
+.hero__resalte {
+  background: linear-gradient(96deg, #5bf0d2 0%, #22d3ee 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero__bajada {
+  max-width: 46ch;
+  margin: 0 0 2rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
+  line-height: 1.65;
+  color: #b9cadd;
+}
+
+
+.hero_marca {
+  width: 400px;
+  height: 400px;
+}
+/* ===== MOCK DE LA APP ===== */
+
+.mock {
+  padding: 1.375rem;
+  background: rgb(255 255 255 / 7%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 22px;
+}
+
+.mock__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.125rem;
+}
+
+.mock__titulo {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.mock__dia {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--ion-color-secondary);
+  color: var(--ion-color-secondary-contrast);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.mock__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 0.625rem;
+  padding: 0.875rem 1rem;
+
+  background: rgb(255 255 255 / 7%);
+  border-radius: 13px;
+}
+
+.mock__ejercicio {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.mock__detalle {
+  font-size: 0.78rem;
+  color: #93aac6;
+}
+
+.mock__series {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ion-color-secondary);
+}
+
+.mock__plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 1.125rem;
+  padding: 0.8125rem 1rem;
+
+  background: rgb(43 221 200 / 12%);
+  border: 1px solid rgb(43 221 200 / 25%);
+  border-radius: 13px;
+
+  font-size: 0.84rem;
+  color: #c6f6ec;
+}
+
+.mock__vence {
+  font-weight: 600;
+  color: #5bf0d2;
+}
