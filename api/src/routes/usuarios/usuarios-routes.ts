@@ -41,7 +41,9 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
       onRequest: [fastify.authenticate, fastify.checkAdmin],
     },
     async (request, reply) => {
-      const filtros = request.query;
+      const filtros = request.query as Parameters<
+        typeof usuarioRepository.getAll
+      >[0];
 
       // Las fechas ISO (YYYY-MM-DD) se pueden comparar como texto.
       if (
@@ -260,7 +262,7 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
         throw fastify.httpErrors.notFound("Entrenador no encontrado");
       }
 
-      return reply.status(200).send({...usuario, rol: "entrenador"});
+      return reply.status(200).send({ ...usuario, rol: "entrenador" });
     },
   );
 
