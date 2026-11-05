@@ -18,6 +18,9 @@ export type AppOptions = {
 // no solo como opciones del plugin `app`).
 const options: AppOptions = {
   ajv: {
+    customOptions: {
+      strict: false, // Previene el crash de AJV en el build de producción
+    },
     // Ver src/schemas/validators/fecha-nacimiento.ts (issue #33): registra
     // el formato "fecha-nacimiento" para que TypeBox pueda validarlo en el
     // schema en vez de dejarselo a la restriccion CHECK de la base.
