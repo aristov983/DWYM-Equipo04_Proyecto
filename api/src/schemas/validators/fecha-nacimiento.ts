@@ -1,14 +1,20 @@
 // Issue #33: Validacion de fecha de nacimiento.
 
+// HOTFIX (05/11/2026) PARA DEPLOY EN RENDER.
+import fp from "fastify-plugin";
+
+export default fp(async function (fastify, opts) {}, {
+  name: "ajv-custom-formats",
+});
+
 export const FECHA_NACIMIENTO_FORMAT = "fecha-nacimiento";
 
 const EDAD_MAXIMA_ANIOS = 120;
 const EDAD_MINIMA_ANIOS = 6;
 
 export function esFechaNacimientoValida(fechaNacimiento: string): boolean {
-  
-    //Esto es lo que hace format:"date" internamente, pero hay que ponerlo de nuevo si creamos un formato nuevo.
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaNacimiento)) {
+  //Esto es lo que hace format:"date" internamente, pero hay que ponerlo de nuevo si creamos un formato nuevo.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaNacimiento)) {
     return false;
   }
 
@@ -32,14 +38,10 @@ export function esFechaNacimientoValida(fechaNacimiento: string): boolean {
   }
 
   const fechaMinima = new Date(hoy);
-  fechaMinima.setUTCFullYear(
-    hoy.getUTCFullYear() - EDAD_MINIMA_ANIOS,
-  );
+  fechaMinima.setUTCFullYear(hoy.getUTCFullYear() - EDAD_MINIMA_ANIOS);
 
   const fechaMaxima = new Date(hoy);
-  fechaMaxima.setUTCFullYear(
-    hoy.getUTCFullYear() - EDAD_MAXIMA_ANIOS,
-  );
+  fechaMaxima.setUTCFullYear(hoy.getUTCFullYear() - EDAD_MAXIMA_ANIOS);
 
   if (fecha > fechaMinima || fecha < fechaMaxima) {
     return false;
