@@ -1,0 +1,159 @@
+<ion-content>
+  <div class="page-container">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin/pagos">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
+
+    <div class="encabezado">
+      <h2>Administrar pagos</h2>
+
+      <ion-button shape="round" routerLink="/admin/pagos/registrar">Registrar pago</ion-button>
+    </div>
+
+    @if (pagosResource.isLoading()) {
+      <ion-progress-bar type="indeterminate"></ion-progress-bar>
+    }
+
+    <!-- FILTROS -->
+    <ion-accordion-group [value]="'filtros'">
+      <ion-accordion value="filtros">
+        <ion-item slot="header">
+          <ion-label>Filtros</ion-label>
+        </ion-item>
+
+        <div slot="content" class="filtros">
+          <ion-select
+            label="Socio"
+            labelPlacement="stacked"
+            fill="outline"
+            interface="popover"
+            [value]="idSocio() || 'todos'"
+            (ionChange)="cambiarSocio(valorDe($event))"
+          >
+            <ion-select-option value="todos">Todos</ion-select-option>
+            @for (s of sociosResource.value(); track s.id_socio) {
+              <ion-select-option [value]="s.id_socio.toString()">
+                {{ s.apellido }}, {{ s.nombre }}
+              </ion-select-option>
+            }
+          </ion-select>
+
+          <ion-input
+            label="N.º de membresía"
+            labelPlacement="stacked"
+            fill="outline"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            placeholder="Todas"
+            [debounce]="400"
+            [value]="idMembresia()"
+            (ionInput)="cambiar(idMembresia, valorDe($event))"
+          ></ion-input>
+
+          <ion-input
+            label="Desde"
+            labelPlacement="stacked"
+            fill="outline"
+            type="date"
+            [value]="fechaDesde()"
+            (ionInput)="cambiar(fechaDesde, valorDe($event))"
+          ></ion-input>
+
+          <ion-input
+            label="Hasta"
+            labelPlacement="stacked"
+            fill="outline"
+            type="date"
+            [value]="fechaHasta()"
+            (ionInput)="cambiar(fechaHasta, valorDe($event))"
+          ></ion-input>
+
+          <div class="filtros-acciones">
+            <ion-button fill="clear" (click)="limpiarFiltros()">Limpiar filtros</ion-button>
+          </div>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+
+    <!-- RESUMEN DE LO FILTRADO -->
+    <p class="resumen">
+      Pagos encontrados: <strong>{{ total() }}</strong> · Total:
+      <strong>$ {{ montoTotal() | number: '1.2-2' }}</strong>
+    </p>
+
+    @if (!rangoValido()) {
+      <p class="error-api">Revisá las fechas: "desde" no puede ser posterior a "hasta".</p>
+    } @else if (!idMembresiaValido()) {
+      <p class="error-api">El número de membresía tiene que ser un entero mayor a 0.</p>
+    } @else {
+      @if (pagosResource.error()) {
+        <p class="error-api">No se pudo cargar el listado de pagos.</p>
+        <ion-button fill="outline" (click)="pagosResource.reload()">Reintentar</ion-button>
+      }
+
+      <!-- LISTADO -->
+      <ion-list [inset]="true">
+        @for (p of pagos(); track p.id_pago) {
+          <!-- La fila lleva al detalle del socio -->
+          <ion-item button [detail]="true" [routerLink]="['/admin/socios', p.id_socio]">
+            <ion-label>
+              <h2>{{ p.nombre_socio }} {{ p.apellido_socio }}</h2>
+              <p>{{ p.plan }} · Membresía #{{ p.id_membresia }}</p>
+              <p>{{ p.fecha_pago }} · {{ metodos[p.metodo] }}</p>
+              @if (p.comentarios) {
+                <p class="comentarios">{{ p.comentarios }}</p>
+              }
+            </ion-label>
+
+            <ion-note slot="end" class="monto">$ {{ p.monto_pagado | number: '1.2-2' }}</ion-note>
+          </ion-item>
+        } @empty {
+          @if (!pagosResource.isLoading()) {
+            <ion-item>
+              <ion-label>No hay pagos con esos filtros.</ion-label>
+            </ion-item>
+          }
+        }
+      </ion-list>
+
+      <!-- PAGINADOR -->
+      <div class="paginador">
+        <ion-button
+          fill="outline"
+          size="small"
+          aria-label="Página anterior"
+          [disabled]="page() <= 1"
+          (click)="paginaAnterior()"
+        >
+          <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+        </ion-button>
+
+        <span>Página {{ page() }} de {{ lastPage() }}</span>
+
+        <ion-button
+          fill="outline"
+          size="small"
+          aria-label="Página siguiente"
+          [disabled]="page() >= lastPage()"
+          (click)="paginaSiguiente()"
+        >
+          <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+        </ion-button>
+
+        <ion-select
+          label="Por página"
+          interface="popover"
+          [value]="limit()"
+          (ionChange)="cambiarLimite(valorDe($event))"
+        >
+          <ion-select-option [value]="5">5</ion-select-option>
+          <ion-select-option [value]="10">10</ion-select-option>
+          <ion-select-option [value]="20">20</ion-select-option>
+          <ion-select-option [value]="50">50</ion-select-option>
+        </ion-select>
+      </div>
+    }
+  </div>
+</ion-content>

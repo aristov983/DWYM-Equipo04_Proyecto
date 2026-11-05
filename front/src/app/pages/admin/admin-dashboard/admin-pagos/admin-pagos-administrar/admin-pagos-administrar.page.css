@@ -1,0 +1,53 @@
+ion-accordion-group {
+  margin-bottom: 12px;
+}
+
+/* Cuadrícula de filtros: se adapta al ancho disponible */
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.filtros-acciones {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+}
+
+.resumen {
+  margin: 8px 0;
+  color: var(--color-muted);
+}
+
+ion-list {
+  margin-inline: 0;
+}
+
+ion-item h2 {
+  font-weight: 600;
+}
+
+.monto {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.comentarios {
+  font-style: italic;
+}
+
+.paginador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.paginador ion-select {
+  max-width: 10rem;
+}
