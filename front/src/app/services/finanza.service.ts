@@ -1,9 +1,9 @@
 import { inject, Service } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Plan, PlanCreate } from '../models/plan';
-import { Pago, PagoCreate, MiEstadoCuenta } from '../models/pago';
+import { Pago, PagoCreate, PagoFiltros, PagoListado, MiEstadoCuenta } from '../models/pago';
 
 @Service()
 export class FinanzaService {
@@ -33,6 +33,17 @@ export class FinanzaService {
 
   public async registrarPago(pago: PagoCreate) {
     return firstValueFrom(this.#httpClient.post<Pago>(`${this.#baseUrl}/pagos`, pago));
+  }
+
+  //pagos paginados y filtrados (GET /finanzas/pagos?page=1&limit=10&id_socio=3&fecha_desde=...)
+  public async getPagos(filtros: PagoFiltros = {}) {
+    let params = new HttpParams();
+    for (const [clave, valor] of Object.entries(filtros)) {
+      if (valor !== undefined && valor !== null && valor !== '') {
+        params = params.set(clave, String(valor));
+      }
+    }
+    return firstValueFrom(this.#httpClient.get<PagoListado>(`${this.#baseUrl}/pagos`, { params }));
   }
 
   public async getMiEstadoDeCuenta() {

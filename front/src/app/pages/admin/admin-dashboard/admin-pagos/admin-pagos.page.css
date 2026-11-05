@@ -1,0 +1,34 @@
+ion-col {
+  display: flex;
+}
+
+ion-col > ion-card {
+  flex: 1;
+  margin-inline: 0;
+}
+
+/* La baldosa (.icono-tile) es global; aca solo lo que necesita la tarjeta. */
+ion-card {
+  position: relative;
+}
+
+ion-card-header {
+  padding-right: 72px;
+}
+
+.cifra {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.detalle,
+.descripcion {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.card-btn {
+  margin: 0;
+}
