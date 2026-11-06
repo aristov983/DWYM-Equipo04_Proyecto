@@ -16,7 +16,6 @@
           Socios, membresías y pagos en un solo lugar. Y cada persona entra a ver la rutina que su
           entrenador le asignó, el día que le toca.
         </p>
-
       </div>
       <img class="hero_marca" src="marca/cenova-icono.svg" alt="" />
     </div>
@@ -28,4 +27,49 @@
   <ion-button class="ver-todas" fill="outline" shape="round" routerLink="/novedades">
     Ver todas las novedades
   </ion-button>
+
+  <section class="ubicacion">
+    <iframe
+      class="ubicacion__mapa"
+      title="Mapa con la ubicación del gimnasio"
+      [src]="mapaUrl"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+
+    <div class="ubicacion__info">
+      <div class="ubicacion__bloque">
+        <h2 class="ubicacion__titulo">Encontranos en</h2>
+        <p class="ubicacion__direccion">{{ direccion }}</p>
+      </div>
+
+      <div class="ubicacion__bloque">
+        <h2 class="ubicacion__titulo">Seguinos en Instagram</h2>
+        <a
+          class="ubicacion__instagram"
+          href="https://www.instagram.com/cenova.gimnasio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir el Instagram de Cenova (@cenova.gimnasio)"
+        >
+          <svg
+            class="ubicacion__instagram-icono"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+          </svg>
+          <span>&#64;cenova.gimnasio</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </ion-content>
