@@ -2,7 +2,7 @@ import * as path from "node:path";
 import AutoLoad, { type AutoloadPluginOptions } from "@fastify/autoload";
 import { type FastifyPluginAsync, type FastifyServerOptions } from "fastify";
 import { fileURLToPath } from "node:url";
-import { registrarFormatoFechaNacimiento } from "./schemas/validators/fecha-nacimiento.js";
+import { registrarFormatoFechaNacimiento } from "./schemas/validators/fecha-nacimiento.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

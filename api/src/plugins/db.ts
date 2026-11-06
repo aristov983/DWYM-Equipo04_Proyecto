@@ -1,10 +1,14 @@
 import { Pool, type PoolConfig } from "pg";
 
-const pgConfig: PoolConfig = process.env.DATABASE_URL
+const url = process.env.DATABASE_URL;
+
+//postgres local no habla ssl pero supabase lo exige asi q queda condicional
+const esLocal = !!url && /localhost|127\.0\.0\.1/.test(url);
+
+const pgConfig: PoolConfig = url
   ? {
-      connectionString: process.env.DATABASE_URL,
-      // supabase exije TSL
-      ssl: { rejectUnauthorized: false },
+      connectionString: url,
+      ...(esLocal ? {} : { ssl: { rejectUnauthorized: false } }),
     }
   : {};
 
