@@ -9,11 +9,13 @@ import {
   submit,
 } from '@angular/forms/signals';
 import { AuthService } from '../../../services/auth.service';
-import { IonContent } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon, IonInput, IonNote, IonText } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 
 @Component({
-  imports: [FormField, IonContent, RouterLink],
+  imports: [FormField, IonContent, RouterLink, IonNote, IonButton, IonText, IonInput, IonIcon],
   selector: 'app-recuperar-password',
   styleUrl: './recuperar-password.page.css',
   templateUrl: './recuperar-password.page.html',
@@ -48,5 +50,9 @@ export class RecuperarPasswordPage {
         );
       }
     });
+  }
+
+  constructor(){
+    addIcons({ chevronBack })
   }
 }

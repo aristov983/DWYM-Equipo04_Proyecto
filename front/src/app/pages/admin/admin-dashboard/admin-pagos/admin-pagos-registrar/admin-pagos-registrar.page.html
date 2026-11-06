@@ -1,4 +1,9 @@
-<ion-content>
+<ion-content class="ion-padding">
+  <ion-button class="volver" fill="clear" size="small" routerLink="/admin/pagos">
+    <ion-icon slot="start" name="chevron-back"></ion-icon>
+    Volver
+  </ion-button>
+
   <h2>Registrar pago</h2>
 
   @if (error(); as mensaje) {
@@ -59,6 +64,4 @@
 
     <button class="btn-primary" type="submit">Registrar pago</button>
   </form>
-
-  <p><a routerLink="/admin/pagos">Volver a pagos</a></p>
 </ion-content>

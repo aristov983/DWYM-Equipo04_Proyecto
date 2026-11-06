@@ -3,16 +3,19 @@ import { FormField, minLength, required, form, validate, submit } from '@angular
 import { AuthService } from '../../../services/auth.service';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { IonContent } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon, IonInput, IonInputPasswordToggle, IonNote, IonText } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [FormField, IonContent],
+  imports: [FormField, IonContent, IonText, IonInputPasswordToggle, IonInput, IonNote, IonButton, IonIcon, RouterLink],
   selector: 'app-cambiar-password',
   styleUrl: './cambiar-password.page.css',
   templateUrl: './cambiar-password.page.html',
 })
 export class CambiarPasswordPage {
-  readonly #authService = inject(AuthService);
+  readonly authService = inject(AuthService);
   readonly #router = inject(Router);
 
   protected readonly error = signal<string | null>(null);
@@ -58,8 +61,8 @@ export class CambiarPasswordPage {
     submit(this.passwordForm, async (f) => {
       const { password_actual, password_nueva } = f().value();
       try {
-        await this.#authService.cambiarPassword({ password_actual, password_nueva });
-        await this.#router.navigateByUrl(this.#authService.homeUrl());
+        await this.authService.cambiarPassword({ password_actual, password_nueva });
+        await this.#router.navigateByUrl(this.authService.homeUrl());
       } catch (e) {
         this.error.set(this.#mensajeDeError(e));
       }
@@ -73,5 +76,9 @@ export class CambiarPasswordPage {
       return e.error?.message ?? 'Ocurrió un error inesperado.';
     }
     return 'Ocurrió un error inesperado.';
+  }
+
+  constructor() {
+    addIcons({ chevronBack })
   }
 }

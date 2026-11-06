@@ -2,11 +2,13 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { FormField, form, min, required, submit } from '@angular/forms/signals';
-import { IonContent } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon } from '@ionic/angular';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { FinanzaService } from '../../../../../services/finanza.service';
 import { MetodoPago } from '../../../../../models/pago';
 import { SocioEstado } from '../../../../../models/socio';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 
 type PagoFormValue = {
   id_membresia: string;
@@ -17,7 +19,7 @@ type PagoFormValue = {
 };
 
 @Component({
-  imports: [FormField, RouterLink, IonContent],
+  imports: [FormField, RouterLink, IonContent, IonButton, IonIcon],
   selector: 'app-admin-pagos-registrar',
   styleUrl: './admin-pagos-registrar.page.css',
   templateUrl: './admin-pagos-registrar.page.html',
@@ -90,5 +92,9 @@ export class AdminPagosRegistrarPage {
 
   public ionViewWillEnter(): void {
     this.sociosResource.reload();
+  }
+
+  constructor(){
+    addIcons({ chevronBack})
   }
 }

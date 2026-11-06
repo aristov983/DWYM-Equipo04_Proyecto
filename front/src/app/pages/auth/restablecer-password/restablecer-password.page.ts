@@ -1,16 +1,18 @@
 import { Component, inject, signal, input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormField, form, required, minLength, validate, submit } from '@angular/forms/signals';
 import { AuthService } from '../../../services/auth.service';
-import { IonContent } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon, IonInput, IonInputPasswordToggle, IonNote } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 
 
 @Component({
   selector: 'app-restablecer-password',
   templateUrl: './restablecer-password.page.html',
   styleUrls: ['./restablecer-password.page.css'],
-  imports: [FormField, IonContent],
+  imports: [FormField, IonContent, IonInput, IonInputPasswordToggle, IonNote, RouterLink, IonIcon, IonButton],
 })
 export class RestablecerPasswordPage {
   // Viene de ?token=... gracias a withComponentInputBinding().
