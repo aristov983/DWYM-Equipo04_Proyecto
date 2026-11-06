@@ -66,3 +66,14 @@ export type MisDatos = {
   email: string;
   telefono: string | null;
 };
+
+export type SocioDelEntrenador = {
+  id_usuario: number;
+  nombre: string;
+  apellido: string;
+  email: string;
+  id_asignacion: number | null;
+  id_rutina: number | null;
+  rutina: string | null;
+  fecha_asignacion: string | null;
+};

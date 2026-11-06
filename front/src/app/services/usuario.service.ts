@@ -2,7 +2,7 @@ import { inject, Service } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { UsuarioListado, UsuarioFiltros, RolUsuario } from '../models/usuario';
+import { UsuarioListado, UsuarioFiltros, RolUsuario, SocioDelEntrenador } from '../models/usuario';
 import { Socio, SocioCreate, SocioPatch, SocioEstado, SocioBaja } from '../models/socio';
 import { Entrenador, EntrenadorCreate } from '../models/entrenador';
 import { MisDatos } from '../models/usuario';
@@ -85,5 +85,13 @@ export class UsuarioService {
 
   public async borrarMiCuenta() {
     return firstValueFrom(this.#httpClient.delete(`${this.#baseUrl}/mis-datos`));
+  }
+
+    public async getSociosDelEntrenador(soloMios = false) {
+    return firstValueFrom(
+      this.#httpClient.get<SocioDelEntrenador[]>(`${this.#baseUrl}/entrenador/socios`, {
+        params: { solo_mios: soloMios },
+      }),
+    );
   }
 }

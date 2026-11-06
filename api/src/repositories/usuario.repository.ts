@@ -1,5 +1,9 @@
 import { BadCredentials, WrongCurrentPassword } from "../errors/authErrors.ts";
-import { NotFound, UltimoAdmin, TokenInvalido } from "../errors/usuariosErrors.ts";
+import {
+  NotFound,
+  UltimoAdmin,
+  TokenInvalido,
+} from "../errors/usuariosErrors.ts";
 import { myPool } from "../plugins/db.ts";
 import type {
   PatchSocioBody,
@@ -18,6 +22,7 @@ import type {
   UsuarioQuery,
   MisDatos,
   EntrenadorPatchBody,
+  SocioDelEntrenador,
 } from "../schemas/usuario-schemas.ts";
 import crypto from "node:crypto";
 
@@ -669,6 +674,39 @@ export class UsuarioRepository {
     } finally {
       client.release();
     }
+  }
+
+  //socios con una rutina de un entrenador
+  async getSociosParaEntrenador(
+    idEntrenador: number,
+    soloMios: boolean,
+  ): Promise<SocioDelEntrenador[]> {
+    const consulta = `
+      SELECT
+        u.id_usuario,
+        u.nombre,
+        u.apellido,
+        u.email,
+        ra.id_asignacion,
+        r.id_rutina,
+        r.nombre                              AS rutina,
+        TO_CHAR(ra.fecha_asignacion, 'YYYY-MM-DD') AS fecha_asignacion
+      FROM public.usuarios u
+      LEFT JOIN public.rutinas_asignadas ra
+        ON  ra.id_socio      = u.id_usuario
+        AND ra.id_entrenador = $1
+        AND ra.activa
+      LEFT JOIN public.rutinas r
+        ON r.id_rutina = ra.id_rutina
+      WHERE u.rol = 'socio'
+        AND u.estado = 'activo'
+        AND ($2 = FALSE OR ra.id_asignacion IS NOT NULL)
+      ORDER BY lower(u.apellido), lower(u.nombre);
+    `;
+
+    const res = await myPool.query(consulta, [idEntrenador, soloMios]);
+
+    return res.rows;
   }
 }
 

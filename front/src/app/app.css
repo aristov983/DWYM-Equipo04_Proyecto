@@ -17,8 +17,8 @@
 /* El isotipo es un SVG con su propio degrade: no lleva fondo ni color.
    Es blanco, por eso el toolbar va oscuro. */
 .app-brand-icon {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
 }
 
@@ -43,11 +43,18 @@ ion-tab-bar {
   padding: 8px 12px;
 
   /* Si quieres despegar toda la barra de los bordes de la pantalla */
-  margin: 10px 16px;
   border-radius: 16px;
 
   /* Respetar la zona segura en dispositivos móviles (notch / barra de gestos) */
   padding-bottom: calc(8px + var(--ion-safe-area-bottom, 0px));
 }
 
-/*  ============= Donde mostramos la info del usuario si esta autenticado en el header ==========*/
+ion-header ion-toolbar ion-buttons[slot='end'] {
+  margin-inline-end: 1.25rem;
+}
+
+/* Me daba toc que las letras estuvieran tan cerca del borde */
+ion-header ion-toolbar .btn-login {
+  --padding-start: 1.5rem;
+  --padding-end: 1.5rem;
+}

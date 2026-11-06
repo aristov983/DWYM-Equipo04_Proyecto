@@ -17,6 +17,7 @@ import {
   UsuarioQuerySchema,
   MisDatosSchema,
   EntrenadorPatchSchema,
+  SocioDelEntrenadorSchema,
 } from "../../schemas/usuario-schemas.ts";
 import { usuarioRepository } from "../../repositories/usuario.repository.ts";
 
@@ -358,6 +359,37 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
     async (request, reply) => {
       await usuarioRepository.anonimizarUsuario(request.user.id_usuario);
       return reply.status(204).send(null);
+    },
+  );
+
+  //SOCIOS PARA EL PANEL DEL ENTRENADOR
+  fastify.get(
+    "/entrenador/socios",
+    {
+      schema: {
+        summary: "Socios visibles para el entrenador",
+        description:
+          "Devuelve los socios activos del gimnasio con la rutina que les asigno el entrenador autenticado. Con solo_mios=true se limita a los que ya tienen una asignacion suya activa.",
+        tags: ["Usuarios"],
+        querystring: Type.Object({
+          solo_mios: Type.Optional(Type.Boolean({ default: false })),
+        }),
+        response: {
+          200: Type.Array(SocioDelEntrenadorSchema),
+        },
+        security: [{ bearerAuth: [] }],
+      },
+
+      onRequest: [fastify.authenticate, fastify.isTrainerOrAdmin],
+    },
+
+    async (request, reply) => {
+      const socios = await usuarioRepository.getSociosParaEntrenador(
+        request.user.id_usuario,
+        request.query.solo_mios ?? false,
+      );
+
+      return reply.status(200).send(socios);
     },
   );
 };

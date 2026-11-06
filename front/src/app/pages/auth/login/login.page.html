@@ -1,24 +1,36 @@
-<ion-content class="ion-padding">
-  <div class="login-wrap">
-    <ion-card>
-      <ion-card-header>
-        <ion-card-title>Iniciar sesión</ion-card-title>
-        <ion-card-subtitle class="bajada">Ingresá a tu cuenta para continuar</ion-card-subtitle>
-      </ion-card-header>
+<ion-content class="ion-no-padding" [scrollY]="false">
+  <div class="login-fondo">
+    <div class="login">
+      <!-- Columna izquierda: el formulario -->
+      <section class="login__form">
+        <div class="login__caja">
+          <h1 class="login__titulo">Bienvenido,</h1>
+          <p class="login__bajada">Ingresá a tu cuenta para continuar</p>
 
-      <ion-card-content>
-        @if (error(); as mensaje) {
-          <ion-text color="danger">
-            <p role="alert">{{ mensaje }}</p>
-          </ion-text>
-        }
+          @if (error(); as mensaje) {
+            <ion-text color="danger">
+              <p class="login__error" role="alert">{{ mensaje }}</p>
+            </ion-text>
+          }
 
-        <app-login-form (loginSubmit)="onLogin($event)" />
+          <app-login-form (loginSubmit)="onLogin($event)" />
 
-        <ion-button fill="clear" size="small" expand="block" routerLink="/recuperar-password">
-          ¿Olvidaste tu contraseña?
-        </ion-button>
-      </ion-card-content>
-    </ion-card>
+          <ion-button fill="clear" size="small" routerLink="/recuperar-password">
+            ¿Olvidaste tu contraseña?
+          </ion-button>
+        </div>
+      </section>
+
+      <!-- Columna derecha: el banner -->
+      <aside class="login__banner" aria-hidden="true">
+        <div class="login__banner-contenido">
+          <img class="login__logo" src="/marca/cenova-isotipo.png" alt="CENOVA" />
+
+          <p class="login__kicker">Gestión deportiva integral</p>
+          <h2 class="login__claim">Tu gimnasio,<br />en un solo lugar</h2>
+          <p class="login__texto">Rutinas personalizadas, pagos al día y novedades del club.</p>
+        </div>
+      </aside>
+    </div>
   </div>
 </ion-content>

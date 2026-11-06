@@ -1,0 +1,149 @@
+.marca-hero {
+  padding: 4.5rem 2rem;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(100% 80% at 50% 0%, rgba(59, 201, 168, 0.25), transparent 65%),
+    linear-gradient(160deg, #0b1f3b 0%, #16447e 100%);
+}
+
+.marca-hero__logo {
+  height: 72px;
+  margin-bottom: 1.5rem;
+}
+
+.marca-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  letter-spacing: 2px;
+  font-family: Archivo;
+  font-stretch: 115%;
+
+}
+
+.marca-hero p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.seccion {
+  padding: 3.5rem 2rem;
+}
+
+.seccion--gris {
+  background: #f4f6f9;
+}
+
+.texto {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.texto h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.texto p {
+  margin: 0 0 1rem;
+  line-height: 1.75;
+  color: #3d4756;
+}
+
+/* --- El símbolo --- */
+.simbolo {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 3rem;
+  align-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.simbolo__imagen img {
+  width: 100%;
+  border-radius: 24px;
+}
+
+.simbolo__texto h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.6rem;
+}
+
+.letras {
+  margin: 0 0 1.5rem;
+}
+
+.letra {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1px solid #dde3ec;
+}
+
+.letra dt {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ion-color-primary, #16447e);
+}
+
+.letra dd {
+  margin: 0;
+  line-height: 1.65;
+  color: #3d4756;
+}
+
+.nota {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid #dde3ec;
+  font-style: italic;
+  color: #6b7482;
+}
+
+/* --- Paleta --- */
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.muestra {
+  padding: 5rem 0.9rem 0.9rem;
+  border-radius: 14px;
+  background: var(--c);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.muestra span {
+  display: block;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.muestra--clara {
+  color: #3d4756;
+  border: 1px solid #dde3ec;
+}
+
+@media (max-width: 860px) {
+  .simbolo {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .paleta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .seccion {
+    padding: 2.5rem 1.25rem;
+  }
+}

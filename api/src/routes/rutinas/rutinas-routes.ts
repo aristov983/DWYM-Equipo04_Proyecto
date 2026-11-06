@@ -2,12 +2,16 @@ import {
   Type,
   type FastifyPluginAsyncTypebox,
 } from "@fastify/type-provider-typebox";
-
 import {
   RutinaCreateSchema,
   EjercicioDelDiaSchema,
+  RutinaResumenSchema,
+  RutinaDetalleSchema,
+  AsignarRutinaSchema,
+  AsignacionSchema,
 } from "../../schemas/rutina-schemas.ts";
 import { rutinaRepository } from "../../repositories/rutina.repository.ts";
+import { RutinaNotFound } from "../../errors/rutinaErrors.ts";
 
 const rutinasRoutes: FastifyPluginAsyncTypebox = async (
   fastify,
@@ -49,6 +53,66 @@ const rutinasRoutes: FastifyPluginAsyncTypebox = async (
     },
   );
 
+  // LISTAR MIS PLANTILLAS
+  fastify.get(
+    "/",
+    {
+      schema: {
+        summary: "Listar mis plantillas de rutina",
+        description:
+          "Devuelve las plantillas creadas por el entrenador autenticado, con la cantidad de ejercicios, de dias cubiertos y de socios que la tienen asignada.",
+        tags: ["Rutinas"],
+        response: {
+          200: Type.Array(RutinaResumenSchema),
+        },
+        security: [{ bearerAuth: [] }],
+      },
+
+      onRequest: [fastify.authenticate, fastify.isTrainerOrAdmin],
+    },
+
+    async (request, reply) => {
+      const rutinas = await rutinaRepository.listarPorEntrenador(
+        request.user.id_usuario,
+      );
+
+      return reply.status(200).send(rutinas);
+    },
+  );
+
+  // DETALLE DE UNA PLANTILLA
+  fastify.get(
+    "/:id",
+    {
+      schema: {
+        summary: "Detalle de una plantilla de rutina",
+        description:
+          "Devuelve la plantilla con todos sus ejercicios, ordenados por dia y posicion. Solo accede el entrenador que la creo.",
+        tags: ["Rutinas"],
+        params: Type.Object({
+          id: Type.Integer({ minimum: 1 }),
+        }),
+        response: {
+          200: RutinaDetalleSchema,
+        },
+        security: [{ bearerAuth: [] }],
+      },
+
+      onRequest: [fastify.authenticate, fastify.isTrainerOrAdmin],
+    },
+
+    async (request, reply) => {
+      const rutina = await rutinaRepository.obtenerPorId(
+        request.params.id,
+        request.user.id_usuario,
+      );
+
+      if (!rutina) throw new RutinaNotFound();
+
+      return reply.status(200).send(rutina);
+    },
+  );
+
   //CONSULTAR MI RUTINA DEL DIA
   fastify.get(
     "/mis-rutinas",
@@ -77,6 +141,37 @@ const rutinasRoutes: FastifyPluginAsyncTypebox = async (
       );
 
       return reply.status(200).send(ejercicios);
+    },
+  );
+
+  // ASIGNAR UNA PLANTILLA A UN SOCIO
+  fastify.post(
+    "/:id/asignar",
+    {
+      schema: {
+        summary: "Asignar una rutina a un socio",
+        description:
+          "Asigna la plantilla a un socio activo. Desactiva las asignaciones anteriores del socio para que vea una sola rutina vigente.",
+        tags: ["Rutinas"],
+        params: Type.Object({ id: Type.Integer({ minimum: 1 }) }),
+        body: AsignarRutinaSchema,
+        response: { 201: AsignacionSchema },
+        security: [{ bearerAuth: [] }],
+      },
+
+      onRequest: [fastify.authenticate, fastify.isTrainerOrAdmin],
+    },
+
+    async (request, reply) => {
+      const asignacion = await rutinaRepository.asignar(
+        request.params.id,
+        request.user.id_usuario,
+        request.body,
+      );
+
+      if (!asignacion) throw new RutinaNotFound();
+
+      return reply.status(201).send(asignacion);
     },
   );
 };

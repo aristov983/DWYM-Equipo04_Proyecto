@@ -2,8 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
-import { Ejercicio, EjercicioDelDia, RutinaCreate } from '../models/rutina';
-import { UrlCodec } from '@angular/common/upgrade';
+import {
+  Ejercicio,
+  EjercicioDelDia,
+  RutinaCreate,
+  RutinaResumen,
+  RutinaDetalle,
+} from '../models/rutina';
 
 @Service()
 export class RutinaService {
@@ -24,6 +29,15 @@ export class RutinaService {
     );
   }
 
+  //plantillas
+  public async getMisPlantillas() {
+    return firstValueFrom(this.#httpClient.get<RutinaResumen[]>(this.#rutinaUrl));
+  }
+
+  public async getPlantillaPorId(id: number) {
+    return firstValueFrom(this.#httpClient.get<RutinaDetalle>(`${this.#rutinaUrl}/${id}`));
+  }
+
   //en base a EjercicioQuerySchema para buscar ejercicios con filtros
   public async buscarEjercicios(filtros?: {
     q?: string;
@@ -41,6 +55,15 @@ export class RutinaService {
       this.#httpClient.get<Ejercicio[]>(
         query ? `${this.#ejerciciosUrl}?${query}` : this.#ejerciciosUrl,
       ),
+    );
+  }
+
+  public async asignarRutina(idRutina: number, idSocio: number, fechaFin?: string) {
+    return firstValueFrom(
+      this.#httpClient.post(`${this.#rutinaUrl}/${idRutina}/asignar`, {
+        id_socio: idSocio,
+        ...(fechaFin ? { fecha_fin: fechaFin } : {}),
+      }),
     );
   }
 }

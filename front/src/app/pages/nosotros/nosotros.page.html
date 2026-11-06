@@ -1,0 +1,50 @@
+<ion-content class="ion-no-padding">
+
+  <header class="cabecera">
+    <div class="cabecera__caja">
+      <p class="kicker">Equipo 04 · UCU Salto</p>
+      <h1>Quiénes somos</h1>
+      <p class="cabecera__bajada">
+        Somos tres estudiantes de Desarrollo Web y Mobile de la Universidad Católica
+        del Uruguay, campus Salto. CENOVA es nuestro proyecto de curso: una plataforma
+        para que un gimnasio deje de llevar sus socios en planillas sueltas.
+      </p>
+    </div>
+  </header>
+
+  <section class="seccion">
+    <div class="equipo">
+      @for (persona of integrantes; track persona.nombre) {
+        <article class="persona">
+          <img class="persona__foto" [src]="persona.foto" [alt]="persona.nombre" loading="lazy" />
+          <h2 class="persona__nombre">{{ persona.nombre }}</h2>
+          <p class="persona__rol">{{ persona.rol }}</p>
+          <p class="persona__bio">{{ persona.bio }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris">
+    <div class="texto">
+      <h2>El contexto</h2>
+      <p>
+        La mayoría de los gimnasios chicos trabajan con herramientas desconectadas:
+        una planilla para los socios, otra para los pagos, el WhatsApp del entrenador
+        para las rutinas. El resultado es que nadie sabe con certeza quién está al día,
+        y el seguimiento de cada persona se pierde.
+      </p>
+      <p>
+        CENOVA junta las tres áreas en un solo lugar. El administrador gestiona socios,
+        planes y cobranzas. El entrenador arma rutinas y registra métricas. El socio
+        entra y ve su estado de cuenta y el entrenamiento que le toca hoy.
+      </p>
+      <p>
+        El proyecto se desarrolló durante el segundo semestre de 2026 para la materia
+        Desarrollo Web y Mobile, a cargo del docente Jorge Melnik.
+      </p>
+    </div>
+  </section>
+
+  <app-footer />
+</ion-content>

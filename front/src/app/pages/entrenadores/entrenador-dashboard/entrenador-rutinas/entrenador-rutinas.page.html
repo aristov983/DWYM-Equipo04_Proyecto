@@ -1,14 +1,56 @@
-<ion-content>
-<button type="button" routerLink="nueva">Crear nueva rutina</button>
+<ion-content class="ion-padding">
 
-<h2>Rutinas</h2>
-<ul>
-  @for (r of rutinas; track r.id) {
-    <li>
-      {{ r.nombre }}
-      <button type="button" [routerLink]="[r.id]">Detalle</button>
-      <button type="button" routerLink="asignar" [queryParams]="{ rutina: r.id }">Asignar</button>
-    </li>
+  <ion-button class="volver" fill="clear" size="small" routerLink="/entrenador">
+    <ion-icon slot="start" name="chevron-back"></ion-icon>
+    Volver
+  </ion-button>
+
+  <header class="encabezado">
+    <div>
+      <h1>Mis rutinas</h1>
+      <p class="encabezado__bajada">Plantillas que podés asignar a tus socios.</p>
+    </div>
+
+    <ion-button routerLink="nueva" size="small">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Nueva rutina
+    </ion-button>
+  </header>
+
+  @if (rutinas.isLoading()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (rutinas.error()) {
+    <p class="error-api" role="alert">No pudimos cargar tus rutinas.</p>
+  } @else {
+    <ion-list lines="full">
+      @for (r of rutinas.value(); track r.id_rutina) {
+        <ion-item button [detail]="true" [routerLink]="[r.id_rutina]">
+          <div class="icono-tile" slot="start">
+            <ion-icon name="barbell"></ion-icon>
+          </div>
+
+          <ion-label>
+            <h2>{{ r.nombre }}</h2>
+            <p>
+              {{ r.ejercicios }} {{ r.ejercicios === 1 ? 'ejercicio' : 'ejercicios' }}
+              · {{ r.dias }} {{ r.dias === 1 ? 'día' : 'días' }}
+              @if (r.asignaciones > 0) {
+                · {{ r.asignaciones }} asignada{{ r.asignaciones === 1 ? '' : 's' }}
+              }
+            </p>
+          </ion-label>
+
+          <ion-note slot="end">{{ r.fecha_creacion | date: 'dd/MM/yy' }}</ion-note>
+        </ion-item>
+      } @empty {
+        <div class="vacio">
+          <p>Todavía no creaste ninguna rutina.</p>
+          <ion-button routerLink="nueva" fill="outline" size="small">
+            Crear la primera
+          </ion-button>
+        </div>
+      }
+    </ion-list>
   }
-</ul>
+
 </ion-content>

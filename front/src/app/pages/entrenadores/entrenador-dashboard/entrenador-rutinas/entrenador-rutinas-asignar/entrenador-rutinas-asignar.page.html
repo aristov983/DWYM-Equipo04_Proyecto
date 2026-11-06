@@ -1,3 +1,65 @@
-<ion-content>
-<p>entrenador-rutinas-asignar works!</p>
+<ion-content class="ion-padding">
+
+  <ion-button class="volver" fill="clear" size="small" (click)="volver()">
+    <ion-icon slot="start" name="chevron-back"></ion-icon>
+    Volver
+  </ion-button>
+
+  <h1>Asignar rutina</h1>
+
+  <ion-item>
+    <ion-select
+      label="Rutina"
+      labelPlacement="stacked"
+      placeholder="Elegí una plantilla"
+      [value]="rutinaElegida()"
+      (ionChange)="rutinaElegida.set($event.detail.value)"
+    >
+      @for (r of rutinas.value(); track r.id_rutina) {
+        <ion-select-option [value]="r.id_rutina">{{ r.nombre }}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+
+  <ion-searchbar
+    placeholder="Buscar socio"
+    [debounce]="200"
+    (ionInput)="busqueda.set($event.detail.value ?? '')"
+  />
+
+  @if (socios.isLoading()) {
+    <p class="ayuda">Cargando socios…</p>
+  } @else if (socios.error()) {
+    <p class="error-api" role="alert">No pudimos cargar los socios.</p>
+  } @else {
+    <ion-list lines="full">
+      @for (s of sociosFiltrados(); track s.id_usuario) {
+        <ion-item>
+          <ion-icon slot="start" name="person-circle" class="avatar"></ion-icon>
+
+          <ion-label class="ion-text-wrap">
+            <h2>{{ s.nombre }} {{ s.apellido }}</h2>
+            @if (s.rutina) {
+              <p>Tiene asignada: <strong>{{ s.rutina }}</strong></p>
+            } @else {
+              <p class="sin-rutina">Sin rutina asignada</p>
+            }
+          </ion-label>
+
+          <ion-button
+            slot="end"
+            size="small"
+            fill="outline"
+            [disabled]="!rutinaElegida() || guardando()"
+            (click)="asignar(s.id_usuario, s.nombre + ' ' + s.apellido)"
+          >
+            {{ s.id_rutina === rutinaElegida() ? 'Reasignar' : 'Asignar' }}
+          </ion-button>
+        </ion-item>
+      } @empty {
+        <p class="ayuda">No hay socios que coincidan.</p>
+      }
+    </ion-list>
+  }
+
 </ion-content>

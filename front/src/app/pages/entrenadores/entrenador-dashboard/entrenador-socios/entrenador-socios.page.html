@@ -1,8 +1,51 @@
-<ion-content>
-<h2>Mis socios</h2>
-<ul>
-  @for (s of socios; track s.id) {
-    <li>{{ s.nombre }} <button type="button" [routerLink]="[s.id]">Detalle</button></li>
+<ion-content class="ion-padding">
+
+  <header class="encabezado">
+    <div>
+      <h1>Mis socios</h1>
+      <p class="encabezado__bajada">Socios con una rutina tuya activa.</p>
+    </div>
+
+    <ion-button routerLink="../rutinas/asignar" size="small" fill="outline">
+      <ion-icon slot="start" name="barbell"></ion-icon>
+      Asignar
+    </ion-button>
+  </header>
+
+  @if (socios.value().length > 0) {
+    <ion-searchbar
+      placeholder="Buscar socio"
+      [debounce]="200"
+      (ionInput)="busqueda.set($event.detail.value ?? '')"
+    />
   }
-</ul>
+
+  @if (socios.isLoading()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (socios.error()) {
+    <p class="error-api" role="alert">No pudimos cargar tus socios.</p>
+  } @else {
+    <ion-list lines="full">
+      @for (s of filtrados(); track s.id_usuario) {
+        <ion-item button [detail]="true" [routerLink]="[s.id_usuario]">
+          <ion-icon slot="start" name="person-circle" class="avatar"></ion-icon>
+
+          <ion-label class="ion-text-wrap">
+            <h2>{{ s.nombre }} {{ s.apellido }}</h2>
+            <p>{{ s.rutina }}</p>
+          </ion-label>
+
+          <ion-note slot="end">desde {{ s.fecha_asignacion }}</ion-note>
+        </ion-item>
+      } @empty {
+        <div class="vacio">
+          <p>Todavía no le asignaste una rutina a nadie.</p>
+          <ion-button routerLink="../rutinas/asignar" fill="outline" size="small">
+            Asignar la primera
+          </ion-button>
+        </div>
+      }
+    </ion-list>
+  }
+
 </ion-content>

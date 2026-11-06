@@ -1,0 +1,50 @@
+.encabezado {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.encabezado h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.encabezado__bajada {
+  margin: 0;
+  color: var(--ion-color-medium, #6b7280);
+  font-size: 0.9rem;
+}
+
+.icono-tile {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-inline-end: 0.9rem;
+  border-radius: 10px;
+  background: rgba(var(--ion-color-primary-rgb), 0.1);
+  color: var(--ion-color-primary);
+  font-size: 1.1rem;
+}
+
+.vacio {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--ion-color-medium, #6b7280);
+}
+
+.vacio p {
+  margin: 0 0 1rem;
+}
+
+.ayuda,
+.error-api {
+  padding: 1rem 0;
+  color: var(--ion-color-medium, #6b7280);
+}
+
+.error-api {
+  color: var(--ion-color-danger, #b91c1c);
+}

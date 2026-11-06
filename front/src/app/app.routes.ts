@@ -27,6 +27,18 @@ export const routes: Routes = [
     loadChildren: async () =>
       (await import('./pages/inicio/novedades/novedades.routes')).novedadesRoutes,
   },
+
+    {
+    path: 'nosotros',
+    title: 'Nosotros',
+    loadComponent: async () => (await import('./pages/nosotros/nosotros.page')).NosotrosPage,
+  },
+  {
+    path: 'marca',
+    title: 'Nuestra marca',
+    loadComponent: async () => (await import('./pages/marca/marca.page')).MarcaPage,
+  },
+
   //si se pone una ruta incorrecta
   { path: '**', redirectTo: 'inicio' },
 ];

@@ -4,9 +4,10 @@ import { NovedadesLista } from '../../../components/novedades/novedades.lista';
 import { NovedadService } from '../../../services/novedad.service';
 import { AuthService } from '../../../services/auth.service';
 import { RouterLink } from '@angular/router';
+import { FooterComponent } from '../../../components/footer/footer';
 
 @Component({
-  imports: [IonContent, NovedadesLista, IonButton, RouterLink],
+  imports: [IonContent, NovedadesLista, IonButton, RouterLink, FooterComponent],
   selector: 'app-inicio',
   styleUrl: './inicio.page.css',
   templateUrl: './inicio.page.html',

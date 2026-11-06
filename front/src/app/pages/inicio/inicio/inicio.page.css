@@ -49,9 +49,9 @@
   margin: 0 0 1.25rem;
   font-size: clamp(2rem, 5vw, 3.75rem);
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: 1.5px;
   color: #fff;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .hero__resalte {

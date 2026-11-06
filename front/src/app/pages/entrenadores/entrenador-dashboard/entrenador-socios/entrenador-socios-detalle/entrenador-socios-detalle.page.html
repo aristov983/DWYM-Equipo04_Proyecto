@@ -1,3 +1,95 @@
-<ion-content>
-<p>entrenador-socios-detalle works!</p>
+<ion-content class="ion-padding">
+
+  <ion-button class="volver" fill="clear" size="small" (click)="volver()">
+    <ion-icon slot="start" name="chevron-back"></ion-icon>
+    Volver
+  </ion-button>
+
+  @if (socio.isLoading()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (socio.error()) {
+    <p class="error-api" role="alert">No encontramos a ese socio.</p>
+  } @else if (socio.hasValue()) {
+    @let s = socio.value();
+
+    <header class="cabecera">
+      <h1>{{ s.nombre }} {{ s.apellido }}</h1>
+      <p class="cabecera__meta">
+        Socio desde {{ s.fecha_alta | date: 'longDate' }}
+      </p>
+    </header>
+
+    <!-- Rutina vigente -->
+    <section class="bloque">
+      <h2 class="bloque__titulo">Rutina vigente</h2>
+
+      @if (rutinaActiva(); as r) {
+        <ion-item
+          button
+          [detail]="true"
+          [routerLink]="['/entrenador/rutinas', r.id_rutina]"
+          lines="none"
+          class="tarjeta"
+        >
+          <div class="icono-tile" slot="start">
+            <ion-icon name="barbell"></ion-icon>
+          </div>
+          <ion-label>
+            <h3>{{ r.rutina }}</h3>
+            <p>Asignada el {{ r.fecha_asignacion }}</p>
+          </ion-label>
+        </ion-item>
+      } @else {
+        <div class="sin-rutina">
+          <p>Este socio no tiene una rutina tuya activa.</p>
+          <ion-button routerLink="/entrenador/rutinas/asignar" fill="outline" size="small">
+            Asignar una
+          </ion-button>
+        </div>
+      }
+    </section>
+
+    <!-- Perfil deportivo -->
+    <section class="bloque">
+      <h2 class="bloque__titulo">Perfil deportivo</h2>
+
+      <ion-list lines="full">
+        <ion-item>
+          <ion-label>Fecha de nacimiento</ion-label>
+          <ion-note slot="end">{{ s.fecha_nacimiento || '—' }}</ion-note>
+        </ion-item>
+        <ion-item>
+          <ion-label>Altura</ion-label>
+          <ion-note slot="end">{{ s.altura_cm ? s.altura_cm + ' cm' : '—' }}</ion-note>
+        </ion-item>
+        <ion-item>
+          <ion-label class="ion-text-wrap">Objetivo</ion-label>
+          <ion-note slot="end" class="nota-larga">{{ s.objetivo || '—' }}</ion-note>
+        </ion-item>
+      </ion-list>
+
+      @if (s.observaciones) {
+        <p class="observaciones">{{ s.observaciones }}</p>
+      }
+    </section>
+
+    <!-- Contacto -->
+    <section class="bloque">
+      <h2 class="bloque__titulo">Contacto</h2>
+
+      <ion-list lines="full">
+        <ion-item [href]="'mailto:' + s.email">
+          <ion-label>Email</ion-label>
+          <ion-note slot="end">{{ s.email }}</ion-note>
+        </ion-item>
+        @if (s.telefono) {
+          <ion-item [href]="'tel:' + s.telefono">
+            <ion-label>Teléfono</ion-label>
+            <ion-note slot="end">{{ s.telefono }}</ion-note>
+          </ion-item>
+        }
+      </ion-list>
+    </section>
+  }
+
 </ion-content>

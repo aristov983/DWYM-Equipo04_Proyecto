@@ -1,0 +1,120 @@
+.cabecera {
+  padding: 4rem 2rem 3rem;
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 85% 10%, rgba(56, 189, 248, 0.3), transparent 60%),
+    linear-gradient(145deg, #0d2b52 0%, #16447e 60%, #1d6fa8 100%);
+}
+
+.cabecera__caja {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.kicker {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cabecera h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cabecera__bajada {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  opacity: 0.88;
+}
+
+.seccion {
+  padding: 3.5rem 2rem;
+}
+
+.seccion--gris {
+  background: #f4f6f9;
+}
+
+.equipo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.persona {
+  text-align: center;
+}
+
+.persona__foto {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 1.25rem;
+  background: #e3e8ef;
+}
+
+.persona__nombre {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.persona__rol {
+  margin: 0 0 0.75rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ion-color-primary, #16447e);
+}
+
+.persona__bio {
+  margin: 0;
+  color: #5b6472;
+  line-height: 1.6;
+  font-size: 0.94rem;
+}
+
+.texto {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.texto h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.texto p {
+  margin: 0 0 1rem;
+  line-height: 1.75;
+  color: #3d4756;
+}
+
+@media (max-width: 760px) {
+  .equipo {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .seccion {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .cabecera {
+    padding: 3rem 1.25rem 2.5rem;
+  }
+}

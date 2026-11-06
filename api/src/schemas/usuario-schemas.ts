@@ -405,6 +405,18 @@ export const EntrenadorBajaSchema = Type.Object({
   estado: EstadoUsuario,
 });
 
+//socio visto por el entrenador
+export const SocioDelEntrenadorSchema = Type.Object({
+  id_usuario: Type.Integer(),
+  nombre: Type.String(),
+  apellido: Type.String(),
+  email: Type.String(),
+  id_asignacion: Type.Union([Type.Integer(), Type.Null()]),
+  id_rutina: Type.Union([Type.Integer(), Type.Null()]),
+  rutina: Type.Union([Type.String(), Type.Null()]),
+  fecha_asignacion: Type.Union([Type.String(), Type.Null()]),
+});
+
 //Tipo usuario
 export type Usuario = Static<typeof UsuarioTypeSchema>;
 export type UsuarioQuery = Static<typeof UsuarioQuerySchema>;
@@ -435,3 +447,4 @@ export const EntrenadorPatchSchema = Type.Object({
   telefono: Type.Optional(Type.String({ maxLength: 30 })),
 });
 export type EntrenadorPatchBody = Static<typeof EntrenadorPatchSchema>;
+export type SocioDelEntrenador = Static<typeof SocioDelEntrenadorSchema>;

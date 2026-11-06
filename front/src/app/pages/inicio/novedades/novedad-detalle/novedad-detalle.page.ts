@@ -1,11 +1,13 @@
 import { Component, inject, input, resource } from '@angular/core';
-import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { IonContent } from '@ionic/angular';
+import { DatePipe, Location } from '@angular/common';
+import { RouterLink, Router } from '@angular/router';
+import { IonButton, IonContent, IonIcon } from '@ionic/angular';
 import { NovedadService } from '../../../../services/novedad.service';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 
 @Component({
-  imports: [RouterLink, DatePipe, IonContent],
+  imports: [RouterLink, DatePipe, IonContent, IonIcon, IonButton],
   selector: 'app-novedad-detalle',
   styleUrl: './novedad-detalle.page.css',
   templateUrl: './novedad-detalle.page.html',
@@ -17,6 +19,9 @@ export class NovedadDetallePage {
   });
 
   readonly #novedadService = inject(NovedadService);
+  readonly #location = inject(Location);
+  readonly #router = inject(Router);
+
 
   protected readonly novedadResource = resource({
     params: () => ({ id: this.id() }),
@@ -25,5 +30,17 @@ export class NovedadDetallePage {
 
   public ionViewWillEnter(): void {
     this.novedadResource.reload();
+  }
+
+  constructor(){
+    addIcons({ chevronBack })
+  }
+  //si navegaba en inicio ultimas novedades y dentro de novedad detalle tenia el boton volver quiero ir a inicio no /novedades
+  protected volver():void {
+    if (history.length > 1) {
+      this.#location.back();
+    } else {
+      void this.#router.navigateByUrl('/novedades');
+    }
   }
 }

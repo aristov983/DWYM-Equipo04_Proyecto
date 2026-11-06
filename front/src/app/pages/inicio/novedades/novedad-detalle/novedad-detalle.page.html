@@ -1,4 +1,11 @@
 <ion-content class="ion-padding">
+
+  <!--para la funcion volver-->
+  <ion-button class="volver" fill="clear" size="small" (click)="volver()">
+    <ion-icon slot="start" name="chevron-back"></ion-icon>
+    Volver
+  </ion-button>
+
   @if (novedadResource.isLoading()) {
     <p class="ayuda">Cargando…</p>
   } @else if (novedadResource.error()) {

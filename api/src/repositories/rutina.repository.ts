@@ -1,5 +1,13 @@
+import { SocioNoAsignable } from "../errors/rutinaErrors.ts";
 import { myPool } from "../plugins/db.ts";
-import type { RutinaCreateBody, EjercicioDelDia } from "../schemas/rutina-schemas.ts";
+import type {
+  RutinaCreateBody,
+  EjercicioDelDia,
+  RutinaResumen,
+  RutinaDetalle,
+  AsignarRutinaBody,
+  Asignacion,
+} from "../schemas/rutina-schemas.ts";
 
 export class RutinaRepository {
   async create(idEntrenador: number, data: RutinaCreateBody) {
@@ -101,6 +109,149 @@ export class RutinaRepository {
     const res = await myPool.query(consulta, [idSocio, diaSemana ?? null]);
 
     return res.rows;
+  }
+
+  //listado de plantillas del entrenador
+  async listarPorEntrenador(idEntrenador: number): Promise<RutinaResumen[]> {
+    const consulta = `
+      SELECT
+        r.id_rutina,
+        r.nombre,
+        r.descripcion,
+        r.fecha_creacion,
+        (SELECT COUNT(*)::int
+           FROM public.rutina_detalle d
+          WHERE d.id_rutina = r.id_rutina)                   AS ejercicios,
+        (SELECT COUNT(DISTINCT d.dia_semana)::int
+           FROM public.rutina_detalle d
+          WHERE d.id_rutina = r.id_rutina)                   AS dias,
+        (SELECT COUNT(*)::int
+           FROM public.rutinas_asignadas a
+          WHERE a.id_rutina = r.id_rutina AND a.activa)      AS asignaciones
+      FROM public.rutinas r
+      WHERE r.id_entrenador = $1
+      ORDER BY r.fecha_creacion DESC;
+    `;
+
+    const res = await myPool.query(consulta, [idEntrenador]);
+
+    return res.rows;
+  }
+
+  //detalle de una plantilla
+  async obtenerPorId(
+    idRutina: number,
+    idEntrenador: number,
+  ): Promise<RutinaDetalle | null> {
+    const cabeceraRes = await myPool.query(
+      `
+      SELECT id_rutina, nombre, descripcion, fecha_creacion
+        FROM public.rutinas
+       WHERE id_rutina = $1 AND id_entrenador = $2;
+      `,
+      [idRutina, idEntrenador],
+    );
+
+    if (cabeceraRes.rowCount === 0) return null;
+
+    const ejerciciosRes = await myPool.query(
+      `
+      SELECT
+        d.id_detalle,
+        d.dia_semana,
+        d.orden,
+        d.id_ejercicio,
+        e.nombre        AS ejercicio,
+        e.parte_cuerpo,
+        e.equipamiento,
+        e.gif_url,
+        d.series,
+        d.repeticiones,
+        d.descanso_segundos,
+        d.observaciones
+      FROM public.rutina_detalle d
+      JOIN public.ejercicios e ON e.id_ejercicio = d.id_ejercicio
+      WHERE d.id_rutina = $1
+      ORDER BY d.dia_semana, d.orden;
+      `,
+      [idRutina],
+    );
+
+    return {
+      ...cabeceraRes.rows[0],
+      ejercicios: ejerciciosRes.rows,
+    };
+  }
+
+  //asignacion de rutinda de un entrenador
+  async asignar(
+    idRutina: number,
+    idEntrenador: number,
+    data: AsignarRutinaBody,
+  ): Promise<Asignacion | null> {
+    const client = await myPool.connect();
+
+    try {
+      await client.query("BEGIN");
+
+      // la rutina tiene que ser de este entrenador.
+      const rutinaRes = await client.query(
+        `SELECT 1 FROM public.rutinas
+          WHERE id_rutina = $1 AND id_entrenador = $2;`,
+        [idRutina, idEntrenador],
+      );
+
+      if (rutinaRes.rowCount === 0) {
+        await client.query("ROLLBACK");
+        return null;
+      }
+
+      // tiene que ser un socio activo.
+      const socioRes = await client.query(
+        `SELECT 1 FROM public.usuarios
+          WHERE id_usuario = $1 AND rol = 'socio' AND estado = 'activo';`,
+        [data.id_socio],
+      );
+
+      if (socioRes.rowCount === 0) {
+        await client.query("ROLLBACK");
+        throw new SocioNoAsignable();
+      }
+
+      await client.query(
+        `UPDATE public.rutinas_asignadas
+            SET activa = FALSE, fecha_fin = CURRENT_DATE
+          WHERE id_socio = $1 AND activa;`,
+        [data.id_socio],
+      );
+
+      const asignacionRes = await client.query(
+        `
+        INSERT INTO public.rutinas_asignadas (
+          id_rutina, id_socio, id_entrenador, fecha_fin
+        )
+        VALUES ($1, $2, $3, $4)
+        RETURNING
+          id_asignacion,
+          id_rutina,
+          id_socio,
+          id_entrenador,
+          TO_CHAR(fecha_asignacion, 'YYYY-MM-DD') AS fecha_asignacion,
+          TO_CHAR(fecha_fin, 'YYYY-MM-DD')        AS fecha_fin,
+          activa;
+        `,
+        [idRutina, data.id_socio, idEntrenador, data.fecha_fin ?? null],
+      );
+
+      await client.query("COMMIT");
+
+      return asignacionRes.rows[0];
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
   }
 }
 

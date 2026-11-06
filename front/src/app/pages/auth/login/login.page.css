@@ -1,16 +1,129 @@
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 28rem;
+/* Capa que centra la tarjeta */
+.login-fondo {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 2rem;
+  background: #eef1f5;
+  box-sizing: border-box;
 }
 
-.login-error {
-  margin: 0 0 12px;
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 1040px;
+  height: 100%;
+  max-height: 620px;
+  overflow: hidden;              /* recorta el banner contra los bordes */
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(13, 43, 82, 0.16);
+}
+
+/* --- Columna del formulario --- */
+.login__form {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem;
+}
+
+.login__caja {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login__logo {
+  height: 200px;
+  margin-bottom: 1.75rem;
+  display: flex;
+}
+
+.login__titulo {
+  color: #3966a1;
+  margin: 0 0 0.5rem;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.login__bajada {
+  margin: 0 0 2rem;
+  color: var(--ion-color-medium, #6b7280);
+}
+
+.login__error {
+  margin: 0 0 1rem;
   padding: 10px 12px;
-  color: #b91c1c;
   background: #fee2e2;
   border: 1px solid #fecaca;
   border-radius: 8px;
   font-size: 14px;
+}
+
+/* --- Columna del banner --- */
+.login__banner {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  padding: 3rem;
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 85% 15%, rgba(56, 189, 248, 0.35), transparent 60%),
+    linear-gradient(145deg, #0d2b52 0%, #16447e 55%, #1d6fa8 100%);
+}
+
+.login__banner-contenido {
+  position: relative;
+  max-width: 420px;
+}
+
+.login__kicker {
+  display: inline-block;
+  margin: 0 0 1.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.login__claim {
+  margin: 0 0 1rem;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.login__texto {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* --- Celular: el banner se va --- */
+@media (max-width: 860px) {
+  .login-fondo {
+    padding: 0;
+    height: auto;
+    min-height: 100%;
+    background: #fff;
+  }
+
+  .login {
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .login__banner {
+    display: none;
+  }
 }
