@@ -9,14 +9,15 @@ export default fp(async function (fastify) {
     openapi: {
       openapi: "3.0.0",
       info: {
-        title: "Test swagger",
-        description: "Testing the Fastify swagger API",
+        title: "CENOVA API",
+        description:
+          "Plataforma de gestión deportiva: usuarios, membresías, pagos, rutinas y novedades.",
         version: "0.1.0",
       },
       servers: [
         {
-          url: "http://localhost:3000",
-          description: "Development server",
+          url: process.env.API_URL ?? "http://localhost:3000",
+          description: process.env.API_URL ? "Producción" : "Desarrollo",
         },
       ],
       components: {
