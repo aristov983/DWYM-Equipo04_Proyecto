@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'http://misitio.com/api',
+  apiUrl: 'https://dwym-equipo04-proyecto.onrender.com',
 };
