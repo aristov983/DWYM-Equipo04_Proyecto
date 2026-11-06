@@ -1,11 +1,14 @@
 import type { FastifyCorsOptions } from "@fastify/cors";
+import cors from "@fastify/cors";
 import fp from "fastify-plugin";
 
-import cors from "@fastify/cors";
-
 export default fp<FastifyCorsOptions>(async (fastify) => {
-  fastify.register(cors, {
-    origin: ["http://localhost:4200", "http://misitio.com"],
+  await fastify.register(cors, {
+    origin: [
+      "http://localhost:4200",
+      "https://dwym-equipo04-front.emmanuel-aristov.workers.dev",
+    ],
     methods: "*",
+    credentials: true,
   });
 });
