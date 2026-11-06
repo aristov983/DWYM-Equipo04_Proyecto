@@ -7,6 +7,8 @@ export default fp<FastifyCorsOptions>(async (fastify) => {
     origin: [
       "http://localhost:4200",
       "https://dwym-equipo04-front.emmanuel-aristov.workers.dev",
+      "https://cenova.online",
+      "https://www.cenova.online",
     ],
     methods: "*",
     credentials: true,
