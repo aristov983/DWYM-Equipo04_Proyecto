@@ -17,7 +17,17 @@ import {
   IonSkeletonText,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { alertCircle, calendar, cash, checkmarkCircle, pricetag, wallet, chevronBack } from 'ionicons/icons';
+import {
+  alertCircle,
+  calendar,
+  card,
+  cash,
+  checkmarkCircle,
+  chevronBack,
+  pricetag,
+  receipt,
+  wallet,
+} from 'ionicons/icons';
 import { FinanzaService } from '../../../../services/finanza.service';
 
 @Component({
@@ -36,7 +46,8 @@ import { FinanzaService } from '../../../../services/finanza.service';
     IonLabel,
     IonList,
     IonNote,
-    IonSkeletonText, RouterLink
+    IonSkeletonText,
+    RouterLink,
   ],
   selector: 'app-socio-pagos',
   styleUrl: './socio-pagos.page.css',
@@ -73,11 +84,21 @@ export class SocioPagosPage {
     return Math.round((fin.getTime() - hoy.getTime()) / 86400000);
   });
 
-  constructor() {
-    addIcons({ alertCircle, calendar, cash, checkmarkCircle, pricetag, wallet, chevronBack });
-  }
-
   public ionViewWillEnter(): void {
     this.estado.reload();
+  }
+
+  constructor() {
+    addIcons({
+      alertCircle,
+      calendar,
+      card,
+      cash,
+      checkmarkCircle,
+      chevronBack,
+      pricetag,
+      receipt,
+      wallet,
+    });
   }
 }

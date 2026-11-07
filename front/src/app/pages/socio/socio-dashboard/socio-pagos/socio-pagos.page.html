@@ -1,49 +1,58 @@
 <ion-content>
-  <ion-button class="volver" fill="clear" size="small" routerLink="/socio">
-    <ion-icon slot="start" name="chevron-back"></ion-icon>
-    Volver
-  </ion-button>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/socio">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-  <h2>Mis pagos</h2>
+    <header class="encabezado">
+      <div>
+        <h1>Mis pagos</h1>
+        <p class="pagina__intro">Tu plan, tus cuotas y el historial de pagos.</p>
+      </div>
+    </header>
 
-  @if (estado.isLoading()) {
-    <ion-card>
-      <ion-card-content>
+    @if (estado.isLoading()) {
+      <section class="panel">
         <ion-skeleton-text [animated]="true" style="width: 50%"></ion-skeleton-text>
         <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
         <ion-skeleton-text [animated]="true" style="width: 65%"></ion-skeleton-text>
-      </ion-card-content>
-    </ion-card>
-  } @else if (estado.error()) {
-    <p class="error-api" role="alert">No pudimos cargar tu estado de cuenta.</p>
-    <ion-button fill="outline" shape="round" (click)="estado.reload()">Reintentar</ion-button>
-  } @else if (estado.hasValue()) {
-    @let cuenta = estado.value();
+      </section>
+    } @else if (estado.error()) {
+      <p class="error-api" role="alert">No pudimos cargar tu estado de cuenta.</p>
+      <ion-button class="reintentar" fill="outline" shape="round" (click)="estado.reload()">
+        Reintentar
+      </ion-button>
+    } @else if (estado.hasValue()) {
+      @let cuenta = estado.value();
 
-    @if (cuenta.situacion === 'Sin membresia') {
-      <ion-card>
-        <ion-card-header>
-          <ion-card-title>Todavía no tenés un plan</ion-card-title>
-        </ion-card-header>
-        <ion-card-content>
-          <p>Acercate al mostrador del gimnasio para contratar uno.</p>
-        </ion-card-content>
-      </ion-card>
-    } @else {
-      <ion-card>
-        <ion-card-header>
-          <ion-card-title>{{ cuenta.plan }}</ion-card-title>
-          <div class="ion-margin-top">
-            <ion-chip outline [color]="colorSituacion()">
+      @if (cuenta.situacion === 'Sin membresia') {
+        <div class="estado-vacio">
+          <ion-icon name="card" aria-hidden="true"></ion-icon>
+          <p>
+            <strong>Todavía no tenés un plan.</strong><br />
+            Acercate al mostrador del gimnasio para contratar uno.
+          </p>
+        </div>
+      } @else {
+        <!-- MI PLAN -->
+        <section class="panel">
+          <div class="panel__titulo">
+            <div class="icono-tile">
+              <ion-icon name="card" aria-hidden="true"></ion-icon>
+            </div>
+            <div>
+              <h2>{{ cuenta.plan }}</h2>
+              <p>Tu plan actual</p>
+            </div>
+            <ion-chip class="panel__meta" outline [color]="colorSituacion()">
               <ion-icon
                 [name]="cuenta.situacion === 'Al dia' ? 'checkmark-circle' : 'alert-circle'"
               ></ion-icon>
               <ion-label>{{ cuenta.situacion }}</ion-label>
             </ion-chip>
           </div>
-        </ion-card-header>
 
-        <ion-card-content>
           <ion-list lines="full">
             <ion-item>
               <ion-icon slot="start" name="pricetag"></ion-icon>
@@ -82,15 +91,17 @@
               }
             </ion-item>
           </ion-list>
-        </ion-card-content>
-      </ion-card>
+        </section>
 
-      <ion-card>
-        <ion-card-header>
-          <ion-card-title>Historial de pagos</ion-card-title>
-        </ion-card-header>
+        <!-- HISTORIAL -->
+        <section class="panel">
+          <div class="panel__titulo">
+            <div class="icono-tile">
+              <ion-icon name="receipt" aria-hidden="true"></ion-icon>
+            </div>
+            <h2>Historial de pagos</h2>
+          </div>
 
-        <ion-card-content>
           <ion-list lines="full">
             @for (p of cuenta.pagos; track p.id_pago) {
               <ion-item>
@@ -112,8 +123,8 @@
               </ion-item>
             }
           </ion-list>
-        </ion-card-content>
-      </ion-card>
+        </section>
+      }
     }
-  }
+  </div>
 </ion-content>
