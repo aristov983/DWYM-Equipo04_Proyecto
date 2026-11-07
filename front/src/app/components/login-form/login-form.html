@@ -21,7 +21,7 @@
   <div class="campo">
     <ion-input
       label="Contraseña:"
-      type="password"
+      [type]="verPassword() ? 'text' : 'password'"
       id="password"
       placeholder=""
       [formField]="loginForm.password"
@@ -29,6 +29,18 @@
       [class.ion-touched]="loginForm.password().touched()"
     >
       <ion-icon slot="start" name="lock-closed" aria-hidden="true"></ion-icon>
+      <ion-button
+        fill="clear"
+        slot="end"
+        aria-label="Mostrar u ocultar contraseña"
+        (click)="togglePassword()"
+      >
+        <ion-icon
+          slot="icon-only"
+          [name]="verPassword() ? 'eye-off' : 'eye'"
+          aria-hidden="true"
+        ></ion-icon>
+      </ion-button>
     </ion-input>
 
     @if (loginForm.password().touched() && loginForm.password().invalid()) {
