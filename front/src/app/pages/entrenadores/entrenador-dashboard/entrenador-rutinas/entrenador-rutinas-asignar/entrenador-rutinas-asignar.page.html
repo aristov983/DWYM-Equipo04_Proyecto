@@ -1,65 +1,99 @@
-<ion-content class="ion-padding">
+<ion-content>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" (click)="volver()">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-  <ion-button class="volver" fill="clear" size="small" (click)="volver()">
-    <ion-icon slot="start" name="chevron-back"></ion-icon>
-    Volver
-  </ion-button>
+    <header class="encabezado">
+      <div>
+        <h1>Asignar rutina</h1>
+        <p class="pagina__intro">Elegí una plantilla y el socio que la va a recibir.</p>
+      </div>
+    </header>
 
-  <h1>Asignar rutina</h1>
+    <!-- 1. RUTINA -->
+    <section class="panel">
+      <div class="panel__titulo">
+        <div class="icono-tile">
+          <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+        </div>
+        <div>
+          <h2>Rutina</h2>
+          <p>La plantilla que se va a asignar.</p>
+        </div>
+      </div>
 
-  <ion-item>
-    <ion-select
-      label="Rutina"
-      labelPlacement="stacked"
-      placeholder="Elegí una plantilla"
-      [value]="rutinaElegida()"
-      (ionChange)="rutinaElegida.set($event.detail.value)"
-    >
-      @for (r of rutinas.value(); track r.id_rutina) {
-        <ion-select-option [value]="r.id_rutina">{{ r.nombre }}</ion-select-option>
+      <ion-select
+        label="Plantilla"
+        labelPlacement="floating"
+        fill="outline"
+        placeholder="Elegí una plantilla"
+        [value]="rutinaElegida()"
+        (ionChange)="rutinaElegida.set($event.detail.value)"
+      >
+        @for (r of rutinas.value(); track r.id_rutina) {
+          <ion-select-option [value]="r.id_rutina">{{ r.nombre }}</ion-select-option>
+        }
+      </ion-select>
+    </section>
+
+    <!-- 2. SOCIO -->
+    <section class="panel">
+      <div class="panel__titulo">
+        <div class="icono-tile">
+          <ion-icon name="person-circle" aria-hidden="true"></ion-icon>
+        </div>
+        <div>
+          <h2>Socio</h2>
+          <p>Si ya tiene una rutina activa, se reemplaza.</p>
+        </div>
+      </div>
+
+      <ion-searchbar
+        class="buscador"
+        placeholder="Buscar socio"
+        [debounce]="200"
+        (ionInput)="busqueda.set($event.detail.value ?? '')"
+      />
+
+      @if (socios.isLoading()) {
+        <p class="ayuda">Cargando socios…</p>
+      } @else if (socios.error()) {
+        <p class="error-api" role="alert">No pudimos cargar los socios.</p>
+      } @else {
+        <ion-list lines="full">
+          @for (s of sociosFiltrados(); track s.id_usuario) {
+            <ion-item>
+              <ion-icon slot="start" name="person-circle" class="avatar"></ion-icon>
+
+              <ion-label class="ion-text-wrap">
+                <h3>{{ s.nombre }} {{ s.apellido }}</h3>
+                @if (s.rutina) {
+                  <p>
+                    Tiene asignada: <strong>{{ s.rutina }}</strong>
+                  </p>
+                } @else {
+                  <p class="sin-rutina">Sin rutina asignada</p>
+                }
+              </ion-label>
+
+              <ion-button
+                slot="end"
+                size="small"
+                shape="round"
+                fill="outline"
+                [disabled]="!rutinaElegida() || guardando()"
+                (click)="asignar(s.id_usuario, s.nombre + ' ' + s.apellido)"
+              >
+                {{ s.id_rutina === rutinaElegida() ? 'Reasignar' : 'Asignar' }}
+              </ion-button>
+            </ion-item>
+          } @empty {
+            <p class="ayuda">No hay socios que coincidan.</p>
+          }
+        </ion-list>
       }
-    </ion-select>
-  </ion-item>
-
-  <ion-searchbar
-    placeholder="Buscar socio"
-    [debounce]="200"
-    (ionInput)="busqueda.set($event.detail.value ?? '')"
-  />
-
-  @if (socios.isLoading()) {
-    <p class="ayuda">Cargando socios…</p>
-  } @else if (socios.error()) {
-    <p class="error-api" role="alert">No pudimos cargar los socios.</p>
-  } @else {
-    <ion-list lines="full">
-      @for (s of sociosFiltrados(); track s.id_usuario) {
-        <ion-item>
-          <ion-icon slot="start" name="person-circle" class="avatar"></ion-icon>
-
-          <ion-label class="ion-text-wrap">
-            <h2>{{ s.nombre }} {{ s.apellido }}</h2>
-            @if (s.rutina) {
-              <p>Tiene asignada: <strong>{{ s.rutina }}</strong></p>
-            } @else {
-              <p class="sin-rutina">Sin rutina asignada</p>
-            }
-          </ion-label>
-
-          <ion-button
-            slot="end"
-            size="small"
-            fill="outline"
-            [disabled]="!rutinaElegida() || guardando()"
-            (click)="asignar(s.id_usuario, s.nombre + ' ' + s.apellido)"
-          >
-            {{ s.id_rutina === rutinaElegida() ? 'Reasignar' : 'Asignar' }}
-          </ion-button>
-        </ion-item>
-      } @empty {
-        <p class="ayuda">No hay socios que coincidan.</p>
-      }
-    </ion-list>
-  }
-
+    </section>
+  </div>
 </ion-content>
