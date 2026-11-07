@@ -1,101 +1,106 @@
 <ion-content>
   <div class="page-container">
     <h1 class="saludo">Hola, {{ authService.user()?.nombre }}</h1>
+    <p class="intro">Esto es lo que tenés para hoy.</p>
 
-    <!-- RUTINA DE HOY -->
-    <ion-card class="rutina">
-      <div class="icono-tile icono-tile--esquina">
-        <ion-icon name="barbell" aria-hidden="true"></ion-icon>
-      </div>
-
-      <ion-card-header>
-        <ion-card-title>Tu rutina de hoy</ion-card-title>
-        <ion-card-subtitle class="cantidad">
-          @if (rutinaDeHoy.error()) {
-            No se pudo cargar tu rutina
-          } @else if (rutinaDeHoy.hasValue()) {
-            {{ rutinaDeHoy.value().length }} ejercicios
-          } @else {
-            Cargando…
+    <div class="atajos">
+      <!-- RUTINA DE HOY -->
+      <ion-card class="atajo atajo--ancho">
+        <div class="atajo__media atajo__media--marino">
+          <ion-icon class="atajo__icono" name="barbell" aria-hidden="true"></ion-icon>
+          @if (chipRutina(); as chip) {
+            <span class="atajo__chip">{{ chip }}</span>
           }
-        </ion-card-subtitle>
-      </ion-card-header>
+        </div>
 
-      <ion-card-content>
-        @if (rutinaDeHoy.isLoading()) {
-          <ion-list>
-            @for (fila of [1, 2, 3]; track fila) {
-              <ion-item lines="full">
-                <ion-label>
-                  <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
-                  <ion-skeleton-text [animated]="true" style="width: 35%"></ion-skeleton-text>
-                </ion-label>
-              </ion-item>
-            }
-          </ion-list>
-        } @else if (rutinaDeHoy.error()) {
-          <p>Volvé a intentar en un momento.</p>
-          <ion-button fill="outline" shape="round" (click)="rutinaDeHoy.reload()">
-            Reintentar
-          </ion-button>
-        } @else {
-          <ion-list>
-            @for (ejercicio of rutinaDeHoy.value(); track ejercicio.id_asignacion) {
-              <ion-item lines="full">
-                <ion-label>
-                  <h3>{{ ejercicio.ejercicio }}</h3>
-                  <p>{{ ejercicio.parte_cuerpo }} · {{ ejercicio.equipamiento }}</p>
-                </ion-label>
-                <ion-note slot="end">
-                  {{ ejercicio.series }}×{{ ejercicio.repeticiones }}
-                </ion-note>
-              </ion-item>
-            } @empty {
-              <p class="vacio">Hoy no tenés ejercicios asignados. Día de descanso.</p>
-            }
-          </ion-list>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Tu rutina de hoy</ion-card-title>
+        </ion-card-header>
 
-          @if (rutinaDeHoy.value().length > 0) {
-            <ion-button shape="round" class="card-btn" [routerLink]="['mi-rutina']">
-              Ver la semana completa
+        <ion-card-content>
+          @if (rutinaDeHoy.isLoading()) {
+            <ion-list>
+              @for (fila of [1, 2, 3]; track fila) {
+                <ion-item lines="full">
+                  <ion-label>
+                    <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+                    <ion-skeleton-text [animated]="true" style="width: 35%"></ion-skeleton-text>
+                  </ion-label>
+                </ion-item>
+              }
+            </ion-list>
+          } @else if (rutinaDeHoy.error()) {
+            <p class="atajo__texto">No se pudo cargar tu rutina. Volvé a intentar en un momento.</p>
+            <ion-button fill="outline" shape="round" (click)="rutinaDeHoy.reload()">
+              Reintentar
             </ion-button>
+          } @else {
+            <ion-list>
+              @for (ejercicio of rutinaDeHoy.value(); track $index) {
+                <ion-item lines="full">
+                  <ion-label>
+                    <h3>{{ ejercicio.ejercicio }}</h3>
+                    <p>{{ ejercicio.parte_cuerpo }} · {{ ejercicio.equipamiento }}</p>
+                  </ion-label>
+                  <ion-note slot="end">
+                    {{ ejercicio.series }}×{{ ejercicio.repeticiones }}
+                  </ion-note>
+                </ion-item>
+              } @empty {
+                <p class="atajo__texto">Hoy no tenés ejercicios asignados. Día de descanso.</p>
+              }
+            </ion-list>
+
+            @if (rutinaDeHoy.value().length > 0) {
+              <ion-button shape="round" class="semana" [routerLink]="['mi-rutina']">
+                Ver la semana completa
+              </ion-button>
+            }
           }
-        }
-      </ion-card-content>
-    </ion-card>
+        </ion-card-content>
+      </ion-card>
 
-    <!-- ACCESOS -->
-    <ion-list [inset]="true" lines="full">
-      <ion-item button [detail]="true" [routerLink]="['perfil']">
-        <div class="icono-tile" slot="start">
-          <ion-icon name="person" aria-hidden="true"></ion-icon>
+      <!-- MI PERFIL -->
+      <ion-card button [routerLink]="['perfil']" class="atajo">
+        <div class="atajo__media atajo__media--verde">
+          <ion-icon class="atajo__icono" name="person" aria-hidden="true"></ion-icon>
         </div>
-        <ion-label>
-          <h2>Mi perfil</h2>
-          <p>Tus datos deportivos</p>
-        </ion-label>
-      </ion-item>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Mi perfil</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Tus datos deportivos.</p>
+        </ion-card-content>
+      </ion-card>
 
-      <ion-item button [detail]="true" [routerLink]="['pagos']">
-        <div class="icono-tile" slot="start">
-          <ion-icon name="card" aria-hidden="true"></ion-icon>
+      <!-- MIS PAGOS -->
+      <ion-card button [routerLink]="['pagos']" class="atajo">
+        <div class="atajo__media atajo__media--celeste">
+          <ion-icon class="atajo__icono" name="card" aria-hidden="true"></ion-icon>
+          @if (chipPagos(); as chip) {
+            <span class="atajo__chip">{{ chip }}</span>
+          }
         </div>
-        <ion-label>
-          <h2>Mis pagos</h2>
-          <p>Tu plan y tus cuotas</p>
-        </ion-label>
-      </ion-item>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Mis pagos</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Tu plan y tus cuotas.</p>
+        </ion-card-content>
+      </ion-card>
 
-      <ion-item button [detail]="true" routerLink="/mi-cuenta">
-        <div class="icono-tile" slot="start">
-          <ion-icon name="person-circle" aria-hidden="true"></ion-icon>
+      <!-- MI CUENTA -->
+      <ion-card button routerLink="/mi-cuenta" class="atajo">
+        <div class="atajo__media atajo__media--marino">
+          <ion-icon class="atajo__icono" name="person-circle" aria-hidden="true"></ion-icon>
         </div>
-        <ion-label>
-          <h2>Mi cuenta</h2>
-          <p>Contacto y contraseña</p>
-        </ion-label>
-      </ion-item>
-    </ion-list>
-
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Mi cuenta</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Contacto y contraseña.</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
   </div>
 </ion-content>

@@ -1,11 +1,10 @@
-import { Component, inject, resource } from '@angular/core';
+import { Component, computed, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   IonButton,
   IonCard,
   IonCardContent,
   IonCardHeader,
-  IonCardSubtitle,
   IonCardTitle,
   IonContent,
   IonIcon,
@@ -18,6 +17,7 @@ import {
 import { addIcons } from 'ionicons';
 import { barbell, card, person, personCircle } from 'ionicons/icons';
 import { AuthService } from '../../../services/auth.service';
+import { FinanzaService } from '../../../services/finanza.service';
 import { RutinaService } from '../../../services/rutina.service';
 
 @Component({
@@ -27,7 +27,6 @@ import { RutinaService } from '../../../services/rutina.service';
     IonCard,
     IonCardContent,
     IonCardHeader,
-    IonCardSubtitle,
     IonCardTitle,
     IonContent,
     IonIcon,
@@ -44,11 +43,35 @@ import { RutinaService } from '../../../services/rutina.service';
 export class SocioDashboardPage {
   protected readonly authService = inject(AuthService);
   readonly #rutinaService = inject(RutinaService);
+  readonly #finanzaService = inject(FinanzaService);
 
   //sin dia_semana la api devuelve el dia de hoy
   protected readonly rutinaDeHoy = resource({
     loader: () => this.#rutinaService.getMisRutinasdia(),
     defaultValue: [],
+  });
+
+  // Objeto, no lista: sin defaultValue; se chequea con hasValue()
+  protected readonly estadoCuenta = resource({
+    loader: () => this.#finanzaService.getMiEstadoDeCuenta(),
+  });
+
+  protected readonly chipRutina = computed(() => {
+    if (!this.rutinaDeHoy.hasValue()) return null;
+    const n = this.rutinaDeHoy.value().length;
+    return n === 0 ? 'Día de descanso' : `${n} ${n === 1 ? 'ejercicio' : 'ejercicios'} hoy`;
+  });
+
+  protected readonly chipPagos = computed(() => {
+    if (!this.estadoCuenta.hasValue()) return null;
+    switch (this.estadoCuenta.value().situacion) {
+      case 'Al dia':
+        return 'Al día';
+      case 'Moroso':
+        return 'Pago pendiente';
+      default:
+        return null; // 'Sin membresia'
+    }
   });
 
   constructor() {
@@ -59,5 +82,6 @@ export class SocioDashboardPage {
   // ngOnInit) es el que corre, asi los datos se vuelven a pedir.
   public ionViewWillEnter(): void {
     this.rutinaDeHoy.reload();
+    this.estadoCuenta.reload();
   }
 }
