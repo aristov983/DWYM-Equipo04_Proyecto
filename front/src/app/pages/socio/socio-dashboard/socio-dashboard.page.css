@@ -1,41 +1,20 @@
-.saludo {
-  margin: 1rem 1rem 0.5rem;
-  font-size: 1.6rem;
-}
-
-ion-card.rutina {
-  position: relative;
-  margin: 1rem;
-}
-
-/* Deja lugar para la baldosa de la esquina. */
-ion-card.rutina ion-card-header {
-  padding-right: 72px;
-}
-
-.cantidad {
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: normal;
-}
-
-.card-btn {
-  margin: 0;
-}
-
-.vacio {
-  color: var(--ion-color-medium);
-}
-
+/* La lista de ejercicios toma el fondo de la tarjeta. */
 ion-list {
-  margin-inline: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
 }
 
-ion-item h2 {
+ion-item {
+  --background: transparent;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+ion-item h3 {
   font-weight: 600;
 }
 
-/* Separacion entre la baldosa y el texto del item. */
-ion-item .icono-tile {
-  margin-inline-end: 16px;
+.semana {
+  margin: 16px 0 0;
 }

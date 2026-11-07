@@ -1,140 +1,85 @@
 <ion-content>
   <div class="page-container">
-    <ion-grid>
-      <ion-row>
-        <!-- CARD SOCIOS -->
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="people" aria-hidden="true"></ion-icon>
-            </div>
+    <h1 class="saludo">Hola, {{ authService.user()?.nombre }}</h1>
+    <p class="intro">¿Qué querés gestionar hoy?</p>
 
-            <ion-card-header>
-              <ion-card-title>Socios</ion-card-title>
-              <ion-card-subtitle class="cantidad">
-                @if (sociosResource.error()) {
-                  Error: No se pudieron cargar los socios
-                } @else if (sociosResource.hasValue()) {
-                  {{ sociosResource.value()?.total }} socios
-                } @else {
-                  Cargando…
-                }
-              </ion-card-subtitle>
-            </ion-card-header>
+    <div class="atajos">
+      <!-- SOCIOS -->
+      <ion-card button [routerLink]="['socios']" class="atajo">
+        <div class="atajo__media atajo__media--marino">
+          <ion-icon class="atajo__icono" name="people" aria-hidden="true"></ion-icon>
+          @if (chipSocios(); as chip) {
+            <span class="atajo__chip">{{ chip }}</span>
+          }
+        </div>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Socios</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Altas, bajas y datos de los socios.</p>
+        </ion-card-content>
+      </ion-card>
 
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" [routerLink]="['socios']">
-                Gestionar Socios
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
+      <!-- ENTRENADORES -->
+      <ion-card button [routerLink]="['entrenadores']" class="atajo">
+        <div class="atajo__media atajo__media--verde">
+          <ion-icon class="atajo__icono" name="fitness" aria-hidden="true"></ion-icon>
+          @if (chipEntrenadores(); as chip) {
+            <span class="atajo__chip">{{ chip }}</span>
+          }
+        </div>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Entrenadores</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Gestioná el equipo de entrenadores.</p>
+        </ion-card-content>
+      </ion-card>
 
-        <!-- CARD ENTRENADORES -->
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="fitness" aria-hidden="true"></ion-icon>
-            </div>
+      <!-- MEMBRESÍAS -->
+      <ion-card button [routerLink]="['membresias']" class="atajo">
+        <div class="atajo__media atajo__media--celeste">
+          <ion-icon class="atajo__icono" name="card" aria-hidden="true"></ion-icon>
+        </div>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Membresías</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Planes y asignaciones a socios.</p>
+        </ion-card-content>
+      </ion-card>
 
-            <ion-card-header>
-              <ion-card-title>Entrenadores</ion-card-title>
-              <ion-card-subtitle class="cantidad">
-                @if (entrenadoresResource.error()) {
-                  Error: No se pudieron cargar los entrenadores
-                } @else if (entrenadoresResource.hasValue()) {
-                  {{ entrenadoresResource.value()?.total }} entrenadores
-                } @else {
-                  Cargando…
-                }
-              </ion-card-subtitle>
-            </ion-card-header>
+      <!-- PAGOS -->
+      <ion-card button [routerLink]="['pagos']" class="atajo">
+        <div class="atajo__media atajo__media--marino">
+          <ion-icon class="atajo__icono" name="cash" aria-hidden="true"></ion-icon>
+          @if (chipMorosos(); as chip) {
+            <span class="atajo__chip">{{ chip }}</span>
+          }
+        </div>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Pagos</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Registrá pagos y controlá quién está al día.</p>
+        </ion-card-content>
+      </ion-card>
 
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" [routerLink]="['entrenadores']">
-                Gestionar Entrenadores
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
-
-        <!-- CARD MEMBRESÍAS -->
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="card" aria-hidden="true"></ion-icon>
-            </div>
-
-            <ion-card-header>
-              <ion-card-title>Membresías</ion-card-title>
-              <ion-card-subtitle class="cantidad">Planes y asignaciones a socios</ion-card-subtitle>
-            </ion-card-header>
-
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" [routerLink]="['membresias']">
-                Gestionar Membresías
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
-
-        <!-- CARD PAGOS -->
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="cash" aria-hidden="true"></ion-icon>
-            </div>
-
-            <ion-card-header>
-              <ion-card-title>Pagos</ion-card-title>
-              <ion-card-subtitle class="cantidad">
-                @if (morososResource.error()) {
-                  Error: No se pudieron cargar los morosos
-                } @else if (morososResource.hasValue()) {
-                  {{ morososResource.value()?.length }} socios morosos
-                } @else {
-                  Cargando…
-                }
-              </ion-card-subtitle>
-            </ion-card-header>
-
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" [routerLink]="['pagos']">
-                Gestionar Pagos
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
-
-        <!-- CARD NOVEDADES -->
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="newspaper" aria-hidden="true"></ion-icon>
-            </div>
-
-            <ion-card-header>
-              <ion-card-title>Novedades</ion-card-title>
-              <ion-card-subtitle class="cantidad">
-                @if (novedadesResource.error() || publicadasResource.error()) {
-                  Error: No se pudieron cargar las novedades
-                } @else if (novedadesResource.hasValue() && publicadasResource.hasValue()) {
-                  {{ novedadesResource.value()?.length }} novedades ·
-                  {{ publicadasResource.value()?.length }} publicadas
-                } @else {
-                  Cargando…
-                }
-              </ion-card-subtitle>
-            </ion-card-header>
-
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" [routerLink]="['novedades']">
-                Gestionar Novedades
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
+      <!-- NOVEDADES -->
+      <ion-card button [routerLink]="['novedades']" class="atajo">
+        <div class="atajo__media atajo__media--verde">
+          <ion-icon class="atajo__icono" name="newspaper" aria-hidden="true"></ion-icon>
+          @if (chipNovedades(); as chip) {
+            <span class="atajo__chip">{{ chip }}</span>
+          }
+        </div>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Novedades</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Publicá avisos y promociones para los socios.</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
   </div>
 </ion-content>

@@ -1,101 +1,88 @@
-import { Component, inject, OnInit, resource } from '@angular/core';
+import { Component, computed, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   IonCard,
+  IonCardContent,
   IonCardHeader,
   IonCardTitle,
-  IonCardSubtitle,
-  IonCardContent,
-  IonGrid,
-  IonRow,
-  IonCol,
   IonContent,
-  IonButton,
   IonIcon,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { people, fitness, card, cash, newspaper } from 'ionicons/icons';
-import { UsuarioService } from '../../../services/usuario.service';
+import { card, cash, fitness, newspaper, people } from 'ionicons/icons';
+import { AuthService } from '../../../services/auth.service';
 import { NovedadService } from '../../../services/novedad.service';
+import { UsuarioService } from '../../../services/usuario.service';
 
 @Component({
-  imports: [
-    RouterLink,
-    IonCard,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardSubtitle,
-    IonCardContent,
-    IonGrid,
-    IonRow,
-    IonCol,
-    IonContent,
-    IonButton,
-    IonIcon,
-  ],
+  imports: [RouterLink, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonContent, IonIcon],
   selector: 'app-admin-dashboard',
   styleUrl: './admin-dashboard.page.css',
   templateUrl: './admin-dashboard.page.html',
 })
-export class AdminDashboardPage implements OnInit {
-  constructor() {
-    addIcons({ people, fitness, card, cash, newspaper });
-  }
-
-  ngOnInit(): void {}
-
+export class AdminDashboardPage {
+  protected readonly authService = inject(AuthService);
   private usuarioService = inject(UsuarioService);
   private novedadService = inject(NovedadService);
 
   // Socios: total de usuarios con rol socio
   public sociosResource = resource({
-    params: () => {
-      return {};
-    },
-    loader: () => {
-      return this.usuarioService.getUsuarios('socio');
-    },
+    params: () => ({}),
+    loader: () => this.usuarioService.getUsuarios('socio'),
   });
 
   // Entrenadores: total de usuarios con rol entrenador
   public entrenadoresResource = resource({
-    params: () => {
-      return {};
-    },
-    loader: () => {
-      return this.usuarioService.getUsuarios('entrenador');
-    },
+    params: () => ({}),
+    loader: () => this.usuarioService.getUsuarios('entrenador'),
   });
 
-  // Pagos: cantidad de socios morosos
+  // Pagos: socios morosos
   public morososResource = resource({
-    params: () => {
-      return {};
-    },
-    loader: () => {
-      return this.usuarioService.getSociosPorEstado('moroso');
-    },
+    params: () => ({}),
+    loader: () => this.usuarioService.getSociosPorEstado('moroso'),
   });
 
-  // Novedades: todas (publicadas o no)
+  // Novedades: todas (publicadas o no) y solo las publicadas
   public novedadesResource = resource({
-    params: () => {
-      return {};
-    },
-    loader: () => {
-      return this.novedadService.getTodas();
-    },
+    params: () => ({}),
+    loader: () => this.novedadService.getTodas(),
   });
 
-  // Novedades: solo las publicadas
   public publicadasResource = resource({
-    params: () => {
-      return {};
-    },
-    loader: () => {
-      return this.novedadService.getPublicadas();
-    },
+    params: () => ({}),
+    loader: () => this.novedadService.getPublicadas(),
   });
+
+  // Si un dato falla o todavía carga, el chip no se muestra.
+  protected readonly chipSocios = computed(() => {
+    if (!this.sociosResource.hasValue()) return null;
+    const n = this.sociosResource.value()?.total ?? 0;
+    return `${n} ${n === 1 ? 'socio' : 'socios'}`;
+  });
+
+  protected readonly chipEntrenadores = computed(() => {
+    if (!this.entrenadoresResource.hasValue()) return null;
+    const n = this.entrenadoresResource.value()?.total ?? 0;
+    return `${n} ${n === 1 ? 'entrenador' : 'entrenadores'}`;
+  });
+
+  protected readonly chipMorosos = computed(() => {
+    if (!this.morososResource.hasValue()) return null;
+    const n = this.morososResource.value()?.length ?? 0;
+    return n === 0 ? 'Todos al día' : `${n} ${n === 1 ? 'moroso' : 'morosos'}`;
+  });
+
+  protected readonly chipNovedades = computed(() => {
+    if (!this.novedadesResource.hasValue() || !this.publicadasResource.hasValue()) return null;
+    const total = this.novedadesResource.value()?.length ?? 0;
+    const publicadas = this.publicadasResource.value()?.length ?? 0;
+    return `${total} novedades · ${publicadas} publicadas`;
+  });
+
+  constructor() {
+    addIcons({ card, cash, fitness, newspaper, people });
+  }
 
   public ionViewWillEnter(): void {
     this.sociosResource.reload();
