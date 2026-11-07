@@ -54,7 +54,12 @@
           @for (e of grupo.ejercicios; track e.id_detalle) {
             <article class="ejercicio">
               @if (e.gif_url) {
-                <img class="ejercicio__img" [src]="e.gif_url" [alt]="e.ejercicio" loading="lazy" />
+                <img
+                  class="ejercicio__img"
+                  [src]="urlMedia(e.gif_url)"
+                  [alt]="e.ejercicio"
+                  loading="lazy"
+                />
               } @else {
                 <div class="ejercicio__img ejercicio__img--vacia">
                   <ion-icon name="barbell" aria-hidden="true"></ion-icon>

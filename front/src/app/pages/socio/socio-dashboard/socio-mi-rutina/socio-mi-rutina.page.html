@@ -28,7 +28,7 @@
     @for (e of ejercicios(); track e.id_ejercicio) {
       <article class="ejercicio">
         @if (e.gif_url) {
-          <img [src]="e.gif_url" [alt]="e.ejercicio" width="120" />
+          <img [src]="urlMedia(e.gif_url)" [alt]="e.ejercicio" width="120" />
         }
         <h4>{{ e.ejercicio }}</h4>
         <p>{{ e.parte_cuerpo }} · {{ e.equipamiento }}</p>

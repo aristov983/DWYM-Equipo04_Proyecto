@@ -23,6 +23,7 @@ import { nombreDia } from '../../../../../models/dias';
 import { addIcons } from 'ionicons';
 import { chevronBack, barbell, calendar, personAdd } from 'ionicons/icons';
 import { Location } from '@angular/common';
+import { urlMedia } from '../../../../../models/media';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,6 +40,7 @@ export class EntrenadorRutinasDetallePage {
   readonly #rutinaService = inject(RutinaService);
   readonly #location = inject(Location);
   readonly #router = inject(Router);
+  protected readonly urlMedia = urlMedia;
 
   protected readonly rutina = resource({
     params: () => ({ id: this.id() }),

@@ -3,6 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { IonContent } from '@ionic/angular';
 import { RutinaService } from '../../../../services/rutina.service';
 import { EjercicioDelDia } from '../../../../models/rutina';
+import { urlMedia } from '../../../../models/media';
 
 const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
@@ -18,6 +19,8 @@ export class SocioMiRutinaPage {
   protected readonly dias = DIAS;
 
   protected readonly diaSeleccionado = signal(new Date().getDay() || 7);
+
+  protected readonly urlMedia = urlMedia;
 
   protected readonly ejerciciosResource = resource({
     defaultValue: [] as EjercicioDelDia[],
