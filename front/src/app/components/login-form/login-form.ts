@@ -1,14 +1,21 @@
 import { Component, output, signal } from '@angular/core';
 import { form, FormField, required, minLength, maxLength, email } from '@angular/forms/signals';
 import { Login } from '../../models/login';
+import { IonInput, IonIcon, IonNote, IonButton } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { mail, lockClosed } from 'ionicons/icons';
 
 @Component({
   selector: 'app-login-form',
-  imports: [FormField],
+  imports: [FormField, IonInput, IonIcon, IonNote, IonButton],
   templateUrl: './login-form.html',
   styleUrl: './login-form.css',
 })
 export class LoginFormComponent {
+  constructor() {
+    addIcons({ mail, lockClosed });
+  }
+
   public readonly loginSubmit = output<Login>();
 
   readonly #loginModel = signal<Login>({
