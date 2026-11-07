@@ -3,7 +3,7 @@ import { form, FormField, required, minLength, maxLength, email } from '@angular
 import { Login } from '../../models/login';
 import { IonInput, IonIcon, IonNote, IonButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { mail, lockClosed } from 'ionicons/icons';
+import { mail, lockClosed, eye, eyeOff } from 'ionicons/icons';
 
 @Component({
   selector: 'app-login-form',
@@ -13,7 +13,7 @@ import { mail, lockClosed } from 'ionicons/icons';
 })
 export class LoginFormComponent {
   constructor() {
-    addIcons({ mail, lockClosed });
+    addIcons({ mail, lockClosed, eye, eyeOff });
   }
 
   public readonly loginSubmit = output<Login>();
