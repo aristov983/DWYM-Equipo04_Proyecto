@@ -19,7 +19,7 @@ import {
   IonNote,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { barbell, chevronBack } from 'ionicons/icons';
+import { barbell, chevronBack, fitness, mail } from 'ionicons/icons';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { RutinaService } from '../../../../../services/rutina.service';
 
@@ -101,6 +101,6 @@ export class EntrenadorSociosDetallePage {
   }
 
   constructor() {
-    addIcons({ barbell, chevronBack });
+    addIcons({ barbell, chevronBack, fitness, mail });
   }
 }

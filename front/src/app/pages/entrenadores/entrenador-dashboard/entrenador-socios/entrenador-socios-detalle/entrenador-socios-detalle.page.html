@@ -1,99 +1,117 @@
-<ion-content class="ion-padding">
-  <ion-button class="volver" fill="clear" size="small" (click)="volver()">
-    <ion-icon slot="start" name="chevron-back"></ion-icon>
-    Volver
-  </ion-button>
+<ion-content>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" (click)="volver()">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-  @if (socio.isLoading()) {
-    <p class="ayuda">Cargando…</p>
-  } @else if (socio.error()) {
-    <p class="error-api" role="alert">No encontramos a ese socio.</p>
-  } @else if (socio.hasValue()) {
-    @let s = socio.value();
+    @if (socio.isLoading()) {
+      <p class="ayuda">Cargando…</p>
+    } @else if (socio.error()) {
+      <p class="error-api" role="alert">No encontramos a ese socio.</p>
+    } @else if (socio.hasValue()) {
+      @let s = socio.value();
 
-    <header class="cabecera">
-      <h1>{{ s.nombre }} {{ s.apellido }}</h1>
-      <p class="cabecera__meta">Socio desde {{ s.fecha_alta | date: 'longDate' }}</p>
-    </header>
-
-    <!-- Rutina vigente -->
-    <section class="bloque">
-      <h2 class="bloque__titulo">Rutina vigente</h2>
-
-      @if (rutinaActiva(); as r) {
-        <ion-item
-          button
-          [detail]="true"
-          [routerLink]="['/entrenador/rutinas', r.id_rutina]"
-          lines="none"
-          class="tarjeta"
-        >
-          <div class="icono-tile" slot="start">
-            <ion-icon name="barbell"></ion-icon>
-          </div>
-          <ion-label>
-            <h3>{{ r.rutina }}</h3>
-            <p>Asignada el {{ r.fecha_asignacion }}</p>
-          </ion-label>
-        </ion-item>
-        <ion-button
-          fill="outline"
-          color="danger"
-          size="small"
-          (click)="desvincular(r.id_asignacion)"
-        >
-          Desvincular
-        </ion-button>
-      } @else {
-        <div class="sin-rutina">
-          <p>Este socio no tiene una rutina tuya activa.</p>
-          <ion-button routerLink="/entrenador/rutinas/asignar" fill="outline" size="small">
-            Asignar una
-          </ion-button>
+      <header class="encabezado">
+        <div>
+          <h1>{{ s.nombre }} {{ s.apellido }}</h1>
+          <p class="pagina__intro">Socio desde {{ s.fecha_alta | date: 'longDate' }}</p>
         </div>
-      }
-    </section>
+      </header>
 
-    <!-- Perfil deportivo -->
-    <section class="bloque">
-      <h2 class="bloque__titulo">Perfil deportivo</h2>
+      <!-- Rutina vigente -->
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+          </div>
+          <div>
+            <h2>Rutina vigente</h2>
+            <p>La que le asignaste a este socio.</p>
+          </div>
+        </div>
 
-      <ion-list lines="full">
-        <ion-item>
-          <ion-label>Fecha de nacimiento</ion-label>
-          <ion-note slot="end">{{ s.fecha_nacimiento || '—' }}</ion-note>
-        </ion-item>
-        <ion-item>
-          <ion-label>Altura</ion-label>
-          <ion-note slot="end">{{ s.altura_cm ? s.altura_cm + ' cm' : '—' }}</ion-note>
-        </ion-item>
-        <ion-item>
-          <ion-label class="ion-text-wrap">Objetivo</ion-label>
-          <ion-note slot="end" class="nota-larga">{{ s.objetivo || '—' }}</ion-note>
-        </ion-item>
-      </ion-list>
-
-      @if (s.observaciones) {
-        <p class="observaciones">{{ s.observaciones }}</p>
-      }
-    </section>
-
-    <!-- Contacto -->
-    <section class="bloque">
-      <h2 class="bloque__titulo">Contacto</h2>
-
-      <ion-list lines="full">
-        <ion-item [href]="'mailto:' + s.email">
-          <ion-label>Email</ion-label>
-          <ion-note slot="end">{{ s.email }}</ion-note>
-        </ion-item>
-        @if (s.telefono) {
-          <ion-item [href]="'tel:' + s.telefono">
-            <ion-label>Teléfono</ion-label>
-            <ion-note slot="end">{{ s.telefono }}</ion-note>
+        @if (rutinaActiva(); as r) {
+          <ion-item
+            button
+            [detail]="true"
+            [routerLink]="['/entrenador/rutinas', r.id_rutina]"
+            lines="none"
+            class="rutina"
+          >
+            <ion-label>
+              <h3>{{ r.rutina }}</h3>
+              <p>Asignada el {{ r.fecha_asignacion }}</p>
+            </ion-label>
           </ion-item>
+
+          <!-- Si ya agregaste el botón "Desvincular", pegalo acá. -->
+        } @else {
+          <div class="estado-vacio">
+            <p>Este socio no tiene una rutina tuya activa.</p>
+            <ion-button
+              routerLink="/entrenador/rutinas/asignar"
+              fill="outline"
+              size="small"
+              shape="round"
+            >
+              Asignar una
+            </ion-button>
+          </div>
         }
-      </ion-list>
-    </section>
-  }
+      </section>
+
+      <!-- Perfil deportivo -->
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="fitness" aria-hidden="true"></ion-icon>
+          </div>
+          <h2>Perfil deportivo</h2>
+        </div>
+
+        <ion-list lines="full">
+          <ion-item>
+            <ion-label>Fecha de nacimiento</ion-label>
+            <ion-note slot="end">{{ s.fecha_nacimiento || '—' }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Altura</ion-label>
+            <ion-note slot="end">{{ s.altura_cm ? s.altura_cm + ' cm' : '—' }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Objetivo</ion-label>
+            <ion-note slot="end" class="nota-larga">{{ s.objetivo || '—' }}</ion-note>
+          </ion-item>
+        </ion-list>
+
+        @if (s.observaciones) {
+          <p class="observaciones">{{ s.observaciones }}</p>
+        }
+      </section>
+
+      <!-- Contacto -->
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="mail" aria-hidden="true"></ion-icon>
+          </div>
+          <h2>Contacto</h2>
+        </div>
+
+        <ion-list lines="full">
+          <ion-item [href]="'mailto:' + s.email">
+            <ion-label>Email</ion-label>
+            <ion-note slot="end">{{ s.email }}</ion-note>
+          </ion-item>
+          @if (s.telefono) {
+            <ion-item [href]="'tel:' + s.telefono">
+              <ion-label>Teléfono</ion-label>
+              <ion-note slot="end">{{ s.telefono }}</ion-note>
+            </ion-item>
+          }
+        </ion-list>
+      </section>
+    }
+  </div>
 </ion-content>
