@@ -26,7 +26,7 @@ import {
   IonSelectOption,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, chevronBack, chevronForward, personRemove } from 'ionicons/icons';
+import { add, chevronBack, chevronForward, people, personRemove, search } from 'ionicons/icons';
 import { UsuarioService } from '../../../../services/usuario.service';
 import { OrdenarUsuarioPor, OrdenUsuario, UsuarioListado } from '../../../../models/usuario';
 
@@ -144,10 +144,6 @@ export class AdminSociosPage {
   protected readonly total = computed(() => this.listado().total);
   protected readonly lastPage = computed(() => this.listado().last_page);
 
-  constructor() {
-    addIcons({ add, chevronBack, chevronForward, personRemove });
-  }
-
   // Las pages de Ionic no se destruyen al navegar: al volver de "Crear socio" o del detalle
   // este hook (y no ngOnInit) es el que corre, así el listado se actualiza.
   public ionViewWillEnter(): void {
@@ -234,5 +230,9 @@ export class AdminSociosPage {
       return e.error?.message ?? 'Ocurrió un error inesperado.';
     }
     return 'Ocurrió un error inesperado.';
+  }
+
+  constructor() {
+    addIcons({ add, chevronBack, chevronForward, people, personRemove, search });
   }
 }
