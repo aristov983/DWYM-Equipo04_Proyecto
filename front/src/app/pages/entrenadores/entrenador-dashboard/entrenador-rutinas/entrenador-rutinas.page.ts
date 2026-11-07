@@ -1,14 +1,32 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonButton, IonContent, IonIcon, IonItem, IonLabel, IonList, IonNote } from '@ionic/angular';
+import {
+  IonButton,
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonNote,
+} from '@ionic/angular';
 import { RutinaService } from '../../../../services/rutina.service';
 import { addIcons } from 'ionicons';
 import { add, barbell, chevronBack } from 'ionicons/icons';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DatePipe, IonContent, IonList, IonItem, IonLabel, IonNote, IonButton, IonIcon],
+  imports: [
+    RouterLink,
+    DatePipe,
+    IonContent,
+    IonList,
+    IonItem,
+    IonLabel,
+    IonNote,
+    IonButton,
+    IonIcon,
+  ],
   selector: 'app-entrenador-rutinas',
   styleUrl: './entrenador-rutinas.page.css',
   templateUrl: './entrenador-rutinas.page.html',
@@ -21,12 +39,11 @@ export class EntrenadorRutinasPage {
     defaultValue: [], //siempre array como default value para evitar tener q chequear undefined en el template
   });
 
-  public ionViewEnter(): void {
+  public ionViewWillEnter(): void {
     this.rutinas.reload();
   }
 
   constructor() {
-    addIcons({ add, barbell, chevronBack})
+    addIcons({ add, barbell, chevronBack });
   }
-
 }

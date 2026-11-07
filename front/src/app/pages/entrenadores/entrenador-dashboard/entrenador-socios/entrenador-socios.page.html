@@ -1,51 +1,70 @@
-<ion-content class="ion-padding">
-
-  <header class="encabezado">
-    <div>
-      <h1>Mis socios</h1>
-      <p class="encabezado__bajada">Socios con una rutina tuya activa.</p>
-    </div>
-
-    <ion-button routerLink="../rutinas/asignar" size="small" fill="outline">
-      <ion-icon slot="start" name="barbell"></ion-icon>
-      Asignar
+<ion-content>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" (click)="volver()">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
     </ion-button>
-  </header>
 
-  @if (socios.value().length > 0) {
-    <ion-searchbar
-      placeholder="Buscar socio"
-      [debounce]="200"
-      (ionInput)="busqueda.set($event.detail.value ?? '')"
-    />
-  }
+    <header class="encabezado">
+      <div>
+        <h1>Mis socios</h1>
+        <p class="pagina__intro">Socios con una rutina tuya activa.</p>
+      </div>
 
-  @if (socios.isLoading()) {
-    <p class="ayuda">Cargando…</p>
-  } @else if (socios.error()) {
-    <p class="error-api" role="alert">No pudimos cargar tus socios.</p>
-  } @else {
-    <ion-list lines="full">
-      @for (s of filtrados(); track s.id_usuario) {
-        <ion-item button [detail]="true" [routerLink]="[s.id_usuario]">
-          <ion-icon slot="start" name="person-circle" class="avatar"></ion-icon>
+      <ion-button routerLink="../rutinas/asignar" shape="round" size="small" fill="outline">
+        <ion-icon slot="start" name="barbell"></ion-icon>
+        Asignar
+      </ion-button>
+    </header>
 
-          <ion-label class="ion-text-wrap">
-            <h2>{{ s.nombre }} {{ s.apellido }}</h2>
-            <p>{{ s.rutina }}</p>
-          </ion-label>
-
-          <ion-note slot="end">desde {{ s.fecha_asignacion }}</ion-note>
-        </ion-item>
-      } @empty {
-        <div class="vacio">
-          <p>Todavía no le asignaste una rutina a nadie.</p>
-          <ion-button routerLink="../rutinas/asignar" fill="outline" size="small">
-            Asignar la primera
-          </ion-button>
+    @if (socios.isLoading()) {
+      <p class="ayuda">Cargando…</p>
+    } @else if (socios.error()) {
+      <p class="error-api" role="alert">No pudimos cargar tus socios.</p>
+    } @else if (socios.value().length === 0) {
+      <div class="estado-vacio">
+        <ion-icon name="person-circle" aria-hidden="true"></ion-icon>
+        <p>Todavía no le asignaste una rutina a nadie.</p>
+        <ion-button routerLink="../rutinas/asignar" fill="outline" size="small" shape="round">
+          Asignar la primera
+        </ion-button>
+      </div>
+    } @else {
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="person-circle" aria-hidden="true"></ion-icon>
+          </div>
+          <div>
+            <h2>Tus socios</h2>
+            <p>{{ socios.value().length }} con rutina activa</p>
+          </div>
         </div>
-      }
-    </ion-list>
-  }
 
+        <ion-searchbar
+          class="buscador"
+          placeholder="Buscar socio"
+          [debounce]="200"
+          (ionInput)="busqueda.set($event.detail.value ?? '')"
+        />
+
+        <ion-list lines="full">
+          @for (s of filtrados(); track s.id_usuario) {
+            <ion-item button [detail]="true" [routerLink]="[s.id_usuario]">
+              <ion-icon slot="start" name="person-circle" class="avatar"></ion-icon>
+
+              <ion-label class="ion-text-wrap">
+                <h3>{{ s.nombre }} {{ s.apellido }}</h3>
+                <p>{{ s.rutina }}</p>
+              </ion-label>
+
+              <ion-note slot="end">desde {{ s.fecha_asignacion }}</ion-note>
+            </ion-item>
+          } @empty {
+            <p class="ayuda">No hay socios que coincidan.</p>
+          }
+        </ion-list>
+      </section>
+    }
+  </div>
 </ion-content>

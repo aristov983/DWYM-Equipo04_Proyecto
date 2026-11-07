@@ -1,11 +1,27 @@
-import { ChangeDetectionStrategy, Component, input, inject, resource, computed } from '@angular/core';
-import { IonButton, IonContent, IonIcon, IonItem, IonLabel, IonList, IonNote, IonThumbnail } from '@ionic/angular';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  inject,
+  resource,
+  computed,
+} from '@angular/core';
+import {
+  IonButton,
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonNote,
+  IonThumbnail,
+} from '@ionic/angular';
 import { RutinaService } from '../../../../../services/rutina.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { DiaConEjercicios, RutinaEjercicio } from '../../../../../models/rutina';
 import { nombreDia } from '../../../../../models/dias';
 import { addIcons } from 'ionicons';
-import { chevronBack } from 'ionicons/icons';
+import { chevronBack, barbell, calendar, personAdd } from 'ionicons/icons';
 import { Location } from '@angular/common';
 
 @Component({
@@ -37,17 +53,17 @@ export class EntrenadorRutinasDetallePage {
 
     for (const ejercicio of datos.ejercicios) {
       const lista = grupos.get(ejercicio.dia_semana) ?? [];
-        lista.push(ejercicio);
-        grupos.set(ejercicio.dia_semana, lista);
+      lista.push(ejercicio);
+      grupos.set(ejercicio.dia_semana, lista);
     }
 
     return [...grupos.entries()]
-    .sort(([a], [b]) => a - b)
-    .map(([dia, ejercicios]) => ({
-      dia,
-      nombre:nombreDia(dia),
-      ejercicios,
-    }));
+      .sort(([a], [b]) => a - b)
+      .map(([dia, ejercicios]) => ({
+        dia,
+        nombre: nombreDia(dia),
+        ejercicios,
+      }));
   });
 
   public ionViewWillEnter(): void {
@@ -58,12 +74,11 @@ export class EntrenadorRutinasDetallePage {
     if (history.length > 1) {
       this.#location.back();
     } else {
-      void this.#router.navigateByUrl('/entrenador/rutinas')
+      void this.#router.navigateByUrl('/entrenador/rutinas');
     }
   }
 
-  constructor(){
-    addIcons({ chevronBack})
+  constructor() {
+    addIcons({ chevronBack });
   }
-
 }

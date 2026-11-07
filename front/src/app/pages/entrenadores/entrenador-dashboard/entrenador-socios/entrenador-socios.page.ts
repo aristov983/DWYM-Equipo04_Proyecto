@@ -1,7 +1,22 @@
-import { ChangeDetectionStrategy, Component, computed, inject, resource, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import {
-  IonButton, IonContent, IonIcon, IonItem, IonLabel, IonList, IonNote, IonSearchbar,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  resource,
+  signal,
+} from '@angular/core';
+import { Location } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
+import {
+  IonButton,
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonNote,
+  IonSearchbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { barbell, personCircle } from 'ionicons/icons';
@@ -11,7 +26,14 @@ import { UsuarioService } from '../../../../services/usuario.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterLink,
-    IonContent, IonList, IonItem, IonLabel, IonNote, IonButton, IonIcon, IonSearchbar,
+    IonContent,
+    IonList,
+    IonItem,
+    IonLabel,
+    IonNote,
+    IonButton,
+    IonIcon,
+    IonSearchbar,
   ],
   selector: 'app-entrenador-socios',
   styleUrl: './entrenador-socios.page.css',
@@ -19,6 +41,8 @@ import { UsuarioService } from '../../../../services/usuario.service';
 })
 export class EntrenadorSociosPage {
   readonly #usuarioService = inject(UsuarioService);
+  readonly #location = inject(Location);
+  readonly #router = inject(Router);
 
   // solo_mios = true: solo los socios con una rutina mia activa.
   protected readonly socios = resource({
@@ -27,6 +51,14 @@ export class EntrenadorSociosPage {
   });
 
   protected readonly busqueda = signal('');
+
+  protected volver(): void {
+    if (history.length > 1) {
+      this.#location.back();
+    } else {
+      void this.#router.navigateByUrl('/entrenador');
+    }
+  }
 
   protected readonly filtrados = computed(() => {
     const texto = this.busqueda().trim().toLowerCase();

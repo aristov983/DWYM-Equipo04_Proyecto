@@ -1,0 +1,278 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+}
+
+.volver {
+  align-self: flex-start;
+  margin-inline-start: -8px;
+}
+
+/* ===== CABECERA ===== */
+
+.cabecera h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+.intro {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ===== PANELES ===== */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: 20px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgb(11 31 59 / 5%);
+}
+
+.panel__titulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.panel__titulo h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.panel__titulo p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+ion-input,
+ion-textarea {
+  --border-radius: 12px;
+  --border-color: var(--color-border);
+}
+
+/* ===== DÍAS ===== */
+
+.dias {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.dia {
+  flex: 0 0 auto;
+  min-width: 52px;
+  padding: 9px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.dia:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+.dia--activo {
+  background: var(--ion-color-primary);
+  border-color: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast, #fff);
+}
+
+.dia__cuenta {
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 12%);
+  font-size: 0.7rem;
+}
+
+.dia--activo .dia__cuenta {
+  background: rgb(255 255 255 / 25%);
+}
+
+/* ===== BÚSQUEDA ===== */
+
+.buscador {
+  --border-radius: 12px;
+  padding: 0;
+}
+
+.destino {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.resultados {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resultado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.resultado:first-child {
+  border-top: 0;
+}
+
+.resultado__texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.resultado__texto span {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+/* ===== RUTINA ARMADA ===== */
+
+.dia-titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+}
+
+.dia-titulo span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.ejercicio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 14px;
+
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.ejercicio__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ejercicio__cabecera h4 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.ejercicio__campos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 420px) {
+  .ejercicio__campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  padding: 28px 16px;
+
+  border: 2px dashed var(--color-border);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.vacio ion-icon {
+  font-size: 32px;
+}
+
+.vacio p {
+  margin: 0;
+}
+
+/* ===== BARRA DE GUARDADO ===== */
+
+.pendientes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.barra {
+  position: sticky;
+  bottom: 12px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 12px 16px;
+
+  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(11 31 59 / 12%);
+}
+
+.barra__resumen {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.barra__resumen span {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.barra ion-button {
+  margin: 0;
+}

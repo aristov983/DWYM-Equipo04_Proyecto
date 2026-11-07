@@ -1,51 +1,12 @@
-.encabezado {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.encabezado h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.5rem;
-}
-
-.encabezado__bajada {
-  margin: 0;
-  color: var(--ion-color-medium, #6b7280);
-  font-size: 0.9rem;
-}
-
-ion-searchbar {
+.buscador {
+  --border-radius: 12px;
+  --background: var(--color-surface-muted);
   --box-shadow: none;
-  --background: #f1f4f8;
-  padding-inline: 0;
-  margin: 0.75rem 0;
+  padding: 0;
 }
 
 .avatar {
   font-size: 2rem;
-  color: var(--ion-color-medium);
+  color: var(--color-muted);
   margin-inline-end: 0.75rem;
-}
-
-.vacio {
-  padding: 2.5rem 1rem;
-  text-align: center;
-  color: var(--ion-color-medium, #6b7280);
-}
-
-.vacio p {
-  margin: 0 0 1rem;
-}
-
-.ayuda,
-.error-api {
-  padding: 1rem 0;
-  color: var(--ion-color-medium, #6b7280);
-}
-
-.error-api {
-  color: var(--ion-color-danger, #b91c1c);
 }

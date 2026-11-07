@@ -1,56 +1,65 @@
-<ion-content class="ion-padding">
-
-  <ion-button class="volver" fill="clear" size="small" routerLink="/entrenador">
-    <ion-icon slot="start" name="chevron-back"></ion-icon>
-    Volver
-  </ion-button>
-
-  <header class="encabezado">
-    <div>
-      <h1>Mis rutinas</h1>
-      <p class="encabezado__bajada">Plantillas que podés asignar a tus socios.</p>
-    </div>
-
-    <ion-button routerLink="nueva" size="small">
-      <ion-icon slot="start" name="add"></ion-icon>
-      Nueva rutina
+<ion-content>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/entrenador">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
     </ion-button>
-  </header>
 
-  @if (rutinas.isLoading()) {
-    <p class="ayuda">Cargando…</p>
-  } @else if (rutinas.error()) {
-    <p class="error-api" role="alert">No pudimos cargar tus rutinas.</p>
-  } @else {
-    <ion-list lines="full">
-      @for (r of rutinas.value(); track r.id_rutina) {
-        <ion-item button [detail]="true" [routerLink]="[r.id_rutina]">
-          <div class="icono-tile" slot="start">
-            <ion-icon name="barbell"></ion-icon>
+    <header class="encabezado">
+      <div>
+        <h1>Mis rutinas</h1>
+        <p class="pagina__intro">Plantillas que podés asignar a tus socios.</p>
+      </div>
+
+      <ion-button routerLink="nueva" shape="round" size="small">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Nueva rutina
+      </ion-button>
+    </header>
+
+    @if (rutinas.isLoading()) {
+      <p class="ayuda">Cargando…</p>
+    } @else if (rutinas.error()) {
+      <p class="error-api" role="alert">No pudimos cargar tus rutinas.</p>
+    } @else if (rutinas.value().length === 0) {
+      <div class="estado-vacio">
+        <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+        <p>Todavía no creaste ninguna rutina.</p>
+        <ion-button routerLink="nueva" fill="outline" size="small" shape="round">
+          Crear la primera
+        </ion-button>
+      </div>
+    } @else {
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="barbell" aria-hidden="true"></ion-icon>
           </div>
-
-          <ion-label>
-            <h2>{{ r.nombre }}</h2>
-            <p>
-              {{ r.ejercicios }} {{ r.ejercicios === 1 ? 'ejercicio' : 'ejercicios' }}
-              · {{ r.dias }} {{ r.dias === 1 ? 'día' : 'días' }}
-              @if (r.asignaciones > 0) {
-                · {{ r.asignaciones }} asignada{{ r.asignaciones === 1 ? '' : 's' }}
-              }
-            </p>
-          </ion-label>
-
-          <ion-note slot="end">{{ r.fecha_creacion | date: 'dd/MM/yy' }}</ion-note>
-        </ion-item>
-      } @empty {
-        <div class="vacio">
-          <p>Todavía no creaste ninguna rutina.</p>
-          <ion-button routerLink="nueva" fill="outline" size="small">
-            Crear la primera
-          </ion-button>
+          <div>
+            <h2>Plantillas</h2>
+            <p>{{ rutinas.value().length }} en total</p>
+          </div>
         </div>
-      }
-    </ion-list>
-  }
 
+        <ion-list lines="full">
+          @for (r of rutinas.value(); track r.id_rutina) {
+            <ion-item button [detail]="true" [routerLink]="[r.id_rutina]">
+              <ion-label class="ion-text-wrap">
+                <h3>{{ r.nombre }}</h3>
+                <p>
+                  {{ r.ejercicios }} {{ r.ejercicios === 1 ? 'ejercicio' : 'ejercicios' }} ·
+                  {{ r.dias }} {{ r.dias === 1 ? 'día' : 'días' }}
+                  @if (r.asignaciones > 0) {
+                    · {{ r.asignaciones }} asignada{{ r.asignaciones === 1 ? '' : 's' }}
+                  }
+                </p>
+              </ion-label>
+
+              <ion-note slot="end">{{ r.fecha_creacion | date: 'dd/MM/yy' }}</ion-note>
+            </ion-item>
+          }
+        </ion-list>
+      </section>
+    }
+  </div>
 </ion-content>

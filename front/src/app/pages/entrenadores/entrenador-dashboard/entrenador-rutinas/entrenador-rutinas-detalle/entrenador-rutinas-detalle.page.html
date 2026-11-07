@@ -1,61 +1,89 @@
-<ion-content class="ion-padding">
+<ion-content>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" (click)="volver()">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-  <ion-button class="volver" fill="clear" size="small" (click)="volver()">
-    <ion-icon slot="start" name="chevron-back"></ion-icon>
-    Volver
-  </ion-button>
+    @if (rutina.isLoading()) {
+      <p class="ayuda">Cargando…</p>
+    } @else if (rutina.error()) {
+      <p class="error-api" role="alert">No encontramos esa rutina.</p>
+    } @else if (rutina.hasValue()) {
+      @let r = rutina.value();
 
-  @if (rutina.isLoading()) {
-    <p class="ayuda">Cargando…</p>
-  } @else if (rutina.error()) {
-    <p class="error-api" role="alert">No encontramos esa rutina.</p>
-  } @else if (rutina.hasValue()) {
-    @let r = rutina.value();
+      <header class="encabezado">
+        <div>
+          <h1>{{ r.nombre }}</h1>
+          @if (r.descripcion) {
+            <p class="pagina__intro">{{ r.descripcion }}</p>
+          }
+          <p class="meta">
+            <span class="pastilla">
+              {{ r.ejercicios.length }} {{ r.ejercicios.length === 1 ? 'ejercicio' : 'ejercicios' }}
+            </span>
+            <span class="pastilla">
+              {{ porDia().length }} {{ porDia().length === 1 ? 'día' : 'días' }}
+            </span>
+          </p>
+        </div>
 
-    <header class="cabecera">
-      <h1>{{ r.nombre }}</h1>
-      @if (r.descripcion) {
-        <p class="cabecera__desc">{{ r.descripcion }}</p>
-      }
-      <p class="cabecera__meta">
-        {{ r.ejercicios.length }} ejercicios · {{ porDia().length }} día{{ porDia().length === 1 ? '' : 's' }}
-      </p>
-    </header>
+        <ion-button
+          shape="round"
+          size="small"
+          [href]="'/entrenador/rutinas/asignar?rutina=' + r.id_rutina"
+        >
+          <ion-icon slot="start" name="person-add"></ion-icon>
+          Asignar
+        </ion-button>
+      </header>
 
-    @for (grupo of porDia(); track grupo.dia) {
-      <section class="dia">
-        <h2 class="dia__titulo">{{ grupo.nombre }}</h2>
+      @for (grupo of porDia(); track grupo.dia) {
+        <section class="panel">
+          <div class="panel__titulo">
+            <div class="icono-tile">
+              <ion-icon name="calendar" aria-hidden="true"></ion-icon>
+            </div>
+            <h2>{{ grupo.nombre }}</h2>
+            <span class="panel__meta">
+              {{ grupo.ejercicios.length }}
+              {{ grupo.ejercicios.length === 1 ? 'ejercicio' : 'ejercicios' }}
+            </span>
+          </div>
 
-        <ion-list lines="full">
           @for (e of grupo.ejercicios; track e.id_detalle) {
-            <ion-item>
+            <article class="ejercicio">
               @if (e.gif_url) {
-                <ion-thumbnail slot="start">
-                  <img [src]="e.gif_url" [alt]="e.ejercicio" loading="lazy" />
-                </ion-thumbnail>
+                <img class="ejercicio__img" [src]="e.gif_url" [alt]="e.ejercicio" loading="lazy" />
+              } @else {
+                <div class="ejercicio__img ejercicio__img--vacia">
+                  <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+                </div>
               }
 
-              <ion-label class="ion-text-wrap">
+              <div class="ejercicio__texto">
                 <h3>{{ e.ejercicio }}</h3>
                 <p>{{ e.parte_cuerpo }} · {{ e.equipamiento }}</p>
                 @if (e.observaciones) {
-                  <p class="obs">{{ e.observaciones }}</p>
+                  <p class="ejercicio__obs">{{ e.observaciones }}</p>
                 }
-              </ion-label>
+              </div>
 
-              <ion-note slot="end" class="series">
-                {{ e.series }} × {{ e.repeticiones }}
+              <div class="ejercicio__dosis">
+                <strong>{{ e.series }} × {{ e.repeticiones }}</strong>
                 @if (e.descanso_segundos) {
-                  <span class="descanso">{{ e.descanso_segundos }}s</span>
+                  <span>{{ e.descanso_segundos }} s</span>
                 }
-              </ion-note>
-            </ion-item>
+              </div>
+            </article>
           }
-        </ion-list>
-      </section>
-    } @empty {
-      <p class="ayuda">Esta rutina no tiene ejercicios cargados.</p>
+        </section>
+      } @empty {
+        <div class="estado-vacio">
+          <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+          <p>Esta rutina no tiene ejercicios cargados.</p>
+        </div>
+      }
     }
-  }
-
+  </div>
 </ion-content>

@@ -1,20 +1,40 @@
 import {
-  ChangeDetectionStrategy, Component, computed, inject, input, resource,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  resource,
 } from '@angular/core';
 import { DatePipe, Location } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import {
-  IonButton, IonContent, IonIcon, IonItem, IonLabel, IonList, IonNote,
+  AlertController,
+  IonButton,
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonNote,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { barbell, chevronBack } from 'ionicons/icons';
+import { barbell, chevronBack, fitness, mail } from 'ionicons/icons';
 import { UsuarioService } from '../../../../../services/usuario.service';
+import { RutinaService } from '../../../../../services/rutina.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    RouterLink, DatePipe,
-    IonContent, IonList, IonItem, IonLabel, IonNote, IonButton, IonIcon,
+    RouterLink,
+    DatePipe,
+    IonContent,
+    IonList,
+    IonItem,
+    IonLabel,
+    IonNote,
+    IonButton,
+    IonIcon,
   ],
   selector: 'app-entrenador-socios-detalle',
   styleUrl: './entrenador-socios-detalle.page.css',
@@ -29,6 +49,9 @@ export class EntrenadorSociosDetallePage {
   readonly #location = inject(Location);
   readonly #router = inject(Router);
 
+  readonly #rutinaService = inject(RutinaService);
+  readonly #alertController = inject(AlertController);
+
   protected readonly socio = resource({
     params: () => ({ id: this.id() }),
     loader: async ({ params }) => this.#usuarioService.getSocio(params.id),
@@ -40,8 +63,8 @@ export class EntrenadorSociosDetallePage {
     defaultValue: [],
   });
 
-  protected readonly rutinaActiva = computed(() =>
-    this.asignados.value().find((s) => s.id_usuario === this.id()) ?? null,
+  protected readonly rutinaActiva = computed(
+    () => this.asignados.value().find((s) => s.id_usuario === this.id()) ?? null,
   );
 
   public ionViewWillEnter(): void {
@@ -57,7 +80,27 @@ export class EntrenadorSociosDetallePage {
     }
   }
 
+  protected async desvincular(idAsignacion: number | null): Promise<void> {
+    if (idAsignacion === null) return;
+
+    const alerta = await this.#alertController.create({
+      header: 'Desvincular rutina',
+      message: 'El socio dejará de ver esta rutina. ¿Continuar?',
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        { text: 'Desvincular', role: 'confirm' },
+      ],
+    });
+
+    await alerta.present();
+    const { role } = await alerta.onDidDismiss();
+    if (role !== 'confirm') return;
+
+    await this.#rutinaService.desvincularRutina(idAsignacion);
+    this.asignados.reload();
+  }
+
   constructor() {
-    addIcons({ barbell, chevronBack });
+    addIcons({ barbell, chevronBack, fitness, mail });
   }
 }
