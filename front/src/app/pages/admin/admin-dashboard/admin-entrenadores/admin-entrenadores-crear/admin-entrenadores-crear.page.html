@@ -1,11 +1,21 @@
 <ion-content>
-<h2>Nuevo entrenador</h2>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin/entrenadores">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-@if (error(); as mensaje) {
-  <p class="error-api">{{ mensaje }}</p>
-}
+    <header class="encabezado">
+      <div>
+        <h1>Nuevo entrenador</h1>
+        <p class="pagina__intro">Cargá los datos para dar de alta a un entrenador.</p>
+      </div>
+    </header>
 
-<app-entrenadores-form (entrenadorSubmit)="onGuardarEntrenador($event)" />
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
+    }
 
-<p><a routerLink="/admin/entrenadores">Volver al listado</a></p>
+    <app-entrenadores-form (entrenadorSubmit)="onGuardarEntrenador($event)" />
+  </div>
 </ion-content>
