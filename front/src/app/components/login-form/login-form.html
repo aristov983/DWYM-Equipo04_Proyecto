@@ -1,58 +1,54 @@
 <form class="form login-form" novalidate (submit)="submitForm($event)">
   <div class="campo">
-    <label for="email">Correo electrónico</label>
-
-    <input
-      id="email"
+    <ion-input
+      label="Email:"
       type="email"
-      placeholder="nombre@ejemplo.com"
-      autocomplete="email"
+      id="email"
+      placeholder="ejemplo@mail.com"
       [formField]="loginForm.email"
-      [class.invalid]="loginForm.email().touched() && loginForm.email().invalid()"
-    />
-
-    <small class="ayuda"> Ingresá el correo asociado a tu cuenta. </small>
+      [class.ion-invalid]="loginForm.email().invalid()"
+      [class.ion-touched]="loginForm.email().touched()"
+    >
+      <ion-icon slot="start" name="mail" aria-hidden="true"></ion-icon>
+    </ion-input>
 
     @if (loginForm.email().touched() && loginForm.email().invalid()) {
-      <output>
+      <ion-note color="danger">
         {{ loginForm.email().errors()[0].message }}
-      </output>
+      </ion-note>
     }
   </div>
-
   <div class="campo">
-    <div class="login-password-label">
-      <label for="password">Contraseña</label>
-    </div>
-
-    <div class="campo-password">
-      <input
-        id="password"
-        [type]="verPassword() ? 'text' : 'password'"
-        placeholder="Ingresá tu contraseña"
-        autocomplete="current-password"
-        [formField]="loginForm.password"
-        [class.invalid]="loginForm.password().touched() && loginForm.password().invalid()"
-      />
-      <!-- type="button" para que no dispare el submit del formulario. -->
-      <button
-        type="button"
-        class="btn-ojo"
+    <ion-input
+      label="Contraseña:"
+      [type]="verPassword() ? 'text' : 'password'"
+      id="password"
+      placeholder=""
+      [formField]="loginForm.password"
+      [class.ion-invalid]="loginForm.password().invalid()"
+      [class.ion-touched]="loginForm.password().touched()"
+    >
+      <ion-icon slot="start" name="lock-closed" aria-hidden="true"></ion-icon>
+      <ion-button
+        fill="clear"
+        slot="end"
+        aria-label="Mostrar u ocultar contraseña"
         (click)="togglePassword()"
-        [attr.aria-label]="verPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
       >
-        <img [src]="verPassword() ? 'eye-slash.svg' : 'eye.svg'" alt="" />
-      </button>
-    </div>
+        <ion-icon
+          slot="icon-only"
+          [name]="verPassword() ? 'eye-off' : 'eye'"
+          aria-hidden="true"
+        ></ion-icon>
+      </ion-button>
+    </ion-input>
 
     @if (loginForm.password().touched() && loginForm.password().invalid()) {
-      <output>
+      <ion-note color="danger">
         {{ loginForm.password().errors()[0].message }}
-      </output>
+      </ion-note>
     }
   </div>
 
-  <button class="btn-primary" type="submit">
-    Iniciar sesión
-  </button>
+  <ion-button type="submit" expand="block"> Iniciar Sesión </ion-button>
 </form>

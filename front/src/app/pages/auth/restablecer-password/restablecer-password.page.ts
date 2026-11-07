@@ -75,4 +75,8 @@ export class RestablecerPasswordPage {
     }
     return 'Ocurrió un error inesperado.';
   }
+
+  constructor(){
+    addIcons({ chevronBack})
+  }
 }
