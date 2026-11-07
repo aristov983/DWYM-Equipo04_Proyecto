@@ -15,7 +15,7 @@
   max-width: 1040px;
   height: 100%;
   max-height: 620px;
-  overflow: hidden;              /* recorta el banner contra los bordes */
+  overflow: hidden; /* recorta el banner contra los bordes */
   border-radius: 24px;
   background: #fff;
   box-shadow: 0 24px 60px rgba(13, 43, 82, 0.16);
@@ -125,5 +125,37 @@
 
   .login__banner {
     display: none;
+  }
+}
+
+/* --- Modo oscuro --- */
+@media (prefers-color-scheme: dark) {
+  .login-fondo {
+    background: var(--ion-background-color);
+  }
+
+  .login {
+    background: var(--color-surface);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+  }
+
+  /* El azul de marca (#3966a1 / #16447e) casi no se lee sobre fondo oscuro. */
+  .login__titulo {
+    color: #8fb4e8;
+  }
+
+  .login__error {
+    background: #3b1d1d;
+    border-color: #7f1d1d;
+  }
+
+  ion-button[fill='clear'] {
+    --color: #8fb4e8; /* "¿Olvidaste tu contraseña?" */
+  }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 860px) {
+  .login-fondo {
+    background: var(--color-surface);
   }
 }
