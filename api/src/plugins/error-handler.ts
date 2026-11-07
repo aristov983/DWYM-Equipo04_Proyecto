@@ -47,6 +47,10 @@ export default fp(async (fastify) => {
 					message = "El nombre del plan ya se encuentra en uso.";
 					break;
 
+				case "uq_rutinas_entrenador_nombre":
+					message = "Ya tenés una rutina con ese nombre.";
+					break;
+
 				default:
 					message = "El recurso ya se encuentra registrado.";
 					break;
@@ -57,6 +61,12 @@ export default fp(async (fastify) => {
 		if (err.code === "23514" && err.constraint === "ck_pagos_fecha") {
 			statusCode = 400;
 			message = "La fecha de pago no puede ser posterior a hoy.";
+		}
+
+		//restriccion FOREIGN KEY de PostgreSQL
+		if (err.code === "23503" && err.constraint === "fk_detalle_ejercicio") {
+			statusCode = 400;
+			message = "Alguno de los ejercicios indicados no existe.";
 		}
 
 		if (statusCode >= 500) {
