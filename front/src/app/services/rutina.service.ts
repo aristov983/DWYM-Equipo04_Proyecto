@@ -66,4 +66,10 @@ export class RutinaService {
       }),
     );
   }
+
+  public async desvincularRutina(idAsignacion: number) {
+    return firstValueFrom(
+      this.#httpClient.delete(`${this.#rutinaUrl}/asignaciones/${idAsignacion}`),
+    );
+  }
 }

@@ -1,5 +1,4 @@
 <ion-content class="ion-padding">
-
   <ion-button class="volver" fill="clear" size="small" (click)="volver()">
     <ion-icon slot="start" name="chevron-back"></ion-icon>
     Volver
@@ -14,9 +13,7 @@
 
     <header class="cabecera">
       <h1>{{ s.nombre }} {{ s.apellido }}</h1>
-      <p class="cabecera__meta">
-        Socio desde {{ s.fecha_alta | date: 'longDate' }}
-      </p>
+      <p class="cabecera__meta">Socio desde {{ s.fecha_alta | date: 'longDate' }}</p>
     </header>
 
     <!-- Rutina vigente -->
@@ -39,6 +36,14 @@
             <p>Asignada el {{ r.fecha_asignacion }}</p>
           </ion-label>
         </ion-item>
+        <ion-button
+          fill="outline"
+          color="danger"
+          size="small"
+          (click)="desvincular(r.id_asignacion)"
+        >
+          Desvincular
+        </ion-button>
       } @else {
         <div class="sin-rutina">
           <p>Este socio no tiene una rutina tuya activa.</p>
@@ -91,5 +96,4 @@
       </ion-list>
     </section>
   }
-
 </ion-content>

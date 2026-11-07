@@ -1,10 +1,78 @@
 <ion-content>
-  <h1>Dashboard del entrenador</h1>
+  <div class="page-container">
+    <h1 class="saludo">Hola, {{ authService.user()?.nombre }}</h1>
+    <p class="intro">¿Qué querés hacer hoy?</p>
 
-  <ul>
-    <li><a routerLink="rutinas">Mis rutinas</a></li>
-    <li><a routerLink="rutinas/nueva">Nueva rutina</a></li>
-    <li><a routerLink="rutinas/asignar">Asignar rutina</a></li>
-    <li><a routerLink="socios">Mis socios</a></li>
-  </ul>
+    <div class="accesos">
+      <!-- MIS RUTINAS -->
+      <ion-card button [routerLink]="['rutinas']" class="acceso">
+        <div class="acceso__media tono-0">
+          <ion-icon class="acceso__icono" name="barbell" aria-hidden="true"></ion-icon>
+          @if (chipRutinas(); as chip) {
+            <span class="acceso__chip">{{ chip }}</span>
+          }
+        </div>
+
+        <ion-card-header>
+          <ion-card-title class="acceso__titulo">Mis rutinas</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p class="acceso__texto">Revisá y organizá tus plantillas de entrenamiento.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- NUEVA RUTINA -->
+      <ion-card button [routerLink]="['rutinas/nueva']" class="acceso">
+        <div class="acceso__media tono-1">
+          <ion-icon class="acceso__icono" name="add-circle" aria-hidden="true"></ion-icon>
+          <span class="acceso__chip">Nueva</span>
+        </div>
+
+        <ion-card-header>
+          <ion-card-title class="acceso__titulo">Nueva rutina</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p class="acceso__texto">Armá una plantilla por días con ejercicios del catálogo.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- ASIGNAR RUTINA -->
+      <ion-card button [routerLink]="['rutinas/asignar']" class="acceso">
+        <div class="acceso__media tono-2">
+          <ion-icon class="acceso__icono" name="person-add" aria-hidden="true"></ion-icon>
+          @if (chipSinRutina(); as chip) {
+            <span class="acceso__chip">{{ chip }}</span>
+          }
+        </div>
+
+        <ion-card-header>
+          <ion-card-title class="acceso__titulo">Asignar rutina</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p class="acceso__texto">Elegí una plantilla y asignásela a uno de tus socios.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- MIS SOCIOS -->
+      <ion-card button [routerLink]="['socios']" class="acceso">
+        <div class="acceso__media tono-0">
+          <ion-icon class="acceso__icono" name="people" aria-hidden="true"></ion-icon>
+          @if (chipSocios(); as chip) {
+            <span class="acceso__chip">{{ chip }}</span>
+          }
+        </div>
+
+        <ion-card-header>
+          <ion-card-title class="acceso__titulo">Mis socios</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p class="acceso__texto">Consultá el perfil y la rutina vigente de cada socio.</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
 </ion-content>
