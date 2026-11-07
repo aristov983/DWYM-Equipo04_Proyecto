@@ -1,14 +1,17 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { IonContent } from '@ionic/angular';
+import { IonContent, IonButton, IonIcon } from '@ionic/angular';
 import { RutinaService } from '../../../../services/rutina.service';
 import { EjercicioDelDia } from '../../../../models/rutina';
 import { urlMedia } from '../../../../models/media';
+import { RouterLink } from '@angular/router';
+import { addIcons } from 'ionicons';
+import { barbell, chevronBack } from 'ionicons/icons';
 
 const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
 @Component({
-  imports: [IonContent],
+  imports: [RouterLink, IonContent, IonButton, IonIcon],
   selector: 'app-socio-mi-rutina',
   styleUrl: './socio-mi-rutina.page.css',
   templateUrl: './socio-mi-rutina.page.html',
@@ -21,6 +24,8 @@ export class SocioMiRutinaPage {
   protected readonly diaSeleccionado = signal(new Date().getDay() || 7);
 
   protected readonly urlMedia = urlMedia;
+
+  protected readonly diaActual = computed(() => DIAS[this.diaSeleccionado() - 1]);
 
   protected readonly ejerciciosResource = resource({
     defaultValue: [] as EjercicioDelDia[],
@@ -47,5 +52,9 @@ export class SocioMiRutinaPage {
 
   public ionViewWillEnter(): void {
     this.ejerciciosResource.reload();
+  }
+
+  constructor() {
+    addIcons({ barbell, chevronBack });
   }
 }
