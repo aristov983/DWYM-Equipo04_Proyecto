@@ -1,101 +1,123 @@
-<ion-content class="ion-padding">
+<ion-content>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" [routerLink]="authService.homeUrl()">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-  <ion-button class="volver" fill="clear" size="small" [routerLink]="authService.homeUrl()">
-    <ion-icon slot="start" name="chevron-back"></ion-icon>
-    Volver
-  </ion-button>
+    <header class="encabezado">
+      <div>
+        <h1>Mi cuenta</h1>
+        <p class="pagina__intro">Tus datos de contacto y la gestión de tu cuenta.</p>
+      </div>
+    </header>
 
-  <h2>Mi cuenta</h2>
-
-  @if (error(); as mensaje) {
-    <ion-text color="danger">
-      <p>{{ mensaje }}</p>
-    </ion-text>
-  }
-
-  @if (guardado()) {
-    <ion-text color="success">
-      <p>Tus datos se guardaron.</p>
-    </ion-text>
-  }
-
-  <form novalidate (submit)="submitForm($event)">
-    <ion-input
-      label="Nombre"
-      labelPlacement="floating"
-      fill="outline"
-      type="text"
-      autocomplete="given-name"
-      [formField]="datosForm.nombre"
-      [class.ion-invalid]="datosForm.nombre().invalid()"
-      [class.ion-touched]="datosForm.nombre().touched()"
-    ></ion-input>
-    @if (datosForm.nombre().touched() && datosForm.nombre().invalid()) {
-      <ion-note color="danger">{{ datosForm.nombre().errors()[0].message }}</ion-note>
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
     }
 
-    <ion-input
-      label="Apellido"
-      labelPlacement="floating"
-      fill="outline"
-      type="text"
-      autocomplete="family-name"
-      [formField]="datosForm.apellido"
-      [class.ion-invalid]="datosForm.apellido().invalid()"
-      [class.ion-touched]="datosForm.apellido().touched()"
-    ></ion-input>
-    @if (datosForm.apellido().touched() && datosForm.apellido().invalid()) {
-      <ion-note color="danger">{{ datosForm.apellido().errors()[0].message }}</ion-note>
+    @if (guardado()) {
+      <ion-text color="success">
+        <p role="status">Tus datos se guardaron.</p>
+      </ion-text>
     }
 
-    <ion-input
-      label="Email"
-      labelPlacement="floating"
-      fill="outline"
-      type="email"
-      inputmode="email"
-      autocomplete="email"
-      [formField]="datosForm.email"
-      [class.ion-invalid]="datosForm.email().invalid()"
-      [class.ion-touched]="datosForm.email().touched()"
-    ></ion-input>
-    @if (datosForm.email().touched() && datosForm.email().invalid()) {
-      <ion-note color="danger">{{ datosForm.email().errors()[0].message }}</ion-note>
-    }
+    <!-- DATOS PERSONALES -->
+    <section class="panel">
+      <div class="panel__titulo">
+        <div class="icono-tile">
+          <ion-icon name="person" aria-hidden="true"></ion-icon>
+        </div>
+        <div>
+          <h2>Datos personales</h2>
+          <p>Los usamos para contactarte.</p>
+        </div>
+      </div>
 
-    <ion-input
-      label="Teléfono"
-      labelPlacement="floating"
-      fill="outline"
-      type="tel"
-      inputmode="tel"
-      autocomplete="tel"
-      helperText="Opcional."
-      [formField]="datosForm.telefono"
-      [class.ion-invalid]="datosForm.telefono().invalid()"
-      [class.ion-touched]="datosForm.telefono().touched()"
-    ></ion-input>
-    @if (datosForm.telefono().touched() && datosForm.telefono().invalid()) {
-      <ion-note color="danger">{{ datosForm.telefono().errors()[0].message }}</ion-note>
-    }
+      <form novalidate (submit)="submitForm($event)">
+        <ion-input
+          label="Nombre"
+          labelPlacement="floating"
+          fill="outline"
+          type="text"
+          autocomplete="given-name"
+          [formField]="datosForm.nombre"
+          [class.ion-invalid]="datosForm.nombre().invalid()"
+          [class.ion-touched]="datosForm.nombre().touched()"
+        ></ion-input>
+        @if (datosForm.nombre().touched() && datosForm.nombre().invalid()) {
+          <ion-note color="danger">{{ datosForm.nombre().errors()[0].message }}</ion-note>
+        }
 
-    <ion-button type="submit" expand="block">Guardar cambios</ion-button>
-  </form>
+        <ion-input
+          label="Apellido"
+          labelPlacement="floating"
+          fill="outline"
+          type="text"
+          autocomplete="family-name"
+          [formField]="datosForm.apellido"
+          [class.ion-invalid]="datosForm.apellido().invalid()"
+          [class.ion-touched]="datosForm.apellido().touched()"
+        ></ion-input>
+        @if (datosForm.apellido().touched() && datosForm.apellido().invalid()) {
+          <ion-note color="danger">{{ datosForm.apellido().errors()[0].message }}</ion-note>
+        }
 
-  <ion-card color="light">
-    <ion-card-header>
-      <ion-card-title>Eliminar mi cuenta</ion-card-title>
-    </ion-card-header>
+        <ion-input
+          label="Email"
+          labelPlacement="floating"
+          fill="outline"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          [formField]="datosForm.email"
+          [class.ion-invalid]="datosForm.email().invalid()"
+          [class.ion-touched]="datosForm.email().touched()"
+        ></ion-input>
+        @if (datosForm.email().touched() && datosForm.email().invalid()) {
+          <ion-note color="danger">{{ datosForm.email().errors()[0].message }}</ion-note>
+        }
 
-    <ion-card-content>
-      <p>
+        <ion-input
+          label="Teléfono"
+          labelPlacement="floating"
+          fill="outline"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          helperText="Opcional."
+          [formField]="datosForm.telefono"
+          [class.ion-invalid]="datosForm.telefono().invalid()"
+          [class.ion-touched]="datosForm.telefono().touched()"
+        ></ion-input>
+        @if (datosForm.telefono().touched() && datosForm.telefono().invalid()) {
+          <ion-note color="danger">{{ datosForm.telefono().errors()[0].message }}</ion-note>
+        }
+
+        <ion-button type="submit" expand="block" shape="round">Guardar cambios</ion-button>
+      </form>
+    </section>
+
+    <!-- ELIMINAR CUENTA -->
+    <section class="panel panel--peligro">
+      <div class="panel__titulo">
+        <div class="icono-tile">
+          <ion-icon name="warning" aria-hidden="true"></ion-icon>
+        </div>
+        <div>
+          <h2>Eliminar mi cuenta</h2>
+          <p>Esta acción no se puede deshacer.</p>
+        </div>
+      </div>
+
+      <p class="aviso">
         Se borrarán tus datos personales de forma permanente y no vas a poder volver a iniciar
         sesión. El historial se conserva sin información que te identifique.
       </p>
 
-      <ion-button color="danger" expand="block" (click)="borrarMiCuenta()">
+      <ion-button color="danger" fill="outline" shape="round" (click)="borrarMiCuenta()">
         Eliminar mi cuenta
       </ion-button>
-    </ion-card-content>
-  </ion-card>
+    </section>
+  </div>
 </ion-content>
