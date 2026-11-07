@@ -1,6 +1,6 @@
 <div class="novedades">
   @for (n of novedades(); track n.id_novedad; let i = $index) {
-    <ion-card button [routerLink]="['/novedades', n.id_novedad]" class="novedad">
+    <ion-card button (click)="abrir(n, i)" class="novedad">
       <div class="novedad__media tono-{{ i % 3 }}">
         @if (n.imagen_url) {
           <!-- alt vacio: la imagen es decorativa, el titulo ya nombra el link. -->
@@ -22,3 +22,37 @@
     <p class="ayuda">Todavía no hay novedades publicadas.</p>
   }
 </div>
+
+<!-- POP-UP DE LA NOVEDAD: click afuera, Escape o la X lo cierran. -->
+<ion-modal class="novedad-modal" [isOpen]="abierta()" (didDismiss)="abierta.set(false)">
+  <ng-template>
+    @if (seleccion(); as s) {
+      <article class="detalle">
+        <div class="novedad__media detalle__media tono-{{ s.tono }}">
+          @if (s.novedad.imagen_url) {
+            <img class="novedad__imagen" [src]="s.novedad.imagen_url" [alt]="s.novedad.titulo" />
+          }
+
+          <span class="novedad__fecha">
+            {{ s.novedad.fecha_publicacion | date: 'd MMM yyyy' }}
+          </span>
+
+          <ion-button
+            class="detalle__cerrar"
+            size="small"
+            shape="round"
+            aria-label="Cerrar"
+            (click)="abierta.set(false)"
+          >
+            <ion-icon slot="icon-only" name="close"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="detalle__cuerpo">
+          <h2>{{ s.novedad.titulo }}</h2>
+          <p class="detalle__texto">{{ s.novedad.contenido }}</p>
+        </div>
+      </article>
+    }
+  </ng-template>
+</ion-modal>
