@@ -1,13 +1,33 @@
 import { Component, computed, inject, resource } from '@angular/core';
-import { IonContent } from '@ionic/angular';
 import { DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
+import {
+  IonButton,
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonNote,
+} from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { alertCircle, chevronBack } from 'ionicons/icons';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { SocioEstado } from '../../../../../models/socio';
 
 @Component({
-  imports: [IonContent, RouterLink, DecimalPipe],
+  imports: [
+    RouterLink,
+    DecimalPipe,
+    IonContent,
+    IonButton,
+    IonIcon,
+    IonItem,
+    IonLabel,
+    IonList,
+    IonNote,
+  ],
   selector: 'app-admin-pagos-vencidos',
   styleUrl: './admin-pagos-vencidos.page.css',
   templateUrl: './admin-pagos-vencidos.page.html',
@@ -21,7 +41,10 @@ export class AdminPagosVencidosPage {
     loader: async () => this.#usuarioService.getSociosPorEstado('moroso'),
   });
 
-  protected readonly morosos = computed(() => this.morososResource.value());
+  protected readonly morosos = computed(() =>
+    this.morososResource.hasValue() ? this.morososResource.value() : [],
+  );
+
   protected readonly error = computed(() => {
     const e = this.morososResource.error();
     return e ? this.#mensajeDeError(e) : null;
@@ -37,5 +60,9 @@ export class AdminPagosVencidosPage {
 
   public ionViewWillEnter(): void {
     this.morososResource.reload();
+  }
+
+  constructor() {
+    addIcons({ alertCircle, chevronBack });
   }
 }

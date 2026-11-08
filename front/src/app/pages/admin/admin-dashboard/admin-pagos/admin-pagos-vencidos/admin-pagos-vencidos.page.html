@@ -1,46 +1,57 @@
 <ion-content>
-  <h2>Pagos vencidos</h2>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin/pagos">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-  <p>
-    Socios morosos: <strong>{{ morosos().length }}</strong>
-  </p>
+    <header class="encabezado">
+      <div>
+        <h1>Pagos vencidos</h1>
+        <p class="pagina__intro">Socios con saldo pendiente.</p>
+      </div>
 
-  @if (error(); as mensaje) {
-    <p class="error-api">{{ mensaje }}</p>
-  }
+      <ion-button shape="round" routerLink="/admin/pagos/registrar">Registrar pago</ion-button>
+    </header>
 
-  @if (morososResource.isLoading()) {
-    <p>Cargando...</p>
-  }
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
+    } @else if (morososResource.isLoading()) {
+      <p class="ayuda">Cargando…</p>
+    } @else if (morosos().length === 0) {
+      <div class="estado-vacio">
+        <ion-icon name="alert-circle" aria-hidden="true"></ion-icon>
+        <p>No hay socios morosos.</p>
+      </div>
+    } @else {
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="alert-circle" aria-hidden="true"></ion-icon>
+          </div>
+          <div>
+            <h2>Socios morosos</h2>
+            <p>{{ morosos().length }} {{ morosos().length === 1 ? 'socio' : 'socios' }}</p>
+          </div>
+        </div>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Socio</th>
-        <th>Email</th>
-        <th>Plan</th>
-        <th>Vencimiento</th>
-        <th>Pagado</th>
-        <th>Saldo pendiente</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (s of morosos(); track s.id_socio) {
-        <tr>
-          <td>{{ s.nombre }} {{ s.apellido }}</td>
-          <td>{{ s.email }}</td>
-          <td>{{ s.plan ?? '—' }}</td>
-          <td>{{ s.fecha_vencimiento ?? '—' }}</td>
-          <td>{{ s.total_pagado | number: '1.2-2' }}</td>
-          <td>{{ s.saldo_pendiente ?? 0 | number: '1.2-2' }}</td>
-        </tr>
-      } @empty {
-        <tr>
-          <td colspan="6">No hay socios morosos.</td>
-        </tr>
-      }
-    </tbody>
-  </table>
+        <ion-list lines="full">
+          @for (s of morosos(); track s.id_socio) {
+            <ion-item button [detail]="true" [routerLink]="['/admin/socios', s.id_socio]">
+              <ion-label class="ion-text-wrap">
+                <h2>{{ s.nombre }} {{ s.apellido }}</h2>
+                <p>{{ s.email }}</p>
+                <p>{{ s.plan ?? '—' }} · Vence {{ s.fecha_vencimiento ?? '—' }}</p>
+                <p>Pagado $ {{ s.total_pagado | number: '1.2-2' }}</p>
+              </ion-label>
 
-  <p><a routerLink="/admin/pagos">Volver a pagos</a></p>
+              <ion-note slot="end" color="danger" class="saldo">
+                $ {{ s.saldo_pendiente ?? 0 | number: '1.2-2' }}
+              </ion-note>
+            </ion-item>
+          }
+        </ion-list>
+      </section>
+    }
+  </div>
 </ion-content>
