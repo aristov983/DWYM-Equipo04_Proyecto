@@ -1,93 +1,95 @@
 <ion-content>
-  <ion-button class="volver" fill="clear" size="small" routerLink="/admin">
-    <ion-icon slot="start" name="chevron-back"></ion-icon>
-    Volver
-  </ion-button>
-
-  <div class="encabezado">
-    <h2>Planes</h2>
-    <ion-button shape="round" routerLink="crear">
-      <ion-icon slot="start" name="add"></ion-icon>
-      Crear plan
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
     </ion-button>
-  </div>
 
-  @if (planes.isLoading()) {
-    <ion-grid>
-      <ion-row>
+    <header class="encabezado">
+      <div>
+        <h1>Planes</h1>
+        <p class="pagina__intro">Planes de membresía y sus asignaciones a socios.</p>
+      </div>
+
+      <ion-button shape="round" routerLink="crear">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Crear plan
+      </ion-button>
+    </header>
+
+    @if (planes.isLoading()) {
+      <div class="planes">
         @for (fila of [1, 2, 3]; track fila) {
-          <ion-col size="12" size-md="6" size-lg="4">
-            <ion-card>
-              <ion-card-content>
-                <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
-                <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
-                <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
+          <section class="panel">
+            <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+          </section>
         }
-      </ion-row>
-    </ion-grid>
-  } @else if (planes.error()) {
-    <p class="error-api" role="alert">No pudimos cargar los planes.</p>
-    <ion-button fill="outline" shape="round" (click)="planes.reload()">Reintentar</ion-button>
-  } @else {
-    <ion-grid>
-      <ion-row>
+      </div>
+    } @else if (planes.error()) {
+      <p class="error-api" role="alert">No pudimos cargar los planes.</p>
+      <ion-button class="reintentar" fill="outline" shape="round" (click)="planes.reload()">
+        Reintentar
+      </ion-button>
+    } @else {
+      <div class="planes">
         @for (plan of planes.value(); track plan.id_plan) {
-          <ion-col size="12" size-md="6" size-lg="4">
-            <ion-card>
-              <ion-card-header>
-                <ion-card-title>{{ plan.nombre }}</ion-card-title>
-                <ion-card-subtitle class="precio">
+          <section class="panel">
+            <div class="panel__titulo">
+              <div class="icono-tile">
+                <ion-icon name="pricetag" aria-hidden="true"></ion-icon>
+              </div>
+              <div>
+                <h2>{{ plan.nombre }}</h2>
+                <p>
                   {{ plan.precio | currency: 'UYU' : 'symbol-narrow' }} ·
                   {{ plan.dias_duracion }} días
-                </ion-card-subtitle>
+                </p>
+              </div>
+              <ion-chip class="panel__meta" outline [color]="plan.activo ? 'success' : 'medium'">
+                <ion-label>{{ plan.activo ? 'Vigente' : 'Dado de baja' }}</ion-label>
+              </ion-chip>
+            </div>
 
-                <div class="ion-margin-top">
-                  <ion-chip outline [color]="plan.activo ? 'success' : 'medium'">
-                    <ion-label>{{ plan.activo ? 'Vigente' : 'Dado de baja' }}</ion-label>
-                  </ion-chip>
-                </div>
-              </ion-card-header>
+            @if (plan.descripcion) {
+              <p class="descripcion">{{ plan.descripcion }}</p>
+            }
 
-              <ion-card-content>
-                @if (plan.descripcion) {
-                  <p class="descripcion">{{ plan.descripcion }}</p>
-                }
+            <div class="acciones">
+              @if (plan.activo) {
+                <ion-button
+                  shape="round"
+                  size="small"
+                  routerLink="asignar"
+                  [queryParams]="{ id_plan: plan.id_plan }"
+                >
+                  <ion-icon slot="start" name="person-add"></ion-icon>
+                  Asignar
+                </ion-button>
+              }
 
-                <div class="acciones">
-                  @if (plan.activo) {
-                    <ion-button
-                      shape="round"
-                      size="small"
-                      routerLink="asignar"
-                      [queryParams]="{ id_plan: plan.id_plan }"
-                    >
-                      <ion-icon slot="start" name="person-add"></ion-icon>
-                      Asignar
-                    </ion-button>
-                  }
-
-                  <ion-button
-                    shape="round"
-                    size="small"
-                    fill="outline"
-                    [routerLink]="[plan.id_plan, 'editar']"
-                  >
-                    <ion-icon slot="start" name="create"></ion-icon>
-                    Editar
-                  </ion-button>
-                </div>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
+              <ion-button
+                shape="round"
+                size="small"
+                fill="outline"
+                [routerLink]="[plan.id_plan, 'editar']"
+              >
+                <ion-icon slot="start" name="create"></ion-icon>
+                Editar
+              </ion-button>
+            </div>
+          </section>
         } @empty {
-          <ion-col size="12">
-            <p class="ayuda">Todavía no hay planes creados.</p>
-          </ion-col>
+          <div class="estado-vacio">
+            <ion-icon name="pricetag" aria-hidden="true"></ion-icon>
+            <p>Todavía no hay planes creados.</p>
+            <ion-button routerLink="crear" fill="outline" size="small" shape="round">
+              Crear el primero
+            </ion-button>
+          </div>
         }
-      </ion-row>
-    </ion-grid>
-  }
+      </div>
+    }
+  </div>
 </ion-content>
