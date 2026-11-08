@@ -48,8 +48,90 @@
           </ion-item>
 
           <div slot="content" class="filtros">
-            <!-- SIN CAMBIOS: dejá acá tus campos de filtro actuales,
-                 incluido el botón "Limpiar filtros" dentro de .filtros-acciones. -->
+            <ion-input
+              label="Apellido"
+              labelPlacement="stacked"
+              fill="outline"
+              placeholder="Buscar por apellido"
+              [debounce]="400"
+              [value]="apellido()"
+              (ionInput)="cambiar(apellido, valorDe($event))"
+            ></ion-input>
+
+            <ion-select
+              label="Estado"
+              labelPlacement="stacked"
+              fill="outline"
+              [value]="estado()"
+              (ionChange)="cambiar(estado, valorDe($event))"
+            >
+              <ion-select-option value="todos">Todos</ion-select-option>
+              <ion-select-option value="activo">Activos</ion-select-option>
+              <ion-select-option value="inactivo">Inactivos</ion-select-option>
+            </ion-select>
+
+            <ion-input
+              label="Alta desde"
+              labelPlacement="stacked"
+              fill="outline"
+              type="date"
+              [value]="fechaAltaDesde()"
+              (ionInput)="cambiar(fechaAltaDesde, valorDe($event))"
+            ></ion-input>
+
+            <ion-input
+              label="Alta hasta"
+              labelPlacement="stacked"
+              fill="outline"
+              type="date"
+              [value]="fechaAltaHasta()"
+              (ionInput)="cambiar(fechaAltaHasta, valorDe($event))"
+            ></ion-input>
+
+            <ion-input
+              label="Nacimiento desde"
+              labelPlacement="stacked"
+              fill="outline"
+              type="date"
+              [value]="fechaNacimientoDesde()"
+              (ionInput)="cambiar(fechaNacimientoDesde, valorDe($event))"
+            ></ion-input>
+
+            <ion-input
+              label="Nacimiento hasta"
+              labelPlacement="stacked"
+              fill="outline"
+              type="date"
+              [value]="fechaNacimientoHasta()"
+              (ionInput)="cambiar(fechaNacimientoHasta, valorDe($event))"
+            ></ion-input>
+
+            <ion-select
+              label="Ordenar por"
+              labelPlacement="stacked"
+              fill="outline"
+              [value]="ordenarPor()"
+              (ionChange)="cambiar(ordenarPor, valorDe($event))"
+            >
+              @for (opcion of opcionesOrden; track opcion.valor) {
+                <ion-select-option [value]="opcion.valor">{{ opcion.texto }}</ion-select-option>
+              }
+            </ion-select>
+
+            <ion-select
+              label="Orden"
+              labelPlacement="stacked"
+              fill="outline"
+              [value]="orden()"
+              (ionChange)="cambiar(orden, valorDe($event))"
+            >
+              <ion-select-option value="asc">Ascendente</ion-select-option>
+              <ion-select-option value="desc">Descendente</ion-select-option>
+            </ion-select>
+
+            <div class="filtros-acciones">
+              <ion-button fill="clear" (click)="limpiarFiltros()">Limpiar filtros</ion-button>
+            </div>
           </div>
         </ion-accordion>
       </ion-accordion-group>
