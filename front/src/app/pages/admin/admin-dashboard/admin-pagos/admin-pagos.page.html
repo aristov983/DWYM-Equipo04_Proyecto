@@ -1,128 +1,132 @@
 <ion-content>
-  <div class="page-container">
+  <div class="pagina">
     <ion-button class="volver" fill="clear" size="small" routerLink="/admin">
       <ion-icon slot="start" name="chevron-back"></ion-icon>
       Volver
     </ion-button>
 
-    <div class="encabezado">
-      <h2>Pagos</h2>
-    </div>
+    <header class="encabezado">
+      <div>
+        <h1>Pagos</h1>
+        <p class="pagina__intro">Resumen y gestión de los pagos del gimnasio.</p>
+      </div>
+    </header>
 
     @if (resumenResource.error()) {
-      <p class="error-api">No se pudo cargar el resumen de pagos.</p>
-      <ion-button fill="outline" (click)="resumenResource.reload()">Reintentar</ion-button>
+      <p class="error-api" role="alert">No se pudo cargar el resumen de pagos.</p>
+      <ion-button
+        class="reintentar"
+        fill="outline"
+        shape="round"
+        (click)="resumenResource.reload()"
+      >
+        Reintentar
+      </ion-button>
     }
 
     <!-- RESUMEN -->
-    <ion-grid>
-      <ion-row>
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="receipt" aria-hidden="true"></ion-icon>
-            </div>
-            <ion-card-header>
-              <ion-card-subtitle>Pagos registrados</ion-card-subtitle>
-              <ion-card-title class="cifra">
-                @if (resumen(); as r) {
-                  {{ r.total }}
-                } @else if (resumenResource.error()) {
-                  —
-                } @else {
-                  …
-                }
-              </ion-card-title>
-            </ion-card-header>
-          </ion-card>
-        </ion-col>
+    <section class="panel">
+      <div class="panel__titulo">
+        <div class="icono-tile">
+          <ion-icon name="cash" aria-hidden="true"></ion-icon>
+        </div>
+        <div>
+          <h2>Resumen</h2>
+          <p>Lo registrado hasta hoy.</p>
+        </div>
+      </div>
 
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="cash" aria-hidden="true"></ion-icon>
-            </div>
-            <ion-card-header>
-              <ion-card-subtitle>Total generado</ion-card-subtitle>
-              <ion-card-title class="cifra">
-                @if (resumen(); as r) {
-                  $ {{ r.montoTotal | number: '1.2-2' }}
-                } @else if (resumenResource.error()) {
-                  —
-                } @else {
-                  …
-                }
-              </ion-card-title>
-            </ion-card-header>
-          </ion-card>
-        </ion-col>
+      <div class="cifras">
+        <div class="cifra">
+          <span class="cifra__etiqueta">Pagos registrados</span>
+          <strong class="cifra__valor">
+            @if (resumen(); as r) {
+              {{ r.total }}
+            } @else if (resumenResource.error()) {
+              —
+            } @else {
+              …
+            }
+          </strong>
+        </div>
 
-        <ion-col size="12" size-md="6" size-lg="4">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="calendar" aria-hidden="true"></ion-icon>
-            </div>
-            <ion-card-header>
-              <ion-card-subtitle>Este mes</ion-card-subtitle>
-              <ion-card-title class="cifra">
-                @if (resumen(); as r) {
-                  $ {{ r.montoMes | number: '1.2-2' }}
-                } @else if (resumenResource.error()) {
-                  —
-                } @else {
-                  …
-                }
-              </ion-card-title>
-              @if (resumen(); as r) {
-                <ion-card-subtitle class="detalle">
-                  {{ r.totalMes }} {{ r.totalMes === 1 ? 'pago' : 'pagos' }}
-                </ion-card-subtitle>
-              }
-            </ion-card-header>
-          </ion-card>
-        </ion-col>
-      </ion-row>
+        <div class="cifra">
+          <span class="cifra__etiqueta">Total generado</span>
+          <strong class="cifra__valor">
+            @if (resumen(); as r) {
+              $ {{ r.montoTotal | number: '1.2-2' }}
+            } @else if (resumenResource.error()) {
+              —
+            } @else {
+              …
+            }
+          </strong>
+        </div>
 
-      <!-- ACCESOS -->
-      <ion-row>
-        <ion-col size="12" size-md="6">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="add-circle" aria-hidden="true"></ion-icon>
-            </div>
-            <ion-card-header>
-              <ion-card-title>Registrar pago</ion-card-title>
-              <ion-card-subtitle class="descripcion">
-                Cargá un pago de un socio o de una membresía
-              </ion-card-subtitle>
-            </ion-card-header>
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" [routerLink]="['registrar']">
-                Registrar pago
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
+        <div class="cifra">
+          <span class="cifra__etiqueta">Este mes</span>
+          <strong class="cifra__valor">
+            @if (resumen(); as r) {
+              $ {{ r.montoMes | number: '1.2-2' }}
+            } @else if (resumenResource.error()) {
+              —
+            } @else {
+              …
+            }
+          </strong>
+          @if (resumen(); as r) {
+            <span class="cifra__detalle">
+              {{ r.totalMes }} {{ r.totalMes === 1 ? 'pago' : 'pagos' }}
+            </span>
+          }
+        </div>
+      </div>
+    </section>
 
-        <ion-col size="12" size-md="6">
-          <ion-card>
-            <div class="icono-tile icono-tile--esquina">
-              <ion-icon name="list" aria-hidden="true"></ion-icon>
-            </div>
-            <ion-card-header>
-              <ion-card-title>Administrar pagos</ion-card-title>
-              <ion-card-subtitle class="descripcion">
-                Listá y filtrá por socio, membresía y fecha
-              </ion-card-subtitle>
-            </ion-card-header>
-            <ion-card-content>
-              <ion-button shape="round" class="card-btn" [routerLink]="['administrar']">
-                Administrar pagos
-              </ion-button>
-            </ion-card-content>
-          </ion-card>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
+    <!-- ACCESOS -->
+    <div class="atajos">
+      <ion-card button [routerLink]="['registrar']" class="atajo">
+        <div class="atajo__media atajo__media--marino">
+          <ion-icon class="atajo__icono" name="add-circle" aria-hidden="true"></ion-icon>
+          <span class="atajo__chip">Nuevo</span>
+        </div>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Registrar pago</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Cargá el pago de un socio a su membresía.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card button [routerLink]="['administrar']" class="atajo">
+        <div class="atajo__media atajo__media--verde">
+          <ion-icon class="atajo__icono" name="list" aria-hidden="true"></ion-icon>
+          @if (chipPagos(); as chip) {
+            <span class="atajo__chip">{{ chip }}</span>
+          }
+        </div>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Administrar pagos</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Listá y filtrá por socio, membresía y fecha.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card button [routerLink]="['vencidos']" class="atajo">
+        <div class="atajo__media atajo__media--celeste">
+          <ion-icon class="atajo__icono" name="alert-circle" aria-hidden="true"></ion-icon>
+          @if (chipMorosos(); as chip) {
+            <span class="atajo__chip">{{ chip }}</span>
+          }
+        </div>
+        <ion-card-header>
+          <ion-card-title class="atajo__titulo">Pagos vencidos</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="atajo__texto">Socios con saldo pendiente.</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
   </div>
 </ion-content>
