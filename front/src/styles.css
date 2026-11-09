@@ -809,20 +809,8 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
-  -webkit-text-fill-color: var(--ion-text-color, #1f2937) !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: var(--ion-text-color, #1f2937);
   caret-color: var(--ion-text-color, #1f2937);
-
-  /* chrome reaplica el fondo tras un instante; una transicion larguisima
-     hace que nunca llegue a verse. */
-  transition: background-color 9999s ease-in-out 0s;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) input:-webkit-autofill,
-  :root:not([data-theme='light']) input:-webkit-autofill:hover,
-  :root:not([data-theme='light']) input:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 1000px var(--ion-item-background, #1c1c1e) inset !important;
-    -webkit-text-fill-color: #fff !important;
-  }
 }
