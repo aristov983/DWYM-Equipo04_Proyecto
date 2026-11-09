@@ -111,11 +111,16 @@ const auth: FastifyPluginAsyncTypebox = async (
 
       // reset es null si el email no existe: igual respondemos 204.
       if (reset) {
-        await enviarMailRecuperacion(
+        void enviarMailRecuperacion(
           request.body.email,
           reset.nombre,
           reset.token,
-        );
+        ).catch((error: unknown) => {
+          request.log.error(
+            { err: error, email: request.body.email },
+            "No se pudo enviar el mail de recuperación",
+          );
+        });
       }
 
       return reply.status(204).send(null);

@@ -1,6 +1,34 @@
 import nodemailer, { type Transporter } from "nodemailer";
 
+const REMITENTE = '"CENOVA" <soporte@cenova.online>';
+
 let transporte: Transporter | null = null;
+
+//Resend manda por HTTPS en vez de SMTP hacemos esto porque Render bloquea SMTP
+async function enviarPorResend(
+  destinatario: string,
+  asunto: string,
+  texto: string,
+): Promise<void> {
+  const respuesta = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: REMITENTE,
+      to: [destinatario],
+      subject: asunto,
+      text: texto,
+    }),
+  });
+
+  if (!respuesta.ok) {
+    const detalle = await respuesta.text();
+    throw new Error(`Resend respondió ${respuesta.status}: ${detalle}`);
+  }
+}
 
 async function obtenerTransporte(): Promise<Transporter> {
   if (transporte) return transporte;
@@ -34,23 +62,36 @@ async function obtenerTransporte(): Promise<Transporter> {
 }
 
 export async function enviarMailRecuperacion(
-	email: string,
-	nombre: string,
-	token: string,
+  email: string,
+  nombre: string,
+  token: string,
 ): Promise<void> {
-	const url = `${process.env.FRONT_URL ?? "http://localhost:4200"}/restablecer-password?token=${token}`;
+  const url = `${process.env.FRONT_URL ?? "http://localhost:4200"}/restablecer-password?token=${token}`;
 
-	const info = await (await obtenerTransporte()).sendMail({
-		from: '"CENOVA" <soporte@cenova.online>',
-		to: email,
-		subject: "Recuperá tu contraseña",
-		text:
-			`Hola ${nombre},\n\n` +
-			`Pediste recuperar tu contraseña. Entrá a este enlace:\n${url}\n\n` +
-			`El enlace vence en 30 minutos y se puede usar una sola vez.\n` +
-			`Si no fuiste vos, ignorá este mensaje.`,
-	});
+  const asunto = "Recuperá tu contraseña";
+  const texto =
+    `Hola ${nombre},\n\n` +
+    `Pediste recuperar tu contraseña. Entrá a este enlace:\n${url}\n\n` +
+    `El enlace vence en 30 minutos y se puede usar una sola vez.\n` +
+    `Si no fuiste vos, ignorá este mensaje.`;
 
-	//en Ethereal el mail no se entrega: se ve en esta URL.
-	console.log("Mail de recuperación:", nodemailer.getTestMessageUrl(info));
+  // En produccion (Render) va por HTTPS; en local, por SMTP o Ethereal.
+  if (process.env.RESEND_API_KEY) {
+    await enviarPorResend(email, asunto, texto);
+    return;
+  }
+
+  const info = await (await obtenerTransporte()).sendMail({
+    from: REMITENTE,
+    to: email,
+    subject: asunto,
+    text: texto,
+  });
+
+  const urlEthereal = nodemailer.getTestMessageUrl(info);
+  if (urlEthereal) {
+    console.log("Mail de recuperación (Ethereal, NO se entrega):", urlEthereal);
+  } else {
+    console.log("Mail de recuperación enviado a", email);
+  }
 }
