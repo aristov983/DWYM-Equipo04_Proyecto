@@ -138,10 +138,10 @@ SELECT a.id_usuario, d.titulo, d.contenido, d.fecha, d.publicada, d.imagen
 FROM (VALUES
     ('Nuevos horarios de verano',
      'A partir del lunes el gimnasio abre de 6:00 a 23:00 de lunes a viernes y de 8:00 a 14:00 los sabados.',
-     now() - INTERVAL '2 days',  TRUE, '/img/novedades/horarios.png'),
+     now() - INTERVAL '2 days',  TRUE, '/img/novedades/horarios.jpg'),
     ('Promocion Plan Anual',
      'Contratando el Plan Anual Libre antes de fin de mes obtenes 20% de descuento y dos clases de evaluacion fisica sin costo.',
-     now() - INTERVAL '9 days',  TRUE, '/img/novedades/discount.png'),
+     now() - INTERVAL '9 days',  TRUE, '/img/novedades/discount.jpg'),
     ('Mantenimiento de cintas',
      'El sector de cardio permanecera cerrado el jueves de 14:00 a 18:00 por mantenimiento preventivo.',
      now() - INTERVAL '20 days', TRUE, '/img/novedades/cintas.jpg'),
