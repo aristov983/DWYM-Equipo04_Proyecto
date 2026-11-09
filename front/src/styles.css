@@ -801,3 +801,28 @@ td .btn-sm + .btn-sm {
   line-height: 1.55;
   color: var(--color-muted);
 }
+
+/* chrome pinta el autocompletado con un fondo azul que no respeta la caja
+   del ion-input. No se puede sobreescribir con background-color, asi que
+   lo tapamos con una sombra interna del color de fondo del campo. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: var(--ion-text-color, #1f2937) !important;
+  caret-color: var(--ion-text-color, #1f2937);
+
+  /* chrome reaplica el fondo tras un instante; una transicion larguisima
+     hace que nunca llegue a verse. */
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) input:-webkit-autofill,
+  :root:not([data-theme='light']) input:-webkit-autofill:hover,
+  :root:not([data-theme='light']) input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--ion-item-background, #1c1c1e) inset !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+}

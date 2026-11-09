@@ -3,10 +3,6 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import {
   IonButton,
-  IonCard,
-  IonCardContent,
-  IonCardHeader,
-  IonCardTitle,
   IonChip,
   IonContent,
   IonIcon,
@@ -35,10 +31,6 @@ import { FinanzaService } from '../../../../services/finanza.service';
     CurrencyPipe,
     DatePipe,
     IonButton,
-    IonCard,
-    IonCardContent,
-    IonCardHeader,
-    IonCardTitle,
     IonChip,
     IonContent,
     IonIcon,
