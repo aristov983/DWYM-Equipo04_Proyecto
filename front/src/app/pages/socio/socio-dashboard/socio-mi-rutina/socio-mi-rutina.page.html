@@ -1,47 +1,94 @@
 <ion-content>
-  <h2>Mi rutina</h2>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/socio">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-  <div class="dias">
-    @for (d of dias; track $index) {
-      <button
-        type="button"
-        class="btn-sm"
-        [class.btn-primary]="diaSeleccionado() === $index + 1"
-        (click)="cambiarDia($index + 1)"
-      >
-        {{ d }}
-      </button>
+    <header class="encabezado">
+      <div>
+        <h1>Mi rutina</h1>
+        <p class="pagina__intro">
+          @if (nombreRutina(); as nombre) {
+            {{ nombre }}
+          } @else {
+            Elegí un día para ver tus ejercicios.
+          }
+        </p>
+      </div>
+    </header>
+
+    <div class="dias" role="group" aria-label="Día de la semana">
+      @for (d of dias; track $index) {
+        <button
+          type="button"
+          class="dia"
+          [class.dia--activo]="diaSeleccionado() === $index + 1"
+          [attr.aria-pressed]="diaSeleccionado() === $index + 1"
+          (click)="cambiarDia($index + 1)"
+        >
+          {{ d.slice(0, 3) }}
+        </button>
+      }
+    </div>
+
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
     }
+
+    <section class="panel">
+      <div class="panel__titulo">
+        <div class="icono-tile">
+          <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+        </div>
+        <h2>{{ diaActual() }}</h2>
+        @if (!ejerciciosResource.isLoading()) {
+          <span class="panel__meta">
+            {{ ejercicios().length }} {{ ejercicios().length === 1 ? 'ejercicio' : 'ejercicios' }}
+          </span>
+        }
+      </div>
+
+      @if (ejerciciosResource.isLoading()) {
+        <p class="ayuda">Cargando…</p>
+      } @else {
+        @for (e of ejercicios(); track $index) {
+          <article class="ejercicio">
+            @if (e.gif_url) {
+              <img
+                class="ejercicio__img"
+                [src]="urlMedia(e.gif_url)"
+                [alt]="e.ejercicio"
+                loading="lazy"
+              />
+            } @else {
+              <div class="ejercicio__img ejercicio__img--vacia">
+                <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+              </div>
+            }
+
+            <div class="ejercicio__texto">
+              <h3>{{ e.ejercicio }}</h3>
+              <p>{{ e.parte_cuerpo }} · {{ e.equipamiento }}</p>
+              @if (e.observaciones) {
+                <p class="ejercicio__obs">{{ e.observaciones }}</p>
+              }
+            </div>
+
+            <div class="ejercicio__dosis">
+              <strong>{{ e.series }} × {{ e.repeticiones }}</strong>
+              @if (e.descanso_segundos !== null) {
+                <span>{{ e.descanso_segundos }} s</span>
+              }
+            </div>
+          </article>
+        } @empty {
+          <div class="estado-vacio">
+            <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+            <p>No tenés ejercicios asignados para este día.</p>
+          </div>
+        }
+      }
+    </section>
   </div>
-
-  @if (error(); as mensaje) {
-    <p class="error-api">{{ mensaje }}</p>
-  }
-
-  @if (ejerciciosResource.isLoading()) {
-    <p>Cargando...</p>
-  } @else {
-    @if (nombreRutina(); as nombre) {
-      <h3>{{ nombre }}</h3>
-    }
-
-    @for (e of ejercicios(); track e.id_ejercicio) {
-      <article class="ejercicio">
-        @if (e.gif_url) {
-          <img [src]="urlMedia(e.gif_url)" [alt]="e.ejercicio" width="120" />
-        }
-        <h4>{{ e.ejercicio }}</h4>
-        <p>{{ e.parte_cuerpo }} · {{ e.equipamiento }}</p>
-        <p>{{ e.series }} series × {{ e.repeticiones }} repeticiones</p>
-        @if (e.descanso_segundos !== null) {
-          <p>Descanso: {{ e.descanso_segundos }} s</p>
-        }
-        @if (e.observaciones) {
-          <p>{{ e.observaciones }}</p>
-        }
-      </article>
-    } @empty {
-      <p>No tenés ejercicios asignados para este día.</p>
-    }
-  }
 </ion-content>

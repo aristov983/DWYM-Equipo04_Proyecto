@@ -4,10 +4,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { SociosForm } from '../../../../../components/socios/socios.form';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { SocioFormValue } from '../../../../../models/socio';
-import { IonContent } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 
 @Component({
-  imports: [SociosForm, RouterLink, IonContent],
+  imports: [SociosForm, RouterLink, IonContent, IonButton, IonIcon],
   selector: 'app-admin-socios-nuevo',
   styleUrl: './admin-socios-nuevo.page.css',
   templateUrl: './admin-socios-nuevo.page.html',
@@ -50,5 +52,9 @@ export class AdminSociosNuevoPage {
       return e.error?.message ?? 'Ocurrió un error inesperado.';
     }
     return 'Ocurrió un error inesperado.';
+  }
+
+  constructor() {
+    addIcons({ chevronBack });
   }
 }

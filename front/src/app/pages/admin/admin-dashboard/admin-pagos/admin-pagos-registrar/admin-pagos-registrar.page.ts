@@ -8,7 +8,7 @@ import { FinanzaService } from '../../../../../services/finanza.service';
 import { MetodoPago } from '../../../../../models/pago';
 import { SocioEstado } from '../../../../../models/socio';
 import { addIcons } from 'ionicons';
-import { chevronBack } from 'ionicons/icons';
+import { chevronBack, cash } from 'ionicons/icons';
 
 type PagoFormValue = {
   id_membresia: string;
@@ -94,7 +94,7 @@ export class AdminPagosRegistrarPage {
     this.sociosResource.reload();
   }
 
-  constructor(){
-    addIcons({ chevronBack})
+  constructor() {
+    addIcons({ chevronBack, cash });
   }
 }

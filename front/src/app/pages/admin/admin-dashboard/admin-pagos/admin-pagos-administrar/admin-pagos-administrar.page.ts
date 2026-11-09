@@ -25,7 +25,7 @@ import {
   IonSelectOption,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { chevronBack, chevronForward } from 'ionicons/icons';
+import { chevronBack, chevronForward, receipt, search } from 'ionicons/icons';
 import { FinanzaService } from '../../../../../services/finanza.service';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { MetodoPago, PagoListado } from '../../../../../models/pago';
@@ -147,10 +147,6 @@ export class AdminPagosAdministrarPage {
   protected readonly montoTotal = computed(() => this.listado().monto_total);
   protected readonly lastPage = computed(() => this.listado().last_page);
 
-  constructor() {
-    addIcons({ chevronBack, chevronForward });
-  }
-
   // Las pages de Ionic no se destruyen al navegar: al volver de "Registrar pago" este hook
   // (y no ngOnInit) es el que corre, así el listado se actualiza.
   public ionViewWillEnter(): void {
@@ -194,5 +190,9 @@ export class AdminPagosAdministrarPage {
 
   protected paginaSiguiente(): void {
     this.page.update((p) => p + 1);
+  }
+
+  constructor() {
+    addIcons({ chevronBack, chevronForward, receipt, search });
   }
 }

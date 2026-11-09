@@ -1,7 +1,11 @@
-ion-card {
-  margin-inline: 0;
+ion-item ion-icon[slot='start'] {
+  color: var(--color-muted);
 }
 
-h2 {
-  margin-bottom: 1rem;
+ion-item h3 {
+  font-weight: 600;
+}
+
+.reintentar {
+  align-self: flex-start;
 }

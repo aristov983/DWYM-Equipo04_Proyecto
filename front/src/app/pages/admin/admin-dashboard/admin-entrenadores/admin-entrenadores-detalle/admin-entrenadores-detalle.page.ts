@@ -4,10 +4,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { EntrenadoresForm } from '../../../../../components/entrenadores/entrenadores.form';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { EntrenadorFormValue } from '../../../../../models/entrenador';
-import { IonContent } from '@ionic/angular';
+import { IonContent, IonIcon, IonButton } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 
 @Component({
-  imports: [EntrenadoresForm, RouterLink, IonContent],
+  imports: [EntrenadoresForm, RouterLink, IonContent, IonButton, IonIcon],
   selector: 'app-admin-entrenadores-detalle',
   styleUrl: './admin-entrenadores-detalle.page.css',
   templateUrl: './admin-entrenadores-detalle.page.html',
@@ -65,5 +67,9 @@ export class AdminEntrenadoresDetallePage {
 
   public ionViewWillEnter(): void {
     this.entrenadorResource.reload();
+  }
+
+  constructor() {
+    addIcons({ chevronBack });
   }
 }

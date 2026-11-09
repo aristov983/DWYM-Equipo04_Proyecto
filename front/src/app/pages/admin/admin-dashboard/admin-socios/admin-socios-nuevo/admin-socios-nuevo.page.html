@@ -1,11 +1,21 @@
 <ion-content>
-<h2>Nuevo socio</h2>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin/socios">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-@if (error(); as mensaje) {
-  <p class="error-api">{{ mensaje }}</p>
-}
+    <header class="encabezado">
+      <div>
+        <h1>Nuevo socio</h1>
+        <p class="pagina__intro">Cargá los datos para dar de alta a un socio.</p>
+      </div>
+    </header>
 
-<app-socios-form (socioSubmit)="onGuardarSocio($event)" />
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
+    }
 
-<p><a routerLink="/admin/socios">Volver al listado</a></p>
+    <app-socios-form (socioSubmit)="onGuardarSocio($event)" />a
+  </div>
 </ion-content>

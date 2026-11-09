@@ -1,129 +1,157 @@
 <form class="form" novalidate (submit)="submitForm($event)">
-  <div class="campo">
-    <label for="nombre">Nombre</label>
-    <input
-      id="nombre"
-      type="text"
-      [formField]="socioForm.nombre"
-      [class.invalid]="socioForm.nombre().touched() && socioForm.nombre().invalid()"
-    />
-    @if (socioForm.nombre().touched() && socioForm.nombre().invalid()) {
-      <output>{{ socioForm.nombre().errors()[0].message }}</output>
-    }
-  </div>
+  <!-- DATOS DE LA CUENTA -->
+  <section class="panel">
+    <div class="panel__titulo">
+      <div class="icono-tile">
+        <ion-icon name="person" aria-hidden="true"></ion-icon>
+      </div>
+      <div>
+        <h2>Datos de la cuenta</h2>
+        <p>Nombre, contacto y acceso.</p>
+      </div>
+    </div>
 
-  <div class="campo">
-    <label for="apellido">Apellido</label>
-    <input
-      id="apellido"
-      type="text"
-      [formField]="socioForm.apellido"
-      [class.invalid]="socioForm.apellido().touched() && socioForm.apellido().invalid()"
-    />
-    @if (socioForm.apellido().touched() && socioForm.apellido().invalid()) {
-      <output>{{ socioForm.apellido().errors()[0].message }}</output>
-    }
-  </div>
-
-  <div class="campo">
-    <label for="email">Email</label>
-    <input
-      id="email"
-      type="email"
-      [formField]="socioForm.email"
-      [class.invalid]="socioForm.email().touched() && socioForm.email().invalid()"
-    />
-    @if (socioForm.email().touched() && socioForm.email().invalid()) {
-      <output>{{ socioForm.email().errors()[0].message }}</output>
-    }
-  </div>
-
-  <div class="campo">
-    <label for="telefono">Teléfono</label>
-    <input
-      id="telefono"
-      type="text"
-      [formField]="socioForm.telefono"
-      [class.invalid]="socioForm.telefono().touched() && socioForm.telefono().invalid()"
-    />
-    <small class="ayuda">Opcional.</small>
-    @if (socioForm.telefono().touched() && socioForm.telefono().invalid()) {
-      <output>{{ socioForm.telefono().errors()[0].message }}</output>
-    }
-  </div>
-
-  @if (!editando()) {
     <div class="campo">
-      <label for="password">Contraseña</label>
+      <label for="nombre">Nombre</label>
       <input
-        id="password"
-        type="password"
-        [formField]="socioForm.password"
-        [class.invalid]="socioForm.password().touched() && socioForm.password().invalid()"
+        id="nombre"
+        type="text"
+        [formField]="socioForm.nombre"
+        [class.invalid]="socioForm.nombre().touched() && socioForm.nombre().invalid()"
       />
-      @if (socioForm.password().touched() && socioForm.password().invalid()) {
-        <output>{{ socioForm.password().errors()[0].message }}</output>
+      @if (socioForm.nombre().touched() && socioForm.nombre().invalid()) {
+        <output>{{ socioForm.nombre().errors()[0].message }}</output>
       }
     </div>
-  }
 
-  @if (editando()) {
     <div class="campo">
-      <label for="estado">Estado</label>
-      <select id="estado" [formField]="socioForm.estado">
-        <option value="activo">Activo</option>
-        <option value="inactivo">Inactivo</option>
-      </select>
+      <label for="apellido">Apellido</label>
+      <input
+        id="apellido"
+        type="text"
+        [formField]="socioForm.apellido"
+        [class.invalid]="socioForm.apellido().touched() && socioForm.apellido().invalid()"
+      />
+      @if (socioForm.apellido().touched() && socioForm.apellido().invalid()) {
+        <output>{{ socioForm.apellido().errors()[0].message }}</output>
+      }
     </div>
-  }
 
-  <h3>Información deportiva</h3>
+    <div class="campo">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        [formField]="socioForm.email"
+        [class.invalid]="socioForm.email().touched() && socioForm.email().invalid()"
+      />
+      @if (socioForm.email().touched() && socioForm.email().invalid()) {
+        <output>{{ socioForm.email().errors()[0].message }}</output>
+      }
+    </div>
 
-  <div class="campo">
-    <label for="fecha_nacimiento">Fecha de nacimiento</label>
-    <input
-      id="fecha_nacimiento"
-      type="date"
-      [formField]="socioForm.fecha_nacimiento"
-      [class.invalid]="
-        socioForm.fecha_nacimiento().touched() && socioForm.fecha_nacimiento().invalid()
-      "
-    />
-    @if (socioForm.fecha_nacimiento().touched() && socioForm.fecha_nacimiento().invalid()) {
-      <output>{{ socioForm.fecha_nacimiento().errors()[0].message }}</output>
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input
+        id="telefono"
+        type="text"
+        [formField]="socioForm.telefono"
+        [class.invalid]="socioForm.telefono().touched() && socioForm.telefono().invalid()"
+      />
+      <small class="ayuda">Opcional.</small>
+      @if (socioForm.telefono().touched() && socioForm.telefono().invalid()) {
+        <output>{{ socioForm.telefono().errors()[0].message }}</output>
+      }
+    </div>
+
+    @if (!editando()) {
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          [formField]="socioForm.password"
+          [class.invalid]="socioForm.password().touched() && socioForm.password().invalid()"
+        />
+        @if (socioForm.password().touched() && socioForm.password().invalid()) {
+          <output>{{ socioForm.password().errors()[0].message }}</output>
+        }
+      </div>
     }
-  </div>
 
-  <div class="campo">
-    <label for="altura_cm">Altura (cm)</label>
-    <input
-      id="altura_cm"
-      type="number"
-      [formField]="socioForm.altura_cm"
-      [class.invalid]="socioForm.altura_cm().touched() && socioForm.altura_cm().invalid()"
-    />
-    @if (socioForm.altura_cm().touched() && socioForm.altura_cm().invalid()) {
-      <output>{{ socioForm.altura_cm().errors()[0].message }}</output>
+    @if (editando()) {
+      <div class="campo">
+        <label for="estado">Estado</label>
+        <select id="estado" [formField]="socioForm.estado">
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+      </div>
     }
-  </div>
+  </section>
 
-  <div class="campo">
-    <label for="objetivo">Objetivo</label>
-    <input
-      id="objetivo"
-      type="text"
-      [formField]="socioForm.objetivo"
-      [class.invalid]="socioForm.objetivo().touched() && socioForm.objetivo().invalid()"
-    />
-    @if (socioForm.objetivo().touched() && socioForm.objetivo().invalid()) {
-      <output>{{ socioForm.objetivo().errors()[0].message }}</output>
+  <!-- INFORMACIÓN DEPORTIVA -->
+  <section class="panel">
+    <div class="panel__titulo">
+      <div class="icono-tile">
+        <ion-icon name="fitness" aria-hidden="true"></ion-icon>
+      </div>
+      <div>
+        <h2>Información deportiva</h2>
+        <p>Nacimiento, altura y objetivo.</p>
+      </div>
+    </div>
+
+    @if (editando()) {
+      <p class="ayuda">Estos datos se cargan al crear el socio y por ahora no se pueden editar.</p>
     }
-  </div>
 
-  <div class="campo">
-    <label for="observaciones">Observaciones</label>
-    <textarea id="observaciones" rows="3" [formField]="socioForm.observaciones"></textarea>
-  </div>
+    <div class="campo">
+      <label for="fecha_nacimiento">Fecha de nacimiento</label>
+      <input
+        id="fecha_nacimiento"
+        type="date"
+        [formField]="socioForm.fecha_nacimiento"
+        [class.invalid]="
+          socioForm.fecha_nacimiento().touched() && socioForm.fecha_nacimiento().invalid()
+        "
+      />
+      @if (socioForm.fecha_nacimiento().touched() && socioForm.fecha_nacimiento().invalid()) {
+        <output>{{ socioForm.fecha_nacimiento().errors()[0].message }}</output>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="altura_cm">Altura (cm)</label>
+      <input
+        id="altura_cm"
+        type="number"
+        [formField]="socioForm.altura_cm"
+        [class.invalid]="socioForm.altura_cm().touched() && socioForm.altura_cm().invalid()"
+      />
+      @if (socioForm.altura_cm().touched() && socioForm.altura_cm().invalid()) {
+        <output>{{ socioForm.altura_cm().errors()[0].message }}</output>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="objetivo">Objetivo</label>
+      <input
+        id="objetivo"
+        type="text"
+        [formField]="socioForm.objetivo"
+        [class.invalid]="socioForm.objetivo().touched() && socioForm.objetivo().invalid()"
+      />
+      @if (socioForm.objetivo().touched() && socioForm.objetivo().invalid()) {
+        <output>{{ socioForm.objetivo().errors()[0].message }}</output>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="observaciones">Observaciones</label>
+      <textarea id="observaciones" rows="3" [formField]="socioForm.observaciones"></textarea>
+    </div>
+  </section>
 
   <button class="btn-primary" type="submit">
     {{ editando() ? 'Guardar cambios' : 'Crear socio' }}

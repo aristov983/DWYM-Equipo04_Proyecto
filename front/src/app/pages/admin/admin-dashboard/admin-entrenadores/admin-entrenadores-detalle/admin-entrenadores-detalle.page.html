@@ -1,18 +1,32 @@
 <ion-content>
-<h2>Editar entrenador</h2>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin/entrenadores">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-@if (error(); as mensaje) {
-  <p class="error-api">{{ mensaje }}</p>
-}
+    <header class="encabezado">
+      <div>
+        <h1>Editar entrenador</h1>
+        <p class="pagina__intro">Modificá los datos del entrenador.</p>
+      </div>
+    </header>
 
-@if (entrenadorResource.value(); as entrenador) {
-  <app-entrenadores-form
-    [entrenador]="entrenador"
-    (entrenadorSubmit)="onGuardarEntrenador($event)"
-  />
-} @else {
-  <p>No se encontró el entrenador.</p>
-}
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
+    }
 
-<p><a routerLink="/admin/entrenadores">Volver al listado</a></p>
+    @if (entrenadorResource.isLoading()) {
+      <p class="ayuda">Cargando…</p>
+    } @else if (entrenadorResource.hasValue() && entrenadorResource.value(); as entrenador) {
+      <app-entrenadores-form
+        [entrenador]="entrenador"
+        (entrenadorSubmit)="onGuardarEntrenador($event)"
+      />
+    } @else {
+      <div class="estado-vacio">
+        <p>No se encontró el entrenador.</p>
+      </div>
+    }
+  </div>
 </ion-content>

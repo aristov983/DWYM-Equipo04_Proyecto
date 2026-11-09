@@ -1,22 +1,43 @@
 import {
-  ChangeDetectionStrategy, Component, computed, inject, linkedSignal, resource, signal,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  linkedSignal,
+  resource,
+  signal,
 } from '@angular/core';
 import { Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
-  AlertController, IonButton, IonContent, IonIcon, IonItem, IonLabel,
-  IonList, IonSearchbar, IonSelect, IonSelectOption,
+  AlertController,
+  IonButton,
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonSearchbar,
+  IonSelect,
+  IonSelectOption,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { chevronBack, personCircle } from 'ionicons/icons';
+import { chevronBack, personCircle, barbell } from 'ionicons/icons';
 import { RutinaService } from '../../../../../services/rutina.service';
 import { UsuarioService } from '../../../../../services/usuario.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    IonContent, IonList, IonItem, IonLabel, IonButton, IonIcon,
-    IonSearchbar, IonSelect, IonSelectOption,
+    IonContent,
+    IonList,
+    IonItem,
+    IonLabel,
+    IonButton,
+    IonIcon,
+    IonSearchbar,
+    IonSelect,
+    IonSelectOption,
   ],
   selector: 'app-entrenador-rutinas-asignar',
   styleUrl: './entrenador-rutinas-asignar.page.css',
@@ -100,6 +121,6 @@ export class EntrenadorRutinasAsignarPage {
   }
 
   constructor() {
-    addIcons({ chevronBack, personCircle });
+    addIcons({ barbell, chevronBack, personCircle });
   }
 }

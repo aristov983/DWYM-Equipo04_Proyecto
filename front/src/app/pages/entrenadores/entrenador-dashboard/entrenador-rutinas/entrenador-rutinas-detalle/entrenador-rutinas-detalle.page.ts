@@ -6,18 +6,9 @@ import {
   resource,
   computed,
 } from '@angular/core';
-import {
-  IonButton,
-  IonContent,
-  IonIcon,
-  IonItem,
-  IonLabel,
-  IonList,
-  IonNote,
-  IonThumbnail,
-} from '@ionic/angular';
+import { IonButton, IonContent, IonIcon } from '@ionic/angular';
 import { RutinaService } from '../../../../../services/rutina.service';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { DiaConEjercicios, RutinaEjercicio } from '../../../../../models/rutina';
 import { nombreDia } from '../../../../../models/dias';
 import { addIcons } from 'ionicons';
@@ -27,7 +18,7 @@ import { urlMedia } from '../../../../../models/media';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IonContent, IonButton, IonIcon, IonItem, IonList, IonThumbnail, IonLabel, IonNote],
+  imports: [IonContent, IonButton, IonIcon],
   selector: 'app-entrenador-rutinas-detalle',
   styleUrl: './entrenador-rutinas-detalle.page.css',
   templateUrl: './entrenador-rutinas-detalle.page.html',
@@ -81,6 +72,6 @@ export class EntrenadorRutinasDetallePage {
   }
 
   constructor() {
-    addIcons({ chevronBack });
+    addIcons({ barbell, calendar, chevronBack, personAdd });
   }
 }

@@ -9,6 +9,9 @@ import {
   submit,
 } from '@angular/forms/signals';
 import { EntrenadorDatos, EntrenadorFormValue } from '../../models/entrenador';
+import { IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { fitness } from 'ionicons/icons';
 
 const entrenadorVacio: EntrenadorFormValue = {
   nombre: '',
@@ -19,7 +22,7 @@ const entrenadorVacio: EntrenadorFormValue = {
 };
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, IonIcon],
   selector: 'app-entrenadores-form',
   styleUrl: './entrenadores.form.css',
   templateUrl: './entrenadores.form.html',
@@ -66,5 +69,9 @@ export class EntrenadoresForm {
     submit(this.entrenadorForm, async (f) => {
       this.entrenadorSubmit.emit(f().value());
     });
+  }
+
+  constructor() {
+    addIcons({ fitness });
   }
 }

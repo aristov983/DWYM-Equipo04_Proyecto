@@ -6,17 +6,14 @@ import {
   IonCard,
   IonCardContent,
   IonCardHeader,
-  IonCardSubtitle,
   IonCardTitle,
-  IonCol,
   IonContent,
-  IonGrid,
   IonIcon,
-  IonRow,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { addCircle, calendar, cash, chevronBack, list, receipt } from 'ionicons/icons';
+import { addCircle, alertCircle, cash, chevronBack, list } from 'ionicons/icons';
 import { FinanzaService } from '../../../../services/finanza.service';
+import { UsuarioService } from '../../../../services/usuario.service';
 
 type ResumenPagos = {
   total: number;
@@ -33,13 +30,9 @@ type ResumenPagos = {
     IonCard,
     IonCardContent,
     IonCardHeader,
-    IonCardSubtitle,
     IonCardTitle,
-    IonCol,
     IonContent,
-    IonGrid,
     IonIcon,
-    IonRow,
   ],
   selector: 'app-admin-pagos',
   styleUrl: './admin-pagos.page.css',
@@ -47,9 +40,10 @@ type ResumenPagos = {
 })
 export class AdminPagosPage {
   readonly #finanzaService = inject(FinanzaService);
+  readonly #usuarioService = inject(UsuarioService);
 
   constructor() {
-    addIcons({ addCircle, calendar, cash, chevronBack, list, receipt });
+    addIcons({ addCircle, alertCircle, cash, chevronBack, list });
   }
 
   //No hace falta traer los pagos: con limit=1 la api igual devuelve total y monto_total
@@ -75,6 +69,24 @@ export class AdminPagosPage {
     this.resumenResource.hasValue() ? this.resumenResource.value() : undefined,
   );
 
+  //para el contador de la tarjeta "Pagos vencidos"
+  protected readonly morososResource = resource({
+    params: () => ({}),
+    loader: () => this.#usuarioService.getSociosPorEstado('moroso'),
+  });
+
+  protected readonly chipPagos = computed(() => {
+    const r = this.resumen();
+    if (!r) return null;
+    return `${r.total} ${r.total === 1 ? 'pago' : 'pagos'}`;
+  });
+
+  protected readonly chipMorosos = computed(() => {
+    if (!this.morososResource.hasValue()) return null;
+    const n = this.morososResource.value().length;
+    return n === 0 ? 'Todos al día' : `${n} ${n === 1 ? 'moroso' : 'morosos'}`;
+  });
+
   //Primer día del mes en hora LOCAL (YYYY-MM-01). Con toISOString() saldría en UTC y, de
   //noche en Uruguay, podría caer en el mes siguiente.
   #inicioDeMes(): string {
@@ -86,5 +98,6 @@ export class AdminPagosPage {
   //las pages de Ionic no se destruyen al navegar: al volver de registrar un pago se recarga
   public ionViewWillEnter(): void {
     this.resumenResource.reload();
+    this.morososResource.reload();
   }
 }

@@ -4,10 +4,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { EntrenadoresForm } from '../../../../../components/entrenadores/entrenadores.form';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { EntrenadorFormValue } from '../../../../../models/entrenador';
-import { IonContent } from '@ionic/angular';
+import { IonContent, IonIcon, IonButton } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 
 @Component({
-  imports: [EntrenadoresForm, RouterLink, IonContent],
+  imports: [EntrenadoresForm, RouterLink, IonContent, IonButton, IonIcon],
   selector: 'app-admin-entrenadores-crear',
   styleUrl: './admin-entrenadores-crear.page.css',
   templateUrl: './admin-entrenadores-crear.page.html',
@@ -43,5 +45,9 @@ export class AdminEntrenadoresCrearPage {
       return e.error?.message ?? 'Ocurrió un error inesperado.';
     }
     return 'Ocurrió un error inesperado.';
+  }
+
+  constructor() {
+    addIcons({ chevronBack });
   }
 }

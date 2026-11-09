@@ -14,6 +14,9 @@ import {
 } from '@angular/forms/signals';
 import { Socio, SocioFormValue } from '../../models/socio';
 import { validarFechaNacimiento } from '../../validators/fecha-nacimiento';
+import { IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { fitness, person } from 'ionicons/icons';
 
 //formulario inicial cuando no hay socio
 const socioVacio: SocioFormValue = {
@@ -30,7 +33,7 @@ const socioVacio: SocioFormValue = {
 };
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, IonIcon],
   selector: 'app-socios-form',
   styleUrl: './socios.form.css',
   templateUrl: './socios.form.html',
@@ -109,5 +112,9 @@ export class SociosForm {
     submit(this.socioForm, async (f) => {
       this.socioSubmit.emit(f().value());
     });
+  }
+
+  constructor() {
+    addIcons({ fitness, person });
   }
 }

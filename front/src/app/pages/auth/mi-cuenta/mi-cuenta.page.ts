@@ -11,12 +11,36 @@ import {
 } from '@angular/forms/signals';
 import { AuthService } from '../../../services/auth.service';
 import { UsuarioService } from '../../../services/usuario.service';
-import { IonContent, IonButton, IonText, IonCard, IonCardHeader, IonCardContent, IonCardTitle, IonNote, IonInput, IonIcon } from '@ionic/angular';
+import {
+  IonContent,
+  IonButton,
+  IonText,
+  IonCard,
+  IonCardHeader,
+  IonCardContent,
+  IonCardTitle,
+  IonNote,
+  IonInput,
+  IonIcon,
+} from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { chevronBack } from 'ionicons/icons';
+import { chevronBack, person, warning } from 'ionicons/icons';
 
 @Component({
-  imports: [FormField, IonContent, IonButton, IonText, IonCard, IonCardHeader, IonCardContent, IonCardTitle, IonNote, IonInput, IonIcon, RouterLink],
+  imports: [
+    FormField,
+    IonContent,
+    IonButton,
+    IonText,
+    IonCard,
+    IonCardHeader,
+    IonCardContent,
+    IonCardTitle,
+    IonNote,
+    IonInput,
+    IonIcon,
+    RouterLink,
+  ],
   selector: 'app-mi-cuenta',
   styleUrl: './mi-cuenta.page.css',
   templateUrl: './mi-cuenta.page.html',
@@ -124,6 +148,6 @@ export class MiCuentaPage {
   }
 
   constructor() {
-    addIcons({ chevronBack });
+    addIcons({ chevronBack, person, warning });
   }
 }

@@ -4,10 +4,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { SociosForm } from '../../../../../components/socios/socios.form';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { SocioFormValue } from '../../../../../models/socio';
-import { IonContent } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 
 @Component({
-  imports: [SociosForm, RouterLink, IonContent],
+  imports: [SociosForm, RouterLink, IonContent, IonButton, IonIcon],
   selector: 'app-admin-socios-detalle',
   styleUrl: './admin-socios-detalle.page.css',
   templateUrl: './admin-socios-detalle.page.html',
@@ -58,5 +60,9 @@ export class AdminSociosDetallePage {
 
   public ionViewWillEnter(): void {
     this.socioResource.reload();
+  }
+
+  constructor() {
+    addIcons({ chevronBack });
   }
 }

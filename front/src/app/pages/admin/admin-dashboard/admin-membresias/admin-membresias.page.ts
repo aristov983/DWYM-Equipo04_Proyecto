@@ -1,14 +1,22 @@
+import { CurrencyPipe } from '@angular/common';
 import { Component, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonButton, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonChip, IonCol, IonContent, IonGrid, IonIcon, IonLabel, IonRow, IonSkeletonText } from '@ionic/angular';
-import { FinanzaService } from '../../../../services/finanza.service';
+import { IonButton, IonChip, IonContent, IonIcon, IonLabel, IonSkeletonText } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, create, personAdd, pricetag } from 'ionicons/icons';
-import { CurrencyPipe } from '@angular/common';
-
+import { add, chevronBack, create, personAdd, pricetag } from 'ionicons/icons';
+import { FinanzaService } from '../../../../services/finanza.service';
 
 @Component({
-  imports: [RouterLink, IonContent, IonButton, IonIcon, IonGrid, IonRow, IonCol, IonCard, IonCardContent, IonSkeletonText, IonCardHeader, IonCardTitle, IonCardSubtitle, IonChip, IonLabel, CurrencyPipe],
+  imports: [
+    RouterLink,
+    CurrencyPipe,
+    IonButton,
+    IonChip,
+    IonContent,
+    IonIcon,
+    IonLabel,
+    IonSkeletonText,
+  ],
   selector: 'app-admin-membresias',
   styleUrl: './admin-membresias.page.css',
   templateUrl: './admin-membresias.page.html',
@@ -23,7 +31,7 @@ export class AdminMembresiasPage {
   });
 
   constructor() {
-    addIcons({ add, create, personAdd, pricetag });
+    addIcons({ add, chevronBack, create, personAdd, pricetag });
   }
 
   public ionViewWillEnter(): void {
