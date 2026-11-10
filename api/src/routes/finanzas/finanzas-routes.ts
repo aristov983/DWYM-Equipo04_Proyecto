@@ -4,6 +4,7 @@ import {
 } from "@fastify/type-provider-typebox";
 import {
   PlanCreateSchema,
+  PlanPatchSchema,
   PlanResponseSchema,
 } from "../../schemas/plan-schemas.ts";
 import { planRepository } from "../../repositories/plan.repository.ts";
@@ -121,6 +122,32 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
         request.user.id_usuario,
       );
       return reply.status(200).send(estado);
+    },
+  );
+
+  fastify.patch(
+    "/planes/:id_plan/",
+    {
+      schema: {
+        summary: "Modificar un plan.",
+        description:
+          "Modificar nombre, descripción, duración y estado de un plan.",
+        tags: ["Planes"],
+        params: Type.Object({
+          id_plan: Type.Integer({ description: "ID del plan" }),
+        }),
+        body: PlanPatchSchema,
+        response: {
+          200: Type.Object({ message: Type.String() }),
+        },
+        security: [{ bearerAuth: [] }],
+      },
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
+    },
+    async (request, reply) => {
+      await planRepository.update(request.params.id_plan, request.body);
+
+      return reply.status(200).send({ message: "Plan adecuado exitosamente." });
     },
   );
 
