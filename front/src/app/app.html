@@ -4,10 +4,18 @@
     <ion-header slot="top">
       <ion-toolbar>
         <ion-title>
-          <a class="app-brand" routerLink="/inicio">
-            <img class="app-brand-icon" src="marca/cenova-marca.png" alt="" />
-            <span>CENOVA</span>
-          </a>
+          <div class="nav-principal">
+            <a class="app-brand" routerLink="/inicio">
+              <img class="app-brand-icon" src="marca/cenova-marca.png" alt="" />
+              <span>CENOVA</span>
+            </a>
+
+            @if (!authService.isAuthenticated()) {
+              <nav class="nav-links" aria-label="Secciones">
+                <a routerLink="/novedades" routerLinkActive="nav-links__activo">Novedades</a>
+              </nav>
+            }
+          </div>
         </ion-title>
 
         <ion-buttons slot="end">
@@ -28,7 +36,13 @@
               <ion-icon slot="icon-only" name="log-out"></ion-icon>
             </ion-button>
           } @else {
-            <ion-button class="btn-login" fill="solid" shape="round" color="secondary" routerLink="/login">
+            <ion-button
+              class="btn-login"
+              fill="solid"
+              shape="round"
+              color="secondary"
+              routerLink="/login"
+            >
               Iniciar sesión
             </ion-button>
           }
@@ -36,7 +50,10 @@
       </ion-toolbar>
     </ion-header>
 
-    <ion-tab-bar slot="bottom">
+    <ion-tab-bar
+      slot="bottom"
+      [class.tab-bar--solo-movil]="!authService.isAuthenticated()"
+    >
       <ion-tab-button tab="inicio" routerLink="/inicio">
         <ion-icon name="home"></ion-icon>
         Inicio
@@ -45,35 +62,3 @@
       <ion-tab-button tab="novedades" routerLink="/novedades">
         <ion-icon name="newspaper"></ion-icon>
         Novedades
-      </ion-tab-button>
-
-      @if (authService.isAuthenticated()) {
-        @switch (authService.user()?.rol) {
-          @case ('administrador') {
-            <ion-tab-button tab="admin" routerLink="/admin">
-              <ion-icon name="grid"></ion-icon>
-              Dashboard
-            </ion-tab-button>
-          }
-          @case ('entrenador') {
-            <ion-tab-button tab="entrenador" routerLink="/entrenador">
-              <ion-icon name="grid"></ion-icon>
-              Dashboard
-            </ion-tab-button>
-          }
-          @case ('socio') {
-            <ion-tab-button tab="socio" routerLink="/socio">
-              <ion-icon name="grid"></ion-icon>
-              Dashboard
-            </ion-tab-button>
-          }
-        }
-
-        <ion-tab-button tab="mi-cuenta" routerLink="/mi-cuenta">
-          <ion-icon name="person"></ion-icon>
-          Mi cuenta
-        </ion-tab-button>
-      }
-    </ion-tab-bar>
-  </ion-tabs>
-</ion-app>

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import {
   IonApp,
   IonTabs,
@@ -37,7 +37,8 @@ import { AuthService } from './services/auth.service';
     IonChip,
     IonAvatar,
     IonLabel,
-    IonIcon,
+    IonIcon, 
+    RouterLinkActive
   ],
 })
 export class App {

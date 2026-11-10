@@ -8,11 +8,13 @@
 
 .pie__grilla {
   display: grid;
-  grid-template-columns: 2fr 1fr 1.3fr 1fr;
+  grid-template-columns: 1.5fr 0.9fr 1.1fr 1.3fr;
   gap: 2.5rem;
-  max-width: 1100px;
+  max-width: 1150px;
   margin: 0 auto;
 }
+
+/* --- Columna de marca --- */
 
 .pie__logo {
   height: 32px;
@@ -26,6 +28,8 @@
   line-height: 1.6;
 }
 
+/* --- Columnas de enlaces --- */
+
 .pie__columna {
   display: flex;
   flex-direction: column;
@@ -38,32 +42,105 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #345b97;
+  color: #1a4079;
 }
 
 .pie__columna a {
-  color: #5b6472;
+  color: #1f2937;
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
 .pie__columna a:hover {
   color: var(--ion-color-primary, #16447e);
+  text-decoration: underline;
+}
+
+/* --- Instagram, en la columna de marca --- */
+
+.pie__social-bloque {
+  margin-top: 1.75rem;
+}
+
+.pie__instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.6rem;
+
+  padding: 0.5rem 1rem 0.5rem 0.6rem;
+  border: 1px solid #dde3ec;
+  border-radius: 999px;
+  background: #fff;
+
+  font-weight: 600;
+  color: #1f2937;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.pie__instagram:hover,
+.pie__instagram:focus-visible {
+  border-color: var(--ion-color-primary, #16447e);
+  color: var(--ion-color-primary, #16447e);
   text-decoration: none;
 }
 
-.pie__dato {
-  margin: 0;
-  color: #5b6472;
-  line-height: 1.5;
+.pie__instagram-icono {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--ion-color-primary, #16447e);
 }
+
+/* --- Ubicación: mapa arriba, panel azul debajo --- */
+
+.ubicacion {
+  display: flex;
+  flex-direction: column;
+}
+
+.ubicacion__mapa {
+  display: block;
+  width: 100%;
+  height: 170px;
+  border: 0;
+  border-radius: 18px 18px 0 0;
+}
+
+.ubicacion__info {
+  padding: 1.1rem 1.25rem 1.25rem;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(126deg, #0b1f3b 0%, #11294b 52%, #0a1733 100%);
+  color: #fff;
+}
+
+.ubicacion__titulo {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5bf0d2;
+}
+
+.ubicacion__direccion {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #fff;
+}
+
+/* --- Línea legal --- */
 
 .pie__legal {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem;
-  max-width: 1100px;
+  max-width: 1150px;
   margin: 2.5rem auto 0;
   padding-top: 1.25rem;
   border-top: 1px solid #e3e8ef;
@@ -75,13 +152,16 @@
   margin: 0;
 }
 
+/* --- Pantallas chicas --- */
+
 @media (max-width: 860px) {
   .pie__grilla {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
   }
 
-  .pie__marca {
+  .pie__marca,
+  .ubicacion {
     grid-column: 1 / -1;
   }
 }
