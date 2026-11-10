@@ -1,3 +1,139 @@
-<ion-content>
-<p>socio-editar works!</p>
+<ion-content class="ion-padding">
+  <ion-button class="volver" fill="clear" size="small" routerLink="/socio/perfil">
+    <ion-icon slot="start" name="chevron-back"></ion-icon>
+    Volver
+  </ion-button>
+
+  <h1>Editar mi perfil</h1>
+  <p class="bajada">Mantené tus datos al día para que tu entrenador pueda ayudarte mejor.</p>
+
+  @if (error(); as mensaje) {
+    <ion-text color="danger">
+      <p role="alert">{{ mensaje }}</p>
+    </ion-text>
+  }
+
+  <form novalidate (submit)="onSubmit($event)">
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Datos personales</ion-card-title>
+        <ion-card-subtitle>Cómo te contactamos.</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-input
+          label="Nombre"
+          labelPlacement="floating"
+          fill="outline"
+          type="text"
+          [formField]="perfilForm.nombre"
+          [class.ion-invalid]="perfilForm.nombre().invalid()"
+          [class.ion-touched]="perfilForm.nombre().touched()"
+          [errorText]="perfilForm.nombre().errors()[0]?.message ?? ''"
+        >
+          <ion-icon slot="start" name="person" aria-hidden="true"></ion-icon>
+        </ion-input>
+
+        <ion-input
+          label="Apellido"
+          labelPlacement="floating"
+          fill="outline"
+          type="text"
+          [formField]="perfilForm.apellido"
+          [class.ion-invalid]="perfilForm.apellido().invalid()"
+          [class.ion-touched]="perfilForm.apellido().touched()"
+          [errorText]="perfilForm.apellido().errors()[0]?.message ?? ''"
+        ></ion-input>
+
+        <ion-input
+          label="Email"
+          labelPlacement="floating"
+          fill="outline"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          [formField]="perfilForm.email"
+          [class.ion-invalid]="perfilForm.email().invalid()"
+          [class.ion-touched]="perfilForm.email().touched()"
+          [errorText]="perfilForm.email().errors()[0]?.message ?? ''"
+        >
+          <ion-icon slot="start" name="mail" aria-hidden="true"></ion-icon>
+        </ion-input>
+
+        <ion-input
+          label="Teléfono"
+          labelPlacement="floating"
+          fill="outline"
+          type="tel"
+          inputmode="tel"
+          placeholder="099123456"
+          [formField]="perfilForm.telefono"
+          [class.ion-invalid]="perfilForm.telefono().invalid()"
+          [class.ion-touched]="perfilForm.telefono().touched()"
+          [errorText]="perfilForm.telefono().errors()[0]?.message ?? ''"
+        >
+          <ion-icon slot="start" name="call" aria-hidden="true"></ion-icon>
+        </ion-input>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Perfil deportivo</ion-card-title>
+        <ion-card-subtitle>Tu entrenador usa estos datos para armarte la rutina.</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-input
+          label="Fecha de nacimiento"
+          labelPlacement="stacked"
+          fill="outline"
+          type="date"
+          [formField]="perfilForm.fecha_nacimiento"
+          [class.ion-invalid]="perfilForm.fecha_nacimiento().invalid()"
+          [class.ion-touched]="perfilForm.fecha_nacimiento().touched()"
+          [errorText]="perfilForm.fecha_nacimiento().errors()[0]?.message ?? ''"
+        ></ion-input>
+
+        <ion-input
+          label="Altura (cm)"
+          labelPlacement="floating"
+          fill="outline"
+          type="number"
+          inputmode="decimal"
+          step="0.5"
+          placeholder="170"
+          [formField]="perfilForm.altura_cm"
+          [class.ion-invalid]="perfilForm.altura_cm().invalid()"
+          [class.ion-touched]="perfilForm.altura_cm().touched()"
+          [errorText]="perfilForm.altura_cm().errors()[0]?.message ?? ''"
+        ></ion-input>
+
+        <ion-input
+          label="Objetivo"
+          labelPlacement="floating"
+          fill="outline"
+          type="text"
+          placeholder="Ganar masa muscular"
+          [formField]="perfilForm.objetivo"
+          [class.ion-invalid]="perfilForm.objetivo().invalid()"
+          [class.ion-touched]="perfilForm.objetivo().touched()"
+          [errorText]="perfilForm.objetivo().errors()[0]?.message ?? ''"
+        >
+          <ion-icon slot="start" name="fitness" aria-hidden="true"></ion-icon>
+        </ion-input>
+
+        <ion-note class="nota">
+          El peso no se carga acá: lo registrás en
+          <a routerLink="/socio/progreso">Mi progreso</a>, que guarda el historial.
+        </ion-note>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button type="submit" expand="block" shape="round">Guardar cambios</ion-button>
+    <ion-button fill="clear" expand="block" shape="round" routerLink="/socio/perfil">
+      Cancelar
+    </ion-button>
+  </form>
 </ion-content>

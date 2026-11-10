@@ -24,7 +24,7 @@
           </div>
           <div>
             <h2>Datos personales</h2>
-            <p>Los que tiene el gimnasio de vos.</p>
+            <p>Tus datos de contacto y personales.</p>
           </div>
         </div>
 
@@ -79,12 +79,36 @@
           </div>
           <div>
             <h2>Datos deportivos</h2>
-            <p>Altura, objetivo y observaciones</p>
+            <p>Establece tus objetivos y medidas.</p>
           </div>
         </div>
 
-        <div class="estado-vacio">
-          <p>Próximamente vas a ver acá tus datos deportivos.</p>
+        <ion-list lines="full">
+          <ion-item>
+            <ion-icon slot="start" name="resize"></ion-icon>
+            <ion-label>
+              <p>Altura</p>
+              <h3>{{ usuario.altura_cm ? usuario.altura_cm + ' cm' : 'Sin cargar' }}</h3>
+            </ion-label>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-icon slot="start" name="flag"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Objetivo</p>
+              <h3>{{ usuario.objetivo || 'Sin cargar' }}</h3>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+
+        <div class="acciones">
+          <ion-button shape="round" routerLink="/socio/perfil/editar">
+            Editar perfil deportivo
+          </ion-button>
+          <ion-button shape="round" fill="outline" routerLink="/socio/progreso">
+            <ion-icon slot="start" name="trending-up"></ion-icon>
+            Mi progreso
+          </ion-button>
         </div>
       </section>
     }

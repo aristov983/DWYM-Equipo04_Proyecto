@@ -17,6 +17,8 @@ export type Usuario = {
   estado: EstadoUsuario;
   fecha_nacimiento: string | null;
   fecha_alta: string;
+  altura_cm: number | null;
+  objetivo: string | null;
 };
 
 //el GET /usuarios devuelve el listado paginado (UsuarioListadoSchema en la api)
@@ -65,6 +67,9 @@ export type MisDatos = {
   apellido: string;
   email: string;
   telefono: string | null;
+  fecha_nacimiento: string | null;
+  altura_cm: number | null;
+  objetivo: string | null;
 };
 
 export type SocioDelEntrenador = {

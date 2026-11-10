@@ -1,0 +1,24 @@
+.volver {
+  margin: 0 0 0.5rem -0.5rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.bajada {
+  margin: 0 0 1.5rem;
+  color: var(--ion-color-medium, #6b7280);
+  font-size: 0.9rem;
+}
+
+ion-card-content ion-input {
+  margin-bottom: 1rem;
+}
+
+.nota {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}

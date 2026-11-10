@@ -28,6 +28,10 @@ export const UsuarioTypeSchema = Type.Object({
     Type.Null(),
   ]),
   fecha_alta: Type.String({ maxLength: 11 }),
+  
+  //perfil deportivo pongo null para admin y entrenadores
+  altura_cm: Type.Union([Type.Number(), Type.Null()]),
+  objetivo: Type.Union([Type.String({ maxLength: 120 }), Type.Null()])
 });
 
 export const UsuarioPayloadSchema = Type.Object({
@@ -297,9 +301,16 @@ export const SocioDatosPatchSchema = Type.Object(
     apellido: Type.Optional(Type.String({ minLength: 1, maxLength: 60 })),
     email: Type.Optional(Type.String({ format: "email", maxLength: 120 })),
     telefono: Type.Optional(Type.String({ maxLength: 30 })),
+
+    //perfil deportivo. no pongo observaciones porque lo escribe el entrenador y asi el socio no lo borra
+    fecha_nacimiento: Type.Optional(
+      Type.String({ format: FECHA_NACIMIENTO_FORMAT }),
+    ),
+    altura_cm: Type.Optional(Type.Number({ minimum: 60, maximum: 260 })),
+    objetivo: Type.Optional(Type.String({ maxLength: 120 })),
   },
   {
-    description: "Actualizar mis datos de contacto de socio.",
+    description: "Actualizar mis datos personales y mi perfil deportivo.",
     examples: [
       {
         email: "candela.nueva@mail.com",
@@ -323,6 +334,9 @@ export const MisDatosSchema = Type.Object({
   apellido: Type.String({ minLength: 1, maxLength: 60 }),
   email: Type.String({ format: "email", maxLength: 120 }),
   telefono: Type.Union([Type.String({ maxLength: 30 }), Type.Null()]),
+  fecha_nacimiento: Type.Union([Type.String(), Type.Null()]),
+  altura_cm: Type.Union([Type.Number(), Type.Null()]),
+  objetivo: Type.Union([Type.String({ maxLength: 120 }), Type.Null()])
 });
 
 export type MisDatos = Static<typeof MisDatosSchema>;

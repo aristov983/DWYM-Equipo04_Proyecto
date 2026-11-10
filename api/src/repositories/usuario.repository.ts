@@ -17,7 +17,6 @@ import type {
   EntrenadorBaja,
   SocioEstado,
   SocioDatosPatchBody,
-  SocioDatos,
   UsuarioListado,
   UsuarioQuery,
   MisDatos,
@@ -133,7 +132,9 @@ export class UsuarioRepository {
     const consultaPagina = [
       "SELECT id_usuario, email, telefono, nombre, apellido, rol, estado,",
       "TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,",
-      "TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta",
+      "TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta,",
+      "altura_cm::float AS altura_cm,",
+      "objetivo",
       "FROM public.usuarios",
       where,
       // Desempates fijos: sin ellos, la paginación puede repetir o saltear filas.
@@ -168,7 +169,10 @@ export class UsuarioRepository {
         rol,
         estado,
         TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,
-        TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta
+        TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta,
+        TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta,
+        altura_cm::float AS altura_cm,
+        objetivo
       FROM public.usuarios
       WHERE id_usuario = $1
     `;
@@ -313,33 +317,78 @@ export class UsuarioRepository {
     return resUsuarios.rows[0];
   }
 
-  async updateMisDatos(id: number, data: Partial<MisDatos>): Promise<MisDatos> {
+  async getMisDatos(id: number): Promise<MisDatos> {
+    const res = await myPool.query(
+      `
+      SELECT
+        id_usuario,
+        nombre,
+        apellido,
+        email,
+        telefono,
+        TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,
+        altura_cm::float AS altura_cm,
+        objetivo
+      FROM public.usuarios
+      WHERE id_usuario = $1;
+      `,
+      [id],
+    );
+
+    if (res.rowCount === 0) throw new NotFound("");
+
+    return res.rows[0];
+  }
+
+  async updateMisDatos(
+    id: number,
+    data: SocioDatosPatchBody,
+  ): Promise<MisDatos> {
+    const columnas = [
+      "nombre",
+      "apellido",
+      "email",
+      "telefono",
+      "fecha_nacimiento",
+      "altura_cm",
+      "objetivo",
+    ] as const;
+
+    const asignaciones: string[] = [];
+    const valores: unknown[] = [];
+
+    for (const columna of columnas) {
+      if (data[columna] !== undefined) {
+        valores.push(data[columna]);
+        asignaciones.push(`${columna} = $${valores.length}`);
+      }
+    }
+
+    if (asignaciones.length === 0) {
+      //si no se aactualizo nada devolvemos tal cual
+      return this.getMisDatos(id);
+    }
+
+    valores.push(id);
+
     const consulta = `
-      UPDATE public.usuarios SET
-        nombre   = COALESCE($1, nombre),
-        apellido = COALESCE($2, apellido),
-        email    = COALESCE($3, email),
-        telefono = COALESCE($4, telefono)
-      WHERE id_usuario = $5
+      UPDATE public.usuarios
+         SET ${asignaciones.join(", ")}
+       WHERE id_usuario = $${valores.length}
       RETURNING
         id_usuario,
         nombre,
         apellido,
         email,
-        telefono;
+        telefono,
+        TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,
+        altura_cm::float AS altura_cm,
+        objetivo;
     `;
 
-    const res = await myPool.query(consulta, [
-      data.nombre ?? null,
-      data.apellido ?? null,
-      data.email ?? null,
-      data.telefono ?? null,
-      id,
-    ]);
+    const res = await myPool.query(consulta, valores);
 
-    if (res.rowCount === 0) {
-      throw new NotFound("");
-    }
+    if (res.rowCount === 0) throw new NotFound("");
 
     return res.rows[0];
   }
