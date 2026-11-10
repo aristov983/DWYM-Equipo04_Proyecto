@@ -56,43 +56,53 @@
   text-decoration: underline;
 }
 
-/* --- Instagram, en la columna de marca --- */
-
-.pie__social-bloque {
-  margin-top: 1.75rem;
-}
+/* --- Instagram: misma tarjeta azul que la dirección --- */
 
 .pie__instagram {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-top: 0.6rem;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
 
-  padding: 0.5rem 1rem 0.5rem 0.6rem;
-  border: 1px solid #dde3ec;
-  border-radius: 999px;
-  background: #fff;
+  padding: 0.9rem 3rem 0.9rem 1.1rem;
+  border-radius: 18px;
+  background: linear-gradient(126deg, #0b1f3b 0%, #11294b 52%, #0a1733 100%);
 
-  font-weight: 600;
-  color: #1f2937;
   text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .pie__instagram:hover,
 .pie__instagram:focus-visible {
-  border-color: var(--ion-color-primary, #16447e);
-  color: var(--ion-color-primary, #16447e);
+  transform: translateY(-2px);
   text-decoration: none;
 }
 
 .pie__instagram-icono {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-  color: var(--ion-color-primary, #16447e);
+  color: #5bf0d2;
+}
+
+.pie__instagram-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.pie__instagram-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5bf0d2;
+}
+
+.pie__instagram-nombre {
+  margin-top: 0.2rem;
+  font-size: 1.0625rem;
+  color: #fff;
 }
 
 /* --- Ubicación: mapa arriba, panel azul debajo --- */
