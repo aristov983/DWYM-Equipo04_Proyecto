@@ -6,15 +6,21 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { IonButton, IonContent, ViewWillEnter } from '@ionic/angular';
+import { IonButton, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonContent, IonIcon, IonItem, IonLabel, IonList, IonNote, ViewWillEnter } from '@ionic/angular';
 import { NovedadesLista } from '../../../components/novedades/novedades.lista';
 import { NovedadService } from '../../../services/novedad.service';
 import { AuthService } from '../../../services/auth.service';
 import { RouterLink } from '@angular/router';
 import { FooterComponent } from '../../../components/footer/footer';
+import { timeOutline } from 'ionicons/icons';
+import { addIcons } from 'ionicons';
+
+
+//defino tipo horario aca nomas porq no van a cambiar mucho
+type Horario = { dias: string; apertura: string; cierre: string };
 
 @Component({
-  imports: [IonContent, NovedadesLista, IonButton, RouterLink, FooterComponent],
+  imports: [IonContent, NovedadesLista, IonButton, RouterLink, FooterComponent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonItem, IonLabel, IonList, IonIcon, IonNote],
   selector: 'app-inicio',
   styleUrl: './inicio.page.css',
   templateUrl: './inicio.page.html',
@@ -26,12 +32,18 @@ export class InicioPage implements ViewWillEnter {
 
   readonly #refreshTrigger = signal(0);
 
-
   protected readonly novedadResource = resource({
     defaultValue: [],
     params: () => this.#refreshTrigger(),
     loader: async () => this.#novedadService.getPublicadas(),
   });
+
+  //horarios
+  protected readonly horarios: Horario[] = [
+    { dias: 'Lunes a viernes', apertura: '6:00', cierre: '23:00' },
+    { dias: 'Sábados', apertura: '8:00', cierre: '14:00' },
+    { dias: 'Domingos', apertura: 'Cerrado', cierre: '' },
+  ];
 
   // En la portada van solo las tres mas recientes: la api ya las devuelve
   // ordenadas por fecha descendente.
@@ -39,5 +51,9 @@ export class InicioPage implements ViewWillEnter {
 
   ionViewWillEnter(): void {
     this.#refreshTrigger.update((n) => n + 1);
+  }
+
+  constructor() {
+    addIcons({ timeOutline });
   }
 }

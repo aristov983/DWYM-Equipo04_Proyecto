@@ -151,3 +151,59 @@
   font-weight: 600;
   color: #5bf0d2;
 }
+
+
+/* ===== HORARIOS ===== */
+
+.horarios {
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+  padding: 20px;
+
+  --background: linear-gradient(126deg, #0b1f3b 0%, #11294b 52%, #0a1733 100%);
+  --color: #fff;
+
+  border-radius: 22px;
+  box-shadow: none;
+}
+
+.horarios__titulo {
+  margin-top: 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5bf0d2;
+}
+
+/* El ion-list trae fondo propio: hay que hacerlo transparente
+   o tapa el degrade de la card. */
+.horarios ion-list {
+  background: transparent;
+  padding: 0;
+}
+
+.horarios ion-item {
+  --background: transparent;
+  --color: #fff;
+  --border-color: rgb(255 255 255 / 12%);
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  font-size: 1.0625rem;
+}
+
+.horarios ion-item ion-icon {
+  color: #5bf0d2;
+  margin-inline-end: 0.9rem;
+}
+
+.horarios ion-note {
+  color: #5bf0d2;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* El día cerrado no es un horario: va apagado y sin destacar. */
+.horarios ion-item:last-of-type ion-note {
+  color: rgb(255 255 255 / 55%);
+}
