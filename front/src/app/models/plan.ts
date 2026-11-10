@@ -11,8 +11,16 @@ export type Plan = {
 //en base a PlanCreateSchema
 export type PlanCreate = {
   nombre: string;
-  descripcion?: string;
+  descripcion: string;
   precio: number;
   dias_duracion: number;
+  activo: boolean;
+};
+
+export type PlanEditar = {
+  nombre?: string;
+  descripcion?: string;
+  precio?: number;
+  dias_duracion?: number;
   activo?: boolean;
 };

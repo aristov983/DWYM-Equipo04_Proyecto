@@ -1,0 +1,89 @@
+<form class="form" novalidate (submit)="submitForm($event)">
+  <!-- DATOS DE LA MEMBRESÍA -->
+  <section class="panel">
+    <div class="panel__titulo">
+      <div class="icono-tile">
+        <ion-icon name="pricetag" aria-hidden="true"></ion-icon>
+      </div>
+      <div>
+        <h2>Datos de la membresía</h2>
+        <p>Nombre, Descripcion, Precio, Duracion, Estado.</p>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <ion-input
+        id="nombre"
+        placeholder="Nombre del plan"
+        type="text"
+        [formField]="membresiaForm.nombre"
+        [value]="membresiaForm.nombre().value()"
+        [class.invalid]="membresiaForm.nombre().touched() && membresiaForm.nombre().invalid()"
+      ></ion-input>
+      @if (membresiaForm.nombre().touched() && membresiaForm.nombre().invalid()) {
+        <ion-note color="danger">
+          {{ membresiaForm.nombre().errors()[0].message }}
+        </ion-note>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Descripcion</label>
+      <ion-input
+        id="descripcion"
+        placeholder="Descripcion del plan"
+        type="text"
+        [formField]="membresiaForm.descripcion"
+      ></ion-input>
+    </div>
+
+    <div class="campo">
+      <label for="precio">Precio</label>
+      <ion-input
+        id="precio"
+        type="number"
+        [formField]="membresiaForm.precio"
+        [value]="membresiaForm.precio().value()"
+        [class.invalid]="membresiaForm.precio().touched() && membresiaForm.precio().invalid()"
+        ><span slot="start">$</span></ion-input
+      >
+      @if (membresiaForm.precio().touched() && membresiaForm.precio().invalid()) {
+        <ion-note color="danger">
+          {{ membresiaForm.precio().errors()[0].message }}
+        </ion-note>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="duracion">Duración</label>
+      <ion-input
+        id="duracion"
+        type="number"
+        [formField]="membresiaForm.dias_duracion"
+        [value]="membresiaForm.dias_duracion().value()"
+        [class.invalid]="
+          membresiaForm.dias_duracion().touched() && membresiaForm.dias_duracion().invalid()
+        "
+        ><span slot="end">Días</span></ion-input
+      >
+      @if (membresiaForm.dias_duracion().touched() && membresiaForm.dias_duracion().invalid()) {
+        <ion-note color="danger">
+          {{ membresiaForm.dias_duracion().errors()[0].message }}
+        </ion-note>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="activo">Activa</label>
+      <ion-toggle
+        [formField]="membresiaForm.activo"
+        [value]="membresiaForm.activo().value()"
+        labelPlacement="end"
+      >
+      </ion-toggle>
+    </div>
+  </section>
+
+  <button class="btn-primary" type="submit">Crear membresía</button>
+</form>

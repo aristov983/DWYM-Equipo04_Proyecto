@@ -1,3 +1,21 @@
 <ion-content>
-  <p>admin-membresias-crear works!</p>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin/membresias">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
+
+    <header class="encabezado">
+      <div>
+        <h1>Nueva membresía</h1>
+        <p class="pagina__intro">Cargá los datos para crear una nueva membresía.</p>
+      </div>
+    </header>
+
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
+    }
+
+    <app-membresia-crear-form (membresiaSubmit)="onGuardarMembresia($event)" />
+  </div>
 </ion-content>
