@@ -1,3 +1,127 @@
 <ion-content>
-<p>admin-membresias-asignar works!</p>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" (click)="volver()">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
+
+    <header class="encabezado">
+      <div>
+        <h1>Asignar membresía</h1>
+        <p class="pagina__intro">Elegí un plan y el socio que lo va a recibir.</p>
+      </div>
+    </header>
+
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
+    }
+
+    <!-- 1. PLAN -->
+    <section class="panel">
+      <div class="panel__titulo">
+        <div class="icono-tile">
+          <ion-icon name="pricetag" aria-hidden="true"></ion-icon>
+        </div>
+        <div>
+          <h2>Plan</h2>
+          <p>La membresía que se va a asignar.</p>
+        </div>
+      </div>
+
+      @if (planes.error()) {
+        <p class="error-api" role="alert">No pudimos cargar los planes.</p>
+        <ion-button fill="outline" shape="round" size="small" (click)="planes.reload()">
+          Reintentar
+        </ion-button>
+      } @else {
+        <ion-select
+          label="Plan"
+          labelPlacement="floating"
+          fill="outline"
+          placeholder="Elegí un plan"
+          [formField]="asignarForm.id_plan"
+        >
+          @for (p of planes.value(); track p.id_plan) {
+            <ion-select-option [value]="p.id_plan">{{ p.nombre }}</ion-select-option>
+          }
+        </ion-select>
+
+        @if (planElegido(); as plan) {
+          <p class="resumen-plan">
+            {{ plan.precio | currency: 'UYU' : 'symbol-narrow' }} · {{ plan.dias_duracion }} días
+            @if (plan.descripcion) {
+              <br />
+              <span>{{ plan.descripcion }}</span>
+            }
+          </p>
+        } @else if (planDeUrlNoDisponible()) {
+          <p class="ayuda">El plan seleccionado ya no está vigente. Elegí otro.</p>
+        }
+      }
+    </section>
+
+    <!-- 2. SOCIO -->
+    <section class="panel">
+      <div class="panel__titulo">
+        <div class="icono-tile">
+          <ion-icon name="person-circle" aria-hidden="true"></ion-icon>
+        </div>
+        <div>
+          <h2>Socio</h2>
+          <p>Buscá por nombre, apellido o email.</p>
+        </div>
+      </div>
+
+      <ion-searchbar
+        class="buscador"
+        placeholder="Buscar socio"
+        [debounce]="200"
+        [formField]="asignarForm.busqueda"
+      />
+
+      @if (socios.isLoading()) {
+        <p class="ayuda">Cargando socios…</p>
+      } @else if (socios.error()) {
+        <p class="error-api" role="alert">No pudimos cargar los socios.</p>
+        <ion-button fill="outline" shape="round" size="small" (click)="socios.reload()">
+          Reintentar
+        </ion-button>
+      } @else {
+        <ion-list lines="full">
+          @for (s of sociosFiltrados(); track s.id_socio) {
+            <ion-item>
+              <ion-icon slot="start" name="person-circle" class="avatar"></ion-icon>
+
+              <ion-label class="ion-text-wrap">
+                <h3>{{ s.nombre }} {{ s.apellido }}</h3>
+                @if (s.plan) {
+                  <p>
+                    Plan actual: <strong>{{ s.plan }}</strong>
+                    @if (s.fecha_vencimiento) {
+                      · vence {{ s.fecha_vencimiento | date: 'dd/MM/yyyy' }}
+                    }
+                  </p>
+                } @else {
+                  <p class="sin-plan">Sin membresía</p>
+                }
+              </ion-label>
+
+              <ion-button
+                slot="end"
+                size="small"
+                shape="round"
+                fill="outline"
+                [disabled]="!planElegido() || guardando()"
+                (click)="asignar(s.id_socio, s.nombre + ' ' + s.apellido, s.plan)"
+              >
+                Asignar
+              </ion-button>
+            </ion-item>
+          } @empty {
+            <p class="ayuda">No hay socios que coincidan.</p>
+          }
+        </ion-list>
+      }
+    </section>
+  </div>
 </ion-content>
