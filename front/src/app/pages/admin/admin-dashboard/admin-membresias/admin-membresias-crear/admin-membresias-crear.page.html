@@ -16,6 +16,9 @@
       <p class="error-api" role="alert">{{ mensaje }}</p>
     }
 
-    <app-membresia-crear-form (membresiaSubmit)="onGuardarMembresia($event)" />
+    <app-membresia-form
+      textoBoton="Crear membresía"
+      (membresiaSubmit)="onGuardarMembresia($event)"
+    />
   </div>
 </ion-content>

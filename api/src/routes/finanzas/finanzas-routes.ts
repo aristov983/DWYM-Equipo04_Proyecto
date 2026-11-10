@@ -48,6 +48,32 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
     },
   );
 
+  fastify.get(
+    "/planes/:id",
+    {
+      schema: {
+        summary: "Obtener datos de una membresia en especifico",
+        description: "Devuelve el plan de membresía.",
+        tags: ["Planes"],
+        params: Type.Object({
+          id: Type.Integer({ description: "ID del plan" }),
+        }),
+        response: {
+          200: PlanResponseSchema,
+        },
+        security: [{ bearerAuth: [] }],
+      },
+
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
+    },
+
+    async (request, reply) => {
+      const plan = await planRepository.getById(request.params.id);
+
+      return reply.status(200).send(plan);
+    },
+  );
+
   fastify.post(
     "/planes",
     {
@@ -126,7 +152,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
   );
 
   fastify.patch(
-    "/planes/:id_plan/",
+    "/planes/:id_plan",
     {
       schema: {
         summary: "Modificar un plan.",

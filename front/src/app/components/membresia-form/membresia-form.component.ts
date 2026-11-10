@@ -1,4 +1,4 @@
-import { Component, OnInit, output, signal } from '@angular/core';
+import { Component, input, linkedSignal, OnInit, output, signal } from '@angular/core';
 import { IonIcon, IonNote, IonToggle, IonInput } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { pricetag } from 'ionicons/icons';
@@ -6,20 +6,28 @@ import { PlanCreate } from '../../models/plan';
 import { form, FormField, min, required } from '@angular/forms/signals';
 
 @Component({
-  selector: 'app-membresia-crear-form',
-  templateUrl: './membresia-crear-form.component.html',
-  styleUrls: ['./membresia-crear-form.component.scss'],
+  selector: 'app-membresia-form',
+  templateUrl: './membresia-form.component.html',
+  styleUrls: ['./membresia-form.component.scss'],
   imports: [IonIcon, IonNote, IonToggle, FormField, IonInput],
 })
-export class MembresiaCrearFormComponent implements OnInit {
+export class MembresiaFormComponent implements OnInit {
   public readonly membresiaSubmit = output<PlanCreate>();
+  public readonly membresia = input<PlanCreate | null>(null);
 
-  readonly #membresiaModel = signal<PlanCreate>({
+  public readonly textoBoton = input('Guardar membresía');
+
+  MEMBRESIA_VACIA: PlanCreate = {
     nombre: '',
     descripcion: '',
     precio: 0,
     dias_duracion: 1,
     activo: false,
+  };
+
+  readonly #membresiaModel = linkedSignal<PlanCreate>(() => {
+    const inicial = this.membresia();
+    return inicial ? { ...inicial } : { ...this.MEMBRESIA_VACIA };
   });
 
   public readonly membresiaForm = form(this.#membresiaModel, (s) => {

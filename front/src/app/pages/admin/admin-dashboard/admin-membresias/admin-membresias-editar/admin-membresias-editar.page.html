@@ -1,3 +1,27 @@
 <ion-content>
-<p>admin-membresias-editar works!</p>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin/membresias">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
+
+    <header class="encabezado">
+      <div>
+        <h1>Editar membresía</h1>
+        <p class="pagina__intro">Modificá los datos de la membresía.</p>
+      </div>
+    </header>
+
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
+    }
+
+    @if (membresia(); as m) {
+      <app-membresia-form
+        [membresia]="m"
+        textoBoton="Guardar cambios"
+        (membresiaSubmit)="onGuardarMembresia($event)"
+      />
+    }
+  </div>
 </ion-content>

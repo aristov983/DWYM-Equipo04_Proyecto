@@ -2,7 +2,7 @@ import { inject, Service } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Plan, PlanCreate } from '../models/plan';
+import { Plan, PlanCreate, PlanEditar } from '../models/plan';
 import { Pago, PagoCreate, PagoFiltros, PagoListado, MiEstadoCuenta } from '../models/pago';
 
 @Service()
@@ -12,6 +12,10 @@ export class FinanzaService {
 
   public async crearPlan(plan: PlanCreate) {
     return firstValueFrom(this.#httpClient.post<Plan>(`${this.#baseUrl}/planes`, plan));
+  }
+
+  public async actualizarPlan(plan: PlanEditar, id_plan: number) {
+    return firstValueFrom(this.#httpClient.patch<Plan>(`${this.#baseUrl}/planes/${id_plan}`, plan));
   }
 
   public async asignarPlan(idSocio: number, idPlan: number) {
@@ -56,5 +60,9 @@ export class FinanzaService {
         params: soloActivos === undefined ? {} : { activo: soloActivos },
       }),
     );
+  }
+
+  public async getPlanById(idPlan: number) {
+    return firstValueFrom(this.#httpClient.get<Plan>(`${this.#baseUrl}/planes/${idPlan}`));
   }
 }

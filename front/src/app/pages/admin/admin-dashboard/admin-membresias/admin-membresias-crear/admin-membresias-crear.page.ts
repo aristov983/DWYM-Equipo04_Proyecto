@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { IonContent, IonButton, IonIcon } from '@ionic/angular';
-import { MembresiaCrearFormComponent } from '../../../../../components/membresia-crear-form/membresia-crear-form.component';
+import { MembresiaFormComponent } from '../../../../../components/membresia-form/membresia-form.component';
 import { FinanzaService } from '../../../../../services/finanza.service';
 import { Router, RouterLink } from '@angular/router';
 import { PlanCreate } from '../../../../../models/plan';
@@ -8,7 +8,7 @@ import { addIcons } from 'ionicons';
 import { chevronBack } from 'ionicons/icons';
 
 @Component({
-  imports: [IonContent, IonButton, IonIcon, MembresiaCrearFormComponent, RouterLink],
+  imports: [IonContent, IonButton, IonIcon, MembresiaFormComponent, RouterLink],
   selector: 'app-admin-membresias-crear',
   styleUrl: './admin-membresias-crear.page.css',
   templateUrl: './admin-membresias-crear.page.html',
@@ -25,9 +25,7 @@ export class AdminMembresiasCrearPage {
     try {
       await this.#finanzasService.crearPlan(nuevoPlan);
       await this.#router.navigate(['/admin/membresias']);
-    } catch {
-      
-    }
+    } catch {}
   }
 
   constructor() {
