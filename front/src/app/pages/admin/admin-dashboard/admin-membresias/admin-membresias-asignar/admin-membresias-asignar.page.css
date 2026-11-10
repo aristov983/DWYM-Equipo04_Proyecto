@@ -1,0 +1,27 @@
+ion-select {
+  --border-radius: 12px;
+}
+
+.buscador {
+  --border-radius: 12px;
+  --background: var(--color-surface-muted);
+  --box-shadow: none;
+  padding: 0;
+}
+
+.avatar {
+  font-size: 2rem;
+  color: var(--color-muted);
+  margin-inline-end: 0.75rem;
+}
+
+.sin-plan {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.resumen-plan {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
