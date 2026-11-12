@@ -246,56 +246,6 @@ ion-content {
   font-size: 14px;
 }
 
-/* Campo de contraseña con botón de mostrar/ocultar */
-
-.campo-password {
-  position: relative;
-  display: flex;
-  min-width: 0;
-}
-
-.campo-password input {
-  padding-right: 48px;
-}
-
-.btn-ojo {
-  position: absolute;
-  top: 50%;
-  right: 8px;
-  transform: translateY(-50%);
-
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-
-  color: var(--color-muted);
-  background: none;
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.btn-ojo:hover {
-  color: var(--color-text);
-  background: var(--color-surface-muted);
-}
-
-.btn-ojo:focus-visible {
-  outline: 3px solid rgba(var(--ion-color-primary-rgb), 0.3);
-  outline-offset: 2px;
-}
-
-.btn-ojo img {
-  width: 18px;
-  height: 18px;
-}
-
 /* ========================================
    5. Botones reutilizables
 ======================================== */
