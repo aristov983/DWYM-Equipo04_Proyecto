@@ -32,7 +32,7 @@
     fill="outline"
     type="url"
     inputmode="url"
-    helperText="Opcional. Pegá el enlace de una imagen."
+    helperText="Opcional. Subí una imagen o pegá el enlace de una externa."
     [formField]="novedadForm.imagen_url"
     [class.ion-invalid]="novedadForm.imagen_url().invalid()"
     [class.ion-touched]="novedadForm.imagen_url().touched()"
@@ -41,14 +41,35 @@
     <ion-note color="danger">{{ novedadForm.imagen_url().errors()[0].message }}</ion-note>
   }
 
+  <div class="subir">
+    <ion-button fill="outline" size="small" [disabled]="subiendo()" (click)="selector.click()">
+      <ion-icon slot="start" name="image"></ion-icon>
+      Subir imagen
+    </ion-button>
+
+    @if (subiendo()) {
+      <span class="subir__estado"><ion-spinner name="crescent"></ion-spinner> Subiendo…</span>
+    }
+
+    <input
+      #selector
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      hidden
+      (change)="subirImagen($event)"
+    />
+  </div>
+
+  @if (errorImagen(); as mensaje) {
+    <ion-note color="danger">{{ mensaje }}</ion-note>
+  }
+
   @if (novedadForm.imagen_url().value(); as url) {
     <img class="vista-previa" [src]="url" alt="Vista previa de la imagen" />
   }
 
-  <ion-toggle [formField]="novedadForm.publicada" labelPlacement="end">
-    Publicada
-  </ion-toggle>
- 
+  <ion-toggle [formField]="novedadForm.publicada" labelPlacement="end"> Publicada </ion-toggle>
+
   <ion-button type="submit" expand="block">
     {{ editando() ? 'Guardar cambios' : 'Crear novedad' }}
   </ion-button>

@@ -34,4 +34,13 @@ export class NovedadService {
   public async getPublicadaPorId(id: number) {
     return firstValueFrom(this.#httpClient.get<NovedadPublica>(`${this.#baseUrl}/${id}`));
   }
+
+  public async subirImagen(archivo: File) {
+    const formData = new FormData();
+    formData.append('file', archivo, archivo.name);
+
+    return firstValueFrom(
+      this.#httpClient.post<{ imagen_url: string }>(`${this.#baseUrl}/imagen`, formData),
+    );
+  }
 }

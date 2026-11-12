@@ -12,41 +12,48 @@ export const TIPOS_PERMITIDOS = Object.keys(EXTENSIONES);
 function configuracion() {
   const url = process.env.SUPABASE_URL;
   const clave = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const bucket = process.env.SUPABASE_BUCKET;
 
-  if (!url || !clave || !bucket) {
+  if (!url || !clave) {
     throw new Error(
-      "Faltan variables de Supabase Storage: revisá SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY y SUPABASE_BUCKET.",
+      "Faltan variables de Supabase Storage: revisá SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY.",
     );
   }
 
-  return { url, clave, bucket };
+  return { url, clave };
+}
+
+function bucketDe(variable: string): string {
+  const bucket = process.env[variable];
+
+  if (!bucket) {
+    throw new Error(`Falta la variable ${variable} con el nombre del bucket.`);
+  }
+
+  return bucket;
 }
 
 //sube img al bucket y devuelve la url publica
-export async function subirImagenDePerfil(
-  idUsuario: number,
+
+async function subirImagen(
+  bucket: string,
+  prefijo: string,
   contenido: Buffer,
   mimetype: string,
 ): Promise<string> {
-  const { url, clave, bucket } = configuracion();
+  const { url, clave } = configuracion();
 
   const extension = EXTENSIONES[mimetype];
 
-  //el uuid evita que se muestre la foto vieja desde el cache si se cambia
-  const ruta = `usuario-${idUsuario}-${randomUUID()}.${extension}`;
+  const ruta = `${prefijo}-${randomUUID()}.${extension}`;
 
-  const respuesta = await fetch(
-    `${url}/storage/v1/object/${bucket}/${ruta}`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${clave}`,
-        "Content-Type": mimetype,
-      },
-      body: new Uint8Array(contenido),
+  const respuesta = await fetch(`${url}/storage/v1/object/${bucket}/${ruta}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${clave}`,
+      "Content-Type": mimetype,
     },
-  );
+    body: new Uint8Array(contenido),
+  });
 
   if (!respuesta.ok) {
     const detalle = await respuesta.text();
@@ -54,6 +61,30 @@ export async function subirImagenDePerfil(
       `Supabase Storage respondió ${respuesta.status}: ${detalle}`,
     );
   }
-
   return `${url}/storage/v1/object/public/${bucket}/${ruta}`;
+}
+
+export async function subirImagenDePerfil(
+  idUsuario: number,
+  contenido: Buffer,
+  mimetype: string,
+): Promise<string> {
+  return subirImagen(
+    bucketDe("SUPAASE_BUCKET"),
+    `usuario-${idUsuario}`,
+    contenido,
+    mimetype,
+  );
+}
+
+export function subirImagenDeNovedad(
+  contenido: Buffer,
+  mimetype: string,
+): Promise<string> {
+  return subirImagen(
+    bucketDe("SUPABASE_BUCKET_NOVEDADES"),
+    "novedad",
+    contenido,
+    mimetype,
+  );
 }

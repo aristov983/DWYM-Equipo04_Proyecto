@@ -11,6 +11,15 @@ import {
   NovedadPublicSchema,
 } from "../../schemas/novedad-schemas.ts";
 import { novedadRepository } from "../../repositories/novedad.repository.ts";
+import {
+  subirImagenDeNovedad,
+  TIPOS_PERMITIDOS,
+} from "../../services/storage.ts";
+import {
+  ArchivoFaltante,
+  ArchivoDemasiadoGrande,
+  ArchivoInvalido,
+} from "../../errors/archivoErrors.ts";
 
 const novedadesRoutes: FastifyPluginAsyncTypebox = async (
   fastify,
@@ -76,6 +85,52 @@ const novedadesRoutes: FastifyPluginAsyncTypebox = async (
       reply.status(201).send(nuevaNovedad);
     },
   );
+
+  //SUBIR LA IMAGEN DE UNA NOVEDAD
+  fastify.post(
+    "/imagen",
+    {
+      schema: {
+        summary: "Subir la imagen de una novedad",
+        description:
+          "Guarda la imagen en el bucket de novedades y devuelve su URL pública, para usarla como imagen_url al crear o editar.",
+        tags: ["Novedades"],
+        consumes: ["multipart/form-data"],
+        body: Type.Object({
+          file: Type.String({
+            format: "binary",
+            description: "La imagen a subir.",
+          }),
+        }),
+        response: {
+          200: Type.Object({ imagen_url: Type.String() }),
+        },
+        security: [{ bearerAuth: [] }],
+      },
+
+      validatorCompiler: () => () => true,
+
+      onRequest: [fastify.authenticate, fastify.checkAdmin],
+    },
+    async (request, reply) => {
+      const archivo = await request.file();
+
+      if (!archivo) throw new ArchivoFaltante();
+
+      if (!TIPOS_PERMITIDOS.includes(archivo.mimetype)) {
+        throw new ArchivoInvalido();
+      }
+
+      const contenido = await archivo.toBuffer();
+
+      if (archivo.file.truncated) throw new ArchivoDemasiadoGrande();
+
+      const imagenUrl = await subirImagenDeNovedad(contenido, archivo.mimetype);
+
+      return reply.status(200).send({ imagen_url: imagenUrl });
+    },
+  );
+
   fastify.get(
     "/:id",
     {

@@ -1,7 +1,18 @@
-import { Component, computed, input, linkedSignal, output } from '@angular/core';
+import { Component, computed, input, linkedSignal, output, signal, inject } from '@angular/core';
 import { FormField, form, maxLength, required, submit } from '@angular/forms/signals';
-import { IonButton, IonInput, IonNote, IonTextarea, IonToggle } from '@ionic/angular';
+import {
+  IonButton,
+  IonIcon,
+  IonInput,
+  IonNote,
+  IonSpinner,
+  IonTextarea,
+  IonToggle,
+} from '@ionic/angular';
 import { Novedad, NovedadFormValue } from '../../models/novedad';
+import { addIcons } from 'ionicons';
+import { image } from 'ionicons/icons';
+import { NovedadService } from '../../services/novedad.service';
 
 //formulario inicial cuando no hay novedad
 const novedadVacia: NovedadFormValue = {
@@ -12,7 +23,7 @@ const novedadVacia: NovedadFormValue = {
 };
 
 @Component({
-  imports: [FormField, IonButton, IonInput, IonNote, IonTextarea, IonToggle],
+  imports: [FormField, IonButton, IonInput, IonNote, IonTextarea, IonToggle, IonSpinner, IonIcon],
   selector: 'app-novedades-form',
   styleUrl: './novedades.form.css',
   templateUrl: './novedades.form.html',
@@ -51,5 +62,34 @@ export class NovedadesForm {
     submit(this.novedadForm, async (f) => {
       this.novedadSubmit.emit(f().value());
     });
+  }
+
+  readonly #novedadService = inject(NovedadService);
+
+  protected readonly subiendo = signal(false);
+  protected readonly errorImagen = signal<string | null>(null);
+
+  protected async subirImagen(evento: Event): Promise<void> {
+    const input = evento.target as HTMLInputElement;
+    const archivo = input.files?.[0];
+    input.value = '';
+
+    if (!archivo) return;
+
+    this.errorImagen.set(null);
+    this.subiendo.set(true);
+
+    try {
+      const { imagen_url } = await this.#novedadService.subirImagen(archivo);
+      this.#novedadModel.update((v) => ({ ...v, imagen_url }));
+    } catch {
+      this.errorImagen.set('No pudimos subir la imagen. Probá con otra.');
+    } finally {
+      this.subiendo.set(false);
+    }
+  }
+
+  constructor() {
+    addIcons({ image });
   }
 }
