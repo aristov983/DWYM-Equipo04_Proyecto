@@ -1,13 +1,15 @@
 import { Component, computed, inject, input, resource, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Router } from '@angular/router';
-import { IonContent } from '@ionic/angular';
+import { Router, RouterLink } from '@angular/router';
+import { IonButton, IonContent, IonIcon, IonSpinner } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 import { NovedadesForm } from '../../../../../components/novedades/novedades.form';
 import { NovedadFormValue } from '../../../../../models/novedad';
 import { NovedadService } from '../../../../../services/novedad.service';
 
 @Component({
-  imports: [IonContent, NovedadesForm],
+  imports: [RouterLink, IonContent, IonButton, IonIcon, IonSpinner, NovedadesForm],
   selector: 'app-admin-novedades-editar',
   styleUrl: './admin-novedades-editar.page.css',
   templateUrl: './admin-novedades-editar.page.html',
@@ -54,5 +56,9 @@ export class AdminNovedadesEditarPage {
 
   public ionViewWillEnter(): void {
     this.novedades.reload();
+  }
+
+  constructor() {
+    addIcons({ chevronBack });
   }
 }

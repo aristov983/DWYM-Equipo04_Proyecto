@@ -1,13 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Router } from '@angular/router';
-import { IonContent } from '@ionic/angular';
+import { Router, RouterLink } from '@angular/router';
+import { IonContent, IonButton, IonIcon } from '@ionic/angular';
 import { NovedadesForm } from '../../../../../components/novedades/novedades.form';
 import { NovedadFormValue } from '../../../../../models/novedad';
 import { NovedadService } from '../../../../../services/novedad.service';
+import { addIcons } from 'ionicons';
+import { chevronBack } from 'ionicons/icons';
 
 @Component({
-  imports: [IonContent, NovedadesForm],
+  imports: [RouterLink, IonContent, IonButton, IonIcon, NovedadesForm],
   selector: 'app-admin-novedades-crear',
   styleUrl: './admin-novedades-crear.page.css',
   templateUrl: './admin-novedades-crear.page.html',
@@ -38,5 +40,9 @@ export class AdminNovedadesCrearPage {
           : 'No pudimos crear la novedad.',
       );
     }
+  }
+
+  constructor() {
+    addIcons({ chevronBack });
   }
 }

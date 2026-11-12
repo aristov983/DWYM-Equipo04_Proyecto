@@ -1,17 +1,32 @@
 <ion-content>
-  <h2>Editar novedad</h2>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin/novedades">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-  @if (error(); as mensaje) {
-    <p class="error-api" role="alert">{{ mensaje }}</p>
-  }
+    <header class="encabezado">
+      <div>
+        <h1>Editar novedad</h1>
+        <p class="pagina__intro">Modificá el contenido y guardá los cambios.</p>
+      </div>
+    </header>
 
-  @if (novedades.isLoading()) {
-    <p class="ayuda">Cargando…</p>
-  } @else if (novedades.error()) {
-    <p class="error-api" role="alert">No pudimos cargar la novedad.</p>
-  } @else if (novedad(); as n) {
-    <app-novedades-form [novedad]="n" (novedadSubmit)="guardar($event)" />
-  } @else {
-    <p class="ayuda">Esa novedad no existe.</p>
-  }
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
+    }
+
+    @if (novedades.isLoading()) {
+      <p class="ayuda">
+        <ion-spinner name="crescent" aria-hidden="true"></ion-spinner>
+        Cargando…
+      </p>
+    } @else if (novedades.error()) {
+      <p class="error-api" role="alert">No pudimos cargar la novedad.</p>
+    } @else if (novedad(); as n) {
+      <app-novedades-form [novedad]="n" (novedadSubmit)="guardar($event)" />
+    } @else {
+      <p class="ayuda">Esa novedad no existe.</p>
+    }
+  </div>
 </ion-content>

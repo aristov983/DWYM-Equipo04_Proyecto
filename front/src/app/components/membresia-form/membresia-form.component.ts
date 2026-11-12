@@ -1,5 +1,5 @@
 import { Component, input, linkedSignal, OnInit, output, signal } from '@angular/core';
-import { IonIcon, IonNote, IonToggle, IonInput } from '@ionic/angular';
+import { IonIcon, IonNote, IonToggle, IonInput, IonButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { pricetag } from 'ionicons/icons';
 import { PlanCreate } from '../../models/plan';
@@ -9,7 +9,7 @@ import { form, FormField, min, required } from '@angular/forms/signals';
   selector: 'app-membresia-form',
   templateUrl: './membresia-form.component.html',
   styleUrls: ['./membresia-form.component.scss'],
-  imports: [IonIcon, IonNote, IonToggle, FormField, IonInput],
+  imports: [IonIcon, IonNote, IonToggle, FormField, IonInput, IonButton],
 })
 export class MembresiaFormComponent implements OnInit {
   public readonly membresiaSubmit = output<PlanCreate>();

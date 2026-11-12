@@ -1,5 +1,4 @@
 <ion-content class="ion-padding">
-
   <!--para la funcion volver-->
   <ion-button class="volver" fill="clear" size="small" (click)="volver()">
     <ion-icon slot="start" name="chevron-back"></ion-icon>
@@ -10,7 +9,9 @@
     <p class="ayuda">Cargando…</p>
   } @else if (novedadResource.error()) {
     <p class="error-api" role="alert">No encontramos esa novedad.</p>
-    <p><a routerLink="/novedades">Volver a novedades</a></p>
+    <ion-button fill="outline" shape="round" routerLink="/novedades">
+      Volver a novedades
+    </ion-button>
   } @else if (novedadResource.value(); as n) {
     <article class="novedad">
       @if (n.imagen_url) {

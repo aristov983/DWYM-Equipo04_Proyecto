@@ -14,14 +14,7 @@ import {
 } from '@angular/forms/signals';
 import { Socio, SocioFormValue } from '../../models/socio';
 import { validarFechaNacimiento } from '../../validators/fecha-nacimiento';
-import {
-  IonIcon,
-  IonInput,
-  IonNote,
-  IonSelect,
-  IonSelectOption,
-  IonTextarea,
-} from '@ionic/angular';
+import { IonIcon, IonInput, IonNote, IonSelect, IonSelectOption, IonTextarea, IonButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { fitness, person } from 'ionicons/icons';
 
@@ -40,7 +33,7 @@ const socioVacio: SocioFormValue = {
 };
 
 @Component({
-  imports: [FormField, IonIcon, IonInput, IonNote, IonSelect, IonSelectOption, IonTextarea],
+  imports: [FormField, IonIcon, IonInput, IonNote, IonSelect, IonSelectOption, IonTextarea, IonButton],
   selector: 'app-socios-form',
   styleUrl: './socios.form.css',
   templateUrl: './socios.form.html',

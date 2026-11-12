@@ -20,7 +20,7 @@
 
     <div class="dias" role="group" aria-label="Día de la semana">
       @for (d of dias; track $index) {
-        <button
+        <ion-button
           type="button"
           class="dia"
           [class.dia--activo]="diaSeleccionado() === $index + 1"
@@ -28,7 +28,7 @@
           (click)="cambiarDia($index + 1)"
         >
           {{ d.slice(0, 3) }}
-        </button>
+        </ion-button>
       }
     </div>
 

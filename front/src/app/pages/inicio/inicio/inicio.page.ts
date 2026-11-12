@@ -6,7 +6,20 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { IonButton, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonContent, IonIcon, IonItem, IonLabel, IonList, IonNote, ViewWillEnter } from '@ionic/angular';
+import {
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardTitle,
+  IonContent,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonNote,
+  ViewWillEnter,
+} from '@ionic/angular';
 import { NovedadesLista } from '../../../components/novedades/novedades.lista';
 import { NovedadService } from '../../../services/novedad.service';
 import { AuthService } from '../../../services/auth.service';
@@ -15,12 +28,26 @@ import { FooterComponent } from '../../../components/footer/footer';
 import { timeOutline } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
 
-
 //defino tipo horario aca nomas porq no van a cambiar mucho
 type Horario = { dias: string; apertura: string; cierre: string };
 
 @Component({
-  imports: [IonContent, NovedadesLista, IonButton, RouterLink, FooterComponent, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonItem, IonLabel, IonList, IonIcon, IonNote],
+  imports: [
+    IonContent,
+    NovedadesLista,
+    IonButton,
+    RouterLink,
+    FooterComponent,
+    IonCard,
+    IonCardContent,
+    IonCardHeader,
+    IonCardTitle,
+    IonItem,
+    IonLabel,
+    IonList,
+    IonIcon,
+    IonNote,
+  ],
   selector: 'app-inicio',
   styleUrl: './inicio.page.css',
   templateUrl: './inicio.page.html',

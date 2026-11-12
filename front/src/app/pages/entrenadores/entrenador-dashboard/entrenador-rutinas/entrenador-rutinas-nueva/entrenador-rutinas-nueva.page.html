@@ -60,7 +60,7 @@
 
       <div class="dias" role="group" aria-label="Día de la semana">
         @for (n of nombresDia; track $index) {
-          <button
+          <ion-button
             type="button"
             class="dia"
             [class.dia--activo]="diaElegido() === $index + 1"
@@ -71,7 +71,7 @@
             @if (cantidadPorDia()[$index] > 0) {
               <span class="dia__cuenta">{{ cantidadPorDia()[$index] }}</span>
             }
-          </button>
+          </ion-button>
         }
       </div>
 
@@ -90,14 +90,15 @@
         <p class="ayuda">Buscando…</p>
       }
 
-      <ul class="resultados">
+      <ion-list lines="full" class="resultados">
         @for (e of resultados.value(); track e.id_ejercicio) {
-          <li class="resultado">
-            <div class="resultado__texto">
-              <strong>{{ e.nombre }}</strong>
-              <span>{{ e.parte_cuerpo }} · {{ e.equipamiento }}</span>
-            </div>
+          <ion-item>
+            <ion-label>
+              <h3>{{ e.nombre }}</h3>
+              <p>{{ e.parte_cuerpo }} · {{ e.equipamiento }}</p>
+            </ion-label>
             <ion-button
+              slot="end"
               size="small"
               shape="round"
               [attr.aria-label]="'Agregar ' + e.nombre"
@@ -105,9 +106,9 @@
             >
               <ion-icon slot="icon-only" name="add"></ion-icon>
             </ion-button>
-          </li>
+          </ion-item>
         }
-      </ul>
+      </ion-list>
     </section>
 
     <!-- 3. RUTINA ARMADA -->
@@ -193,11 +194,19 @@
 
     <!-- PENDIENTES + BARRA DE GUARDADO -->
     @if (problemas().length > 0) {
-      <ul class="pendientes">
+      <ion-list lines="none" class="pendientes">
         @for (p of problemas(); track p) {
-          <li>{{ p }}</li>
+          <ion-item>
+            <ion-icon
+              slot="start"
+              name="alert-circle"
+              color="warning"
+              aria-hidden="true"
+            ></ion-icon>
+            <ion-label class="ion-text-wrap">{{ p }}</ion-label>
+          </ion-item>
         }
-      </ul>
+      </ion-list>
     }
 
     <div class="barra">

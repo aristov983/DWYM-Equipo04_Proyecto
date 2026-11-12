@@ -9,7 +9,7 @@ import {
   submit,
 } from '@angular/forms/signals';
 import { EntrenadorDatos, EntrenadorFormValue } from '../../models/entrenador';
-import { IonIcon, IonInput, IonNote } from '@ionic/angular';
+import { IonIcon, IonInput, IonNote, IonButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { fitness } from 'ionicons/icons';
 
@@ -22,7 +22,7 @@ const entrenadorVacio: EntrenadorFormValue = {
 };
 
 @Component({
-  imports: [FormField, IonIcon, IonInput, IonNote],
+  imports: [FormField, IonIcon, IonInput, IonNote, IonButton],
   selector: 'app-entrenadores-form',
   styleUrl: './entrenadores.form.css',
   templateUrl: './entrenadores.form.html',
