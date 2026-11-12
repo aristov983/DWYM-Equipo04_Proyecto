@@ -36,3 +36,8 @@ ion-item h3 {
 .acciones ion-button {
   margin: 0;
 }
+
+.avatar--foto {
+  object-fit: cover;
+  padding: 0;
+}

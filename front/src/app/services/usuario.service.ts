@@ -87,11 +87,20 @@ export class UsuarioService {
     return firstValueFrom(this.#httpClient.delete(`${this.#baseUrl}/mis-datos`));
   }
 
-    public async getSociosDelEntrenador(soloMios = false) {
+  public async getSociosDelEntrenador(soloMios = false) {
     return firstValueFrom(
       this.#httpClient.get<SocioDelEntrenador[]>(`${this.#baseUrl}/entrenador/socios`, {
         params: { solo_mios: soloMios },
       }),
+    );
+  }
+
+  public async subirMiFoto(archivo: Blob, nombre = 'foto.webp') {
+    const formData = new FormData();
+    formData.append('file', archivo, nombre);
+
+    return firstValueFrom(
+      this.#httpClient.post<{ foto_url: string }>(`${this.#baseUrl}/mi-foto`, formData),
     );
   }
 }

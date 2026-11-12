@@ -57,6 +57,11 @@ export class SocioPerfilPage {
     return anios;
   });
 
+  protected async onFotoSubida(): Promise<void> {
+    const usuario = await this.authService.fetchUser(); //releemos el usuario para que aparezca la foto nueva
+    this.authService.setUser(usuario);
+  }
+
   constructor() {
     addIcons({ calendar, call, chevronBack, fitness, flag, mail, person, resize, trendingUp });
   }

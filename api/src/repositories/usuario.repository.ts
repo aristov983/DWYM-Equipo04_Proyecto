@@ -134,7 +134,8 @@ export class UsuarioRepository {
       "TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento,",
       "TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta,",
       "altura_cm::float AS altura_cm,",
-      "objetivo",
+      "objetivo,",
+      "foto_url",
       "FROM public.usuarios",
       where,
       // Desempates fijos: sin ellos, la paginación puede repetir o saltear filas.
@@ -172,7 +173,8 @@ export class UsuarioRepository {
         TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta,
         TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta,
         altura_cm::float AS altura_cm,
-        objetivo
+        objetivo,
+        foto_url
       FROM public.usuarios
       WHERE id_usuario = $1
     `;
@@ -756,6 +758,20 @@ export class UsuarioRepository {
     const res = await myPool.query(consulta, [idEntrenador, soloMios]);
 
     return res.rows;
+  }
+
+  async actualizarFoto(id: number, fotoUrl: string): Promise<string> {
+    const res = await myPool.query(
+      `UPDATE public.usuarios
+          SET foto_url = $1
+        WHERE id_usuario = $2
+       RETURNING foto_url;`,
+      [fotoUrl, id],
+    );
+
+    if (res.rowCount === 0) throw new NotFound("");
+
+    return res.rows[0].foto_url;
   }
 }
 

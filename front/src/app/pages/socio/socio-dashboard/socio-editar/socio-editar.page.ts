@@ -9,6 +9,7 @@ import { addIcons } from 'ionicons';
 import { chevronBack, fitness, person, mail } from 'ionicons/icons';
 import { AuthService } from '../../../../services/auth.service';
 import { UsuarioService } from '../../../../services/usuario.service';
+import { FotoPerfilComponent } from '../../../../components/foto-perfil/foto-perfil';
 
 type PerfilFormValue = {
   nombre: string;
@@ -40,14 +41,14 @@ function edadValida(fecha: string): boolean {
 }
 
 @Component({
-  imports: [FormField, RouterLink, IonContent, IonButton, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonInput, IonText, IonNote],
+  imports: [FormField, RouterLink, IonContent, IonButton, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonInput, IonText, IonNote, FotoPerfilComponent],
   selector: 'app-socio-editar',
   styleUrl: './socio-editar.page.css',
   templateUrl: './socio-editar.page.html',
 })
 export class SocioEditarPage {
   readonly #router = inject(Router);
-  readonly #authService = inject(AuthService);
+  readonly authService = inject(AuthService);
   readonly #usuarioService = inject(UsuarioService);
 
   protected readonly error = signal<string | null>(null);
@@ -63,7 +64,7 @@ export class SocioEditarPage {
   });
 
   readonly #precargar = effect(() => {
-    const u = this.#authService.user();
+    const u = this.authService.user();
     if (!u) return;
 
     this.#modelo.set({
@@ -120,8 +121,8 @@ export class SocioEditarPage {
         });
 
         //refrescamos para que se actualicem los datos
-        const usuario = await this.#authService.fetchUser();
-        this.#authService.setUser(usuario);
+        const usuario = await this.authService.fetchUser();
+        this.authService.setUser(usuario);
 
         await this.#router.navigate(['/socio/perfil']);
       } catch (e) {
@@ -137,6 +138,11 @@ export class SocioEditarPage {
       return e.error?.message ?? 'Ocurrió un error inesperado.';
     }
     return 'Ocurrió un error inesperado.';
+  }
+
+   protected async onFotoSubida(): Promise<void> {
+    const usuario = await this.authService.fetchUser();
+    this.authService.setUser(usuario);
   }
 
   constructor() {

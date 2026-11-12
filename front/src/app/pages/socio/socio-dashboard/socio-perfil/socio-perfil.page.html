@@ -8,7 +8,11 @@
     @if (authService.user(); as usuario) {
       <header class="encabezado">
         <div class="identidad">
-          <div class="avatar" aria-hidden="true">{{ iniciales() }}</div>
+          @if (usuario.foto_url; as foto) {
+            <img class="avatar avatar--foto" [src]="foto" [alt]="'Foto de ' + usuario.nombre" />
+          } @else {
+            <div class="avatar" aria-hidden="true">{{ iniciales() }}</div>
+          }
           <div>
             <h1>{{ usuario.nombre }} {{ usuario.apellido }}</h1>
             <p class="pagina__intro">Socio desde {{ usuario.fecha_alta | date: 'longDate' }}</p>

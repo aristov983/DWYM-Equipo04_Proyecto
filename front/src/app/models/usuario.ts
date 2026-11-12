@@ -19,6 +19,7 @@ export type Usuario = {
   fecha_alta: string;
   altura_cm: number | null;
   objetivo: string | null;
+  foto_url: string | null;
 };
 
 //el GET /usuarios devuelve el listado paginado (UsuarioListadoSchema en la api)

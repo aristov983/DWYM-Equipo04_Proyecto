@@ -31,7 +31,8 @@ export const UsuarioTypeSchema = Type.Object({
   
   //perfil deportivo pongo null para admin y entrenadores
   altura_cm: Type.Union([Type.Number(), Type.Null()]),
-  objetivo: Type.Union([Type.String({ maxLength: 120 }), Type.Null()])
+  objetivo: Type.Union([Type.String({ maxLength: 120 }), Type.Null()]),
+  foto_url: Type.Union([Type.String(), Type.Null()]),
 });
 
 export const UsuarioPayloadSchema = Type.Object({
@@ -430,6 +431,20 @@ export const SocioDelEntrenadorSchema = Type.Object({
   rutina: Type.Union([Type.String(), Type.Null()]),
   fecha_asignacion: Type.Union([Type.String(), Type.Null()]),
 });
+
+export const FotoPerfilSchema = Type.Object(
+  {
+    foto_url: Type.String(),
+  },
+  {
+    examples: [
+      {
+        foto_url:
+          "https://ryhanyhnoonwopzkpmon.supabase.co/storage/v1/object/public/perfiles/usuario-6-3f2a9c1e.jpg",
+      },
+    ],
+  },
+);
 
 //Tipo usuario
 export type Usuario = Static<typeof UsuarioTypeSchema>;

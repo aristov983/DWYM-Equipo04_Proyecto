@@ -21,14 +21,14 @@
         <ion-buttons slot="end">
           @if (authService.isAuthenticated()) {
             <ion-chip>
-              <ion-avatar>
-                <img
-                  alt="Ícono de usuario"
-                  src="https://ionicframework.com/docs/img/demos/avatar.svg"
-                />
-              </ion-avatar>
+              @if (authService.user()?.foto_url; as foto) {
+                <img class="user-avatar user-avatar--foto" [src]="foto" alt="" />
+              } @else {
+                <ion-icon class="user-avatar" name="person-circle" aria-hidden="true"></ion-icon>
+              }
+
               <ion-label class="user-label">
-                {{ authService.user()?.nombre }} <span class="user-rol">{{ authService.user()?.rol }}</span> 
+                {{ authService.user()?.nombre }}<span class="user-rol">, {{ authService.user()?.rol }}</span>
               </ion-label>
             </ion-chip>
 

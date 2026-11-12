@@ -57,6 +57,14 @@ ion-header ion-chip {
   white-space: nowrap;
 }
 
+.user-avatar--foto {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-inline-end: 8px;
+}
+
 ion-tab-bar {
   /* Espaciado interno general de la barra */
   padding: 8px 12px;
@@ -134,7 +142,7 @@ ion-header ion-toolbar .btn-login {
 
   .btn-login--movil {
     display: block;
-    --color: #fff
+    --color: #fff;
   }
 
   /* Ni el nombre entra al lado de la marca: queda el avatar */
@@ -156,6 +164,16 @@ ion-header ion-toolbar .btn-login {
     width: 34px;
     height: 34px;
     margin: 0;
+  }
+
+  ion-header ion-chip .user-avatar {
+    font-size: 30px;
+    margin: 0;
+  }
+
+  ion-header ion-chip .user-avatar--foto {
+    width: 30px;
+    height: 30px;
   }
 
   ion-header ion-toolbar ion-buttons[slot='end'] {

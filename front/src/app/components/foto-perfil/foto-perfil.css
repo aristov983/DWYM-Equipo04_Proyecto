@@ -1,0 +1,41 @@
+.foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.foto__imagen,
+.foto__video {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--color-surface-muted, #f1f4f8);
+}
+
+/* El video de la cámara frontal viene espejado al revés de como uno se ve. */
+.foto__video {
+  transform: scaleX(-1);
+}
+
+.foto__vacia {
+  font-size: 180px;
+  color: var(--ion-color-medium, #9aa4b2);
+}
+
+.foto__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.foto__estado {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--ion-color-medium, #6b7280);
+  font-size: 0.9rem;
+}

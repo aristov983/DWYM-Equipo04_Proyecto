@@ -18,8 +18,18 @@ import {
   MisDatosSchema,
   EntrenadorPatchSchema,
   SocioDelEntrenadorSchema,
+  FotoPerfilSchema,
 } from "../../schemas/usuario-schemas.ts";
 import { usuarioRepository } from "../../repositories/usuario.repository.ts";
+import {
+  subirImagenDePerfil,
+  TIPOS_PERMITIDOS,
+} from "../../services/storage.ts";
+import {
+  ArchivoFaltante,
+  ArchivoInvalido,
+  ArchivoDemasiadoGrande,
+} from "../../errors/archivoErrors.ts";
 
 const usuariosRoutes: FastifyPluginAsyncTypebox = async (
   fastify,
@@ -359,6 +369,53 @@ const usuariosRoutes: FastifyPluginAsyncTypebox = async (
     async (request, reply) => {
       await usuarioRepository.anonimizarUsuario(request.user.id_usuario);
       return reply.status(204).send(null);
+    },
+  );
+
+  //SUBIR MI FOTO DE PERFIL
+  fastify.post(
+    "/mi-foto",
+    {
+      schema: {
+        summary: "Subir mi foto de perfil",
+        description:
+          "Recibe una imagen JPEG, PNG o WebP de hasta 2 MB, la guarda en el bucket de Supabase Storage y devuelve su URL pública.",
+        tags: ["Usuarios"],
+        consumes: ["multipart/form-data"],
+        body: Type.Object({
+          file: Type.String({
+            format: "binary",
+            description: "La imagen a subir"
+          })
+        }),
+        response: { 200: FotoPerfilSchema },
+        security: [{ bearerAuth: [] }],
+      },
+      validatorCompiler: () => () => true,
+      onRequest: [fastify.authenticate],
+    },
+    async (request, reply) => {
+      const archivo = await request.file();
+
+      if (!archivo) throw new ArchivoFaltante();
+
+      if (!TIPOS_PERMITIDOS.includes(archivo.mimetype)) {
+        throw new ArchivoInvalido();
+      }
+
+      const contenido = await archivo.toBuffer();
+
+      if (archivo.file.truncated) throw new ArchivoDemasiadoGrande();
+
+      const fotoUrl = await subirImagenDePerfil(
+        request.user.id_usuario,
+        contenido,
+        archivo.mimetype,
+      );
+
+      await usuarioRepository.actualizarFoto(request.user.id_usuario, fotoUrl);
+
+      return reply.status(200).send({ foto_url: fotoUrl });
     },
   );
 

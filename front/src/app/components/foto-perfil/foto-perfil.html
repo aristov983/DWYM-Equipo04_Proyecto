@@ -1,0 +1,62 @@
+<div class="foto">
+  @if (camaraActiva()) {
+    <video #video class="foto__video" playsinline muted></video>
+
+    <div class="foto__acciones">
+      <ion-button shape="round" (click)="capturar()">
+        <ion-icon slot="start" name="camera"></ion-icon>
+        Sacar foto
+      </ion-button>
+      <ion-button fill="clear" shape="round" (click)="cerrarCamara()">
+        <ion-icon slot="start" name="close"></ion-icon>
+        Cancelar
+      </ion-button>
+    </div>
+  } @else {
+    @if (fotoActual(); as url) {
+      <img class="foto__imagen" [src]="url" alt="Tu foto de perfil" />
+    } @else {
+      <ion-icon class="foto__vacia" name="person-circle" aria-hidden="true"></ion-icon>
+    }
+
+    <div class="foto__acciones">
+      <ion-button shape="round" [disabled]="subiendo()" (click)="abrirCamara()">
+        <ion-icon slot="start" name="camera"></ion-icon>
+        Sacar foto
+      </ion-button>
+
+      <ion-button
+        fill="outline"
+        shape="round"
+        [disabled]="subiendo()"
+        (click)="selector.click()"
+      >
+        <ion-icon slot="start" name="image"></ion-icon>
+        Elegir archivo
+      </ion-button>
+    </div>
+  }
+
+  @if (subiendo()) {
+    <p class="foto__estado">
+      <ion-spinner name="crescent"></ion-spinner>
+      Subiendo…
+    </p>
+  }
+
+  @if (error(); as mensaje) {
+    <ion-text color="danger">
+      <p role="alert">{{ mensaje }}</p>
+    </ion-text>
+  }
+</div>
+
+<!-- Oculto: lo dispara el botón "Elegir archivo". Ionic no tiene
+     componente propio para seleccionar archivos. -->
+<input
+  #selector
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+  hidden
+  (change)="elegirArchivo($event)"
+/>

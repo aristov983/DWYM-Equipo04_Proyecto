@@ -73,6 +73,7 @@ CREATE TABLE usuarios (
     altura_cm           NUMERIC(5,2),
     objetivo            VARCHAR(120),
     observaciones       TEXT,
+    foto_url            VARCHAR(255),
 
     CONSTRAINT uq_usuarios_email    UNIQUE (email),
     CONSTRAINT uq_usuarios_telefono UNIQUE (telefono),
@@ -92,6 +93,7 @@ COMMENT ON COLUMN usuarios.fecha_nacimiento IS 'Perfil deportivo del socio (HU17
 COMMENT ON COLUMN usuarios.altura_cm        IS 'Perfil deportivo del socio: altura estable, distinta de las mediciones de metricas_socio.';
 COMMENT ON COLUMN usuarios.objetivo         IS 'Perfil deportivo del socio: objetivo de entrenamiento declarado.';
 COMMENT ON COLUMN usuarios.observaciones    IS 'Perfil deportivo del socio: notas generales (no confundir con metricas_socio.observaciones).';
+COMMENT ON COLUMN usuarios.foto_url IS 'URL publica de la foto de perfil en el bucket de Supabase Storage. NULL si nunca subio una.';
 
 CREATE INDEX ix_usuarios_rol_estado ON usuarios (rol, estado);
 CREATE INDEX ix_usuarios_apellido   ON usuarios (lower(apellido), lower(nombre));
