@@ -13,68 +13,88 @@
 
     <div class="campo">
       <label for="nombre">Nombre</label>
-      <input
+      <ion-input
         id="nombre"
         type="text"
+        placeholder="Nombre del socio"
         [formField]="socioForm.nombre"
+        [value]="socioForm.nombre().value()"
         [class.invalid]="socioForm.nombre().touched() && socioForm.nombre().invalid()"
-      />
+      ></ion-input>
       @if (socioForm.nombre().touched() && socioForm.nombre().invalid()) {
-        <output>{{ socioForm.nombre().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ socioForm.nombre().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     <div class="campo">
       <label for="apellido">Apellido</label>
-      <input
+      <ion-input
         id="apellido"
         type="text"
+        placeholder="Apellido del socio"
         [formField]="socioForm.apellido"
+        [value]="socioForm.apellido().value()"
         [class.invalid]="socioForm.apellido().touched() && socioForm.apellido().invalid()"
-      />
+      ></ion-input>
       @if (socioForm.apellido().touched() && socioForm.apellido().invalid()) {
-        <output>{{ socioForm.apellido().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ socioForm.apellido().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     <div class="campo">
       <label for="email">Email</label>
-      <input
+      <ion-input
         id="email"
         type="email"
+        placeholder="correo@ejemplo.com"
         [formField]="socioForm.email"
+        [value]="socioForm.email().value()"
         [class.invalid]="socioForm.email().touched() && socioForm.email().invalid()"
-      />
+      ></ion-input>
       @if (socioForm.email().touched() && socioForm.email().invalid()) {
-        <output>{{ socioForm.email().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ socioForm.email().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     <div class="campo">
       <label for="telefono">Teléfono</label>
-      <input
+      <ion-input
         id="telefono"
         type="text"
+        placeholder="Teléfono de contacto"
         [formField]="socioForm.telefono"
+        [value]="socioForm.telefono().value()"
         [class.invalid]="socioForm.telefono().touched() && socioForm.telefono().invalid()"
-      />
+      ></ion-input>
       <small class="ayuda">Opcional.</small>
       @if (socioForm.telefono().touched() && socioForm.telefono().invalid()) {
-        <output>{{ socioForm.telefono().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ socioForm.telefono().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     @if (!editando()) {
       <div class="campo">
         <label for="password">Contraseña</label>
-        <input
+        <ion-input
           id="password"
           type="password"
+          placeholder="Mínimo 8 caracteres"
           [formField]="socioForm.password"
+          [value]="socioForm.password().value()"
           [class.invalid]="socioForm.password().touched() && socioForm.password().invalid()"
-        />
+        ></ion-input>
         @if (socioForm.password().touched() && socioForm.password().invalid()) {
-          <output>{{ socioForm.password().errors()[0].message }}</output>
+          <ion-note color="danger">
+            {{ socioForm.password().errors()[0].message }}
+          </ion-note>
         }
       </div>
     }
@@ -82,10 +102,15 @@
     @if (editando()) {
       <div class="campo">
         <label for="estado">Estado</label>
-        <select id="estado" [formField]="socioForm.estado">
-          <option value="activo">Activo</option>
-          <option value="inactivo">Inactivo</option>
-        </select>
+        <ion-select
+          id="estado"
+          interface="popover"
+          [formField]="socioForm.estado"
+          [value]="socioForm.estado().value()"
+        >
+          <ion-select-option value="activo">Activo</ion-select-option>
+          <ion-select-option value="inactivo">Inactivo</ion-select-option>
+        </ion-select>
       </div>
     }
   </section>
@@ -108,48 +133,65 @@
 
     <div class="campo">
       <label for="fecha_nacimiento">Fecha de nacimiento</label>
-      <input
+      <ion-input
         id="fecha_nacimiento"
         type="date"
         [formField]="socioForm.fecha_nacimiento"
+        [value]="socioForm.fecha_nacimiento().value()"
         [class.invalid]="
           socioForm.fecha_nacimiento().touched() && socioForm.fecha_nacimiento().invalid()
         "
-      />
+      ></ion-input>
       @if (socioForm.fecha_nacimiento().touched() && socioForm.fecha_nacimiento().invalid()) {
-        <output>{{ socioForm.fecha_nacimiento().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ socioForm.fecha_nacimiento().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     <div class="campo">
       <label for="altura_cm">Altura (cm)</label>
-      <input
+      <ion-input
         id="altura_cm"
         type="number"
+        placeholder="Altura en centímetros"
         [formField]="socioForm.altura_cm"
+        [value]="socioForm.altura_cm().value()"
         [class.invalid]="socioForm.altura_cm().touched() && socioForm.altura_cm().invalid()"
-      />
+      ></ion-input>
       @if (socioForm.altura_cm().touched() && socioForm.altura_cm().invalid()) {
-        <output>{{ socioForm.altura_cm().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ socioForm.altura_cm().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     <div class="campo">
       <label for="objetivo">Objetivo</label>
-      <input
+      <ion-input
         id="objetivo"
         type="text"
+        placeholder="Objetivo del socio"
         [formField]="socioForm.objetivo"
+        [value]="socioForm.objetivo().value()"
         [class.invalid]="socioForm.objetivo().touched() && socioForm.objetivo().invalid()"
-      />
+      ></ion-input>
       @if (socioForm.objetivo().touched() && socioForm.objetivo().invalid()) {
-        <output>{{ socioForm.objetivo().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ socioForm.objetivo().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     <div class="campo">
       <label for="observaciones">Observaciones</label>
-      <textarea id="observaciones" rows="3" [formField]="socioForm.observaciones"></textarea>
+      <ion-textarea
+        id="observaciones"
+        rows="3"
+        placeholder="Lesiones, condiciones, notas..."
+        [formField]="socioForm.observaciones"
+        [value]="socioForm.observaciones().value()"
+      ></ion-textarea>
     </div>
   </section>
 
