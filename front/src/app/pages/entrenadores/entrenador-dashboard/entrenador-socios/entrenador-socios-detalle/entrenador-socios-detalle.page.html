@@ -45,7 +45,18 @@
             </ion-label>
           </ion-item>
 
-          <!-- Si ya agregaste el botón "Desvincular", pegalo acá. -->
+          <div class="acciones">
+            <ion-button
+              fill="outline"
+              size="small"
+              shape="round"
+              color="danger"
+              (click)="desvincular(r.id_asignacion)"
+            >
+              <ion-icon slot="start" name="unlink"></ion-icon>
+              Desvincular
+            </ion-button>
+          </div>
         } @else {
           <div class="estado-vacio">
             <p>Este socio no tiene una rutina tuya activa.</p>
@@ -58,6 +69,123 @@
               Asignar una
             </ion-button>
           </div>
+        }
+      </section>
+
+      <!-- Evolución física -->
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="trending-up" aria-hidden="true"></ion-icon>
+          </div>
+          <div>
+            <h2>Evolución física</h2>
+            <p>Peso, altura y observaciones</p>
+          </div>
+        </div>
+
+        @if (ultimoPeso(); as ultimo) {
+          <ion-card class="resumen">
+            <ion-card-header>
+              <ion-card-subtitle>Último registro · {{ ultimo.fecha }}</ion-card-subtitle>
+              <ion-card-title>
+                {{ ultimo.peso_kg }} kg
+                @if (variacion(); as dif) {
+                  <ion-note [color]="dif > 0 ? 'warning' : 'success'">
+                    <ion-icon [name]="dif > 0 ? 'trending-up' : 'trending-down'"></ion-icon>
+                    {{ dif > 0 ? '+' : '' }}{{ dif }} kg
+                  </ion-note>
+                }
+              </ion-card-title>
+            </ion-card-header>
+          </ion-card>
+        }
+
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle>Registrar medición</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            @if (errorMetrica(); as mensaje) {
+              <ion-text color="danger">
+                <p role="alert">{{ mensaje }}</p>
+              </ion-text>
+            }
+
+            <ion-input
+              label="Peso (kg)"
+              labelPlacement="floating"
+              fill="outline"
+              type="number"
+              inputmode="decimal"
+              step="0.1"
+              [value]="nuevoPeso()"
+              (ionInput)="nuevoPeso.set($event.detail.value ? +$event.detail.value : null)"
+            ></ion-input>
+
+            <ion-input
+              label="Altura (cm)"
+              labelPlacement="floating"
+              fill="outline"
+              type="number"
+              inputmode="decimal"
+              step="0.5"
+              [value]="nuevaAltura()"
+              (ionInput)="nuevaAltura.set($event.detail.value ? +$event.detail.value : null)"
+            ></ion-input>
+
+            <ion-input
+              label="Observaciones"
+              labelPlacement="floating"
+              fill="outline"
+              type="text"
+              [value]="nuevaObservacion()"
+              (ionInput)="nuevaObservacion.set($event.detail.value ?? '')"
+            ></ion-input>
+
+            <ion-button
+              expand="block"
+              shape="round"
+              [disabled]="!puedeGuardar()"
+              (click)="registrarMetrica()"
+            >
+              {{ guardando() ? 'Guardando…' : 'Guardar medición' }}
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+
+        @if (metricas.isLoading()) {
+          <p class="ayuda">Cargando mediciones…</p>
+        } @else {
+          <ion-list lines="full">
+            @for (m of metricas.value(); track m.id_metrica) {
+              <ion-item>
+                <ion-label class="ion-text-wrap">
+                  <h3>{{ m.fecha }}</h3>
+                  @if (m.observaciones) {
+                    <p>{{ m.observaciones }}</p>
+                  }
+                  @if (m.id_entrenador === null) {
+                    <p class="propia">Cargada por el socio</p>
+                  }
+                </ion-label>
+
+                <ion-note slot="end" class="valores">
+                  @if (m.peso_kg !== null) {
+                    <span>{{ m.peso_kg }} kg</span>
+                  }
+                  @if (m.altura_cm !== null) {
+                    <span class="secundario">{{ m.altura_cm }} cm</span>
+                  }
+                </ion-note>
+              </ion-item>
+            } @empty {
+              <div class="estado-vacio">
+                <p>Todavía no hay mediciones registradas.</p>
+              </div>
+            }
+          </ion-list>
         }
       </section>
 

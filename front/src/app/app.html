@@ -28,7 +28,7 @@
                 />
               </ion-avatar>
               <ion-label class="user-label">
-                {{ authService.user()?.nombre }}, {{ authService.user()?.rol }}
+                {{ authService.user()?.nombre }} <span class="user-rol">{{ authService.user()?.rol }}</span> 
               </ion-label>
             </ion-chip>
 
@@ -36,8 +36,10 @@
               <ion-icon slot="icon-only" name="log-out"></ion-icon>
             </ion-button>
           } @else {
+            <!-- En escritorio, botón con texto -->
+
             <ion-button
-              class="btn-login"
+              class="btn-login--web"
               fill="solid"
               shape="round"
               color="secondary"
@@ -45,6 +47,11 @@
             >
               Iniciar sesión
             </ion-button>
+            <!-- En celular solo icono -->
+             <ion-button class="btn-login--movil" aria-label="Iniciar sesión" routerLink="/login">
+              <ion-icon slot="icon-only" name="log-in"></ion-icon>
+             </ion-button>
+
           }
         </ion-buttons>
       </ion-toolbar>

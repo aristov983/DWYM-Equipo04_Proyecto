@@ -7,7 +7,9 @@
   /* ion text color sirve para que el color lo determine ionic en base al tema del sistema */
   color: inherit;
   text-decoration: none;
-  font-size: 25px;
+
+  /* Se achica solo en pantallas angostas para no pelear con el botón */
+  font-size: clamp(18px, 5vw, 25px);
   font-weight: 700;
   font-family: 'Archivo', sans-serif;
   letter-spacing: 1.5px;
@@ -28,7 +30,16 @@ ion-header ion-toolbar {
   --background: #0b1f3b;
   --color: #fff;
   --border-color: transparent;
-  --min-height: 70px
+  --min-height: 70px;
+}
+
+/* Ionic posiciona el ion-title de forma absoluta, asi que no reparte
+   espacio con los botones y estos le pasan por encima. Lo devolvemos al
+   flujo normal para que el flex del toolbar los acomode a los dos. */
+ion-header ion-toolbar ion-title {
+  position: static;
+  padding-inline: 10px;
+  min-width: 0;
 }
 
 /* El chip del usuario: su fondo gris claro sobre el azul quedaria como una
@@ -36,6 +47,14 @@ ion-header ion-toolbar {
 ion-header ion-chip {
   --background: rgb(255 255 255 / 12%);
   --color: #fff;
+  flex-shrink: 0;
+}
+
+.user-label {
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 ion-tab-bar {
@@ -64,6 +83,7 @@ ion-header ion-toolbar .btn-login {
   display: flex;
   align-items: center;
   gap: 2rem;
+  min-width: 0;
 }
 
 .nav-links {
@@ -88,10 +108,63 @@ ion-header ion-toolbar .btn-login {
   font-weight: 600;
 }
 
-/* En celular la navegación vive en la barra de abajo */
+/* Un solo botón de login visible a la vez: el otro se oculta por ancho. */
+.btn-login--movil {
+  display: none;
+}
+
+/* --- Pantallas medianas: sobra el rol, alcanza con el nombre --- */
+@media (max-width: 960px) {
+  .user-rol {
+    display: none;
+  }
+}
+
+/* --- Celular --- */
 @media (max-width: 767px) {
+  /* La navegación vive en la barra de abajo */
   .nav-links {
     display: none;
+  }
+
+  /* El botón con texto le come el ancho a la marca: va solo el ícono */
+  .btn-login--web {
+    display: none;
+  }
+
+  .btn-login--movil {
+    display: block;
+    --color: #fff
+  }
+
+  /* Ni el nombre entra al lado de la marca: queda el avatar */
+  .user-label {
+    display: none;
+  }
+
+  /* Sin texto, el chip sobra como pastilla: queda ajustado al avatar y
+     sin fondo, porque el blanco al 12% se veria como un disco azul claro. */
+  ion-header ion-chip {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin-inline: 0 0.25rem;
+    --background: transparent;
+  }
+
+  ion-header ion-chip ion-avatar {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+  }
+
+  ion-header ion-toolbar ion-buttons[slot='end'] {
+    margin-inline-end: 0.5rem;
+  }
+
+  .app-brand-icon {
+    width: 32px;
+    height: 32px;
   }
 }
 

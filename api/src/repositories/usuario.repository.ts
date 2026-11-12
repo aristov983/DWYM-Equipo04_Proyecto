@@ -187,7 +187,7 @@ export class UsuarioRepository {
   }
 
   async getById(id: string): Promise<Socio> {
-    const socioConsulta = `SELECT id_usuario, email, telefono, nombre, apellido, estado, fecha_nacimiento, altura_cm, objetivo, observaciones, fecha_alta FROM public.usuarios WHERE id_usuario = $1 AND rol='socio'`;
+    const socioConsulta = `SELECT id_usuario, email, telefono, nombre, apellido, estado, TO_CHAR(fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento, altura_cm::float AS altura_cm, objetivo, observaciones, TO_CHAR(fecha_alta, 'YYYY-MM-DD') AS fecha_alta FROM public.usuarios WHERE id_usuario = $1 AND rol='socio'`;
 
     const resUsuario = await myPool.query(socioConsulta, [id]);
 
