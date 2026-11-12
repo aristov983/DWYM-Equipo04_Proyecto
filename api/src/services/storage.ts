@@ -70,7 +70,7 @@ export async function subirImagenDePerfil(
   mimetype: string,
 ): Promise<string> {
   return subirImagen(
-    bucketDe("SUPAASE_BUCKET"),
+    bucketDe("SUPABASE_BUCKET"),
     `usuario-${idUsuario}`,
     contenido,
     mimetype,
