@@ -1,25 +1,22 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   OnDestroy,
+  effect,
   inject,
   input,
   output,
   signal,
   viewChild,
-  ElementRef,
 } from '@angular/core';
-import {
-  IonButton,
-  IonIcon,
-  IonSpinner,
-  IonText,
-} from '@ionic/angular';
+import { IonButton, IonIcon, IonSpinner, IonText } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { camera, close, image, personCircle } from 'ionicons/icons';
 import { UsuarioService } from '../../services/usuario.service';
 
-//recortamos y achicamos antes de subir
+// Lado del cuadrado final. Recortamos y achicamos antes de subir: una foto
+// de celular son varios MB y el bucket rechaza todo lo que pase de 2.
 const LADO_PX = 480;
 
 @Component({
@@ -41,26 +38,39 @@ export class FotoPerfilComponent implements OnDestroy {
   protected readonly subiendo = signal(false);
   protected readonly error = signal<string | null>(null);
 
-  #stream: MediaStream | null = null;
+  // Signal y no campo comun: el effect de abajo tiene que reaccionar
+  // cuando cambia.
+  readonly #stream = signal<MediaStream | null>(null);
+
+  constructor() {
+    addIcons({ camera, close, image, personCircle });
+
+    // El <video> recien existe cuando el @if lo renderiza, y eso pasa
+    // despues de que camaraActiva cambie. Un effect sobre el viewChild se
+    // vuelve a ejecutar en cuanto el elemento aparece, que es el momento
+    // en que se le puede enganchar el stream.
+    effect(() => {
+      const elemento = this.video()?.nativeElement;
+      const stream = this.#stream();
+
+      if (!elemento || !stream) return;
+
+      elemento.srcObject = stream;
+      void elemento.play();
+    });
+  }
 
   protected async abrirCamara(): Promise<void> {
     this.error.set(null);
 
     try {
-      this.#stream = await navigator.mediaDevices.getUserMedia({
+      const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'user', width: { ideal: 1280 } },
         audio: false,
       });
 
+      this.#stream.set(stream);
       this.camaraActiva.set(true);
-
-      queueMicrotask(() => {
-        const elemento = this.video()?.nativeElement;
-        if (elemento && this.#stream) {
-          elemento.srcObject = this.#stream;
-          void elemento.play();
-        }
-      });
     } catch (e) {
       this.camaraActiva.set(false);
       this.error.set(this.#mensajeDeCamara(e));
@@ -68,17 +78,17 @@ export class FotoPerfilComponent implements OnDestroy {
   }
 
   protected cerrarCamara(): void {
-    //sin esto la luz de la camara queda prendida aunque se oculte el video
-    this.#stream?.getTracks().forEach((pista) => pista.stop());
-    this.#stream = null;
+    // Sin esto la luz de la camara queda prendida aunque se oculte el video.
+    this.#stream()?.getTracks().forEach((pista) => pista.stop());
+    this.#stream.set(null);
     this.camaraActiva.set(false);
   }
 
   protected async capturar(): Promise<void> {
     const elemento = this.video()?.nativeElement;
-    if (!elemento) return;
+    if (!elemento || !elemento.videoWidth) return;
 
-    //recorte porque la camara da 16:9
+    // Recorte cuadrado desde el centro: la camara da 16:9 y el avatar es redondo.
     const lado = Math.min(elemento.videoWidth, elemento.videoHeight);
     const x = (elemento.videoWidth - lado) / 2;
     const y = (elemento.videoHeight - lado) / 2;
@@ -105,6 +115,7 @@ export class FotoPerfilComponent implements OnDestroy {
     const input = evento.target as HTMLInputElement;
     const archivo = input.files?.[0];
 
+    // Limpiamos el input: si no, elegir el mismo archivo otra vez no dispara el evento.
     input.value = '';
 
     if (archivo) await this.#subir(archivo);
@@ -127,7 +138,7 @@ export class FotoPerfilComponent implements OnDestroy {
   #mensajeDeCamara(e: unknown): string {
     if (e instanceof DOMException) {
       if (e.name === 'NotAllowedError') {
-        return 'Diste permiso denegado a la cámara. Habilitala desde el navegador.';
+        return 'Diste permiso denegado a la cámara. Habilitala desde el candado de la barra de direcciones.';
       }
       if (e.name === 'NotFoundError') {
         return 'No encontramos ninguna cámara en este dispositivo.';
@@ -138,9 +149,5 @@ export class FotoPerfilComponent implements OnDestroy {
 
   public ngOnDestroy(): void {
     this.cerrarCamara();
-  }
-
-  constructor() {
-    addIcons({ camera, close, image, personCircle });
   }
 }

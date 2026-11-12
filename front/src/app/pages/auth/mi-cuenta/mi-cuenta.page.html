@@ -22,6 +22,24 @@
       </ion-text>
     }
 
+    <!-- FOTO DE PERFIL -->
+    <section class="panel">
+      <div class="panel__titulo">
+        <div class="icono-tile">
+          <ion-icon name="camera" aria-hidden="true"></ion-icon>
+        </div>
+        <div>
+          <h2>Foto de perfil</h2>
+          <p>Sacate una foto o elegí una de tu galería.</p>
+        </div>
+      </div>
+
+      <app-foto-perfil
+        [fotoActual]="authService.user()?.foto_url ?? null"
+        (fotoSubida)="onFotoSubida()"
+      />
+    </section>
+
     <!-- DATOS PERSONALES -->
     <section class="panel">
       <div class="panel__titulo">

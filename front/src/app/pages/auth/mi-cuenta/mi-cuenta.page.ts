@@ -11,28 +11,13 @@ import {
 } from '@angular/forms/signals';
 import { AuthService } from '../../../services/auth.service';
 import { UsuarioService } from '../../../services/usuario.service';
-import {
-  IonContent,
-  IonButton,
-  IonText,
-  IonNote,
-  IonInput,
-  IonIcon,
-} from '@ionic/angular';
+import { IonContent, IonButton, IonText, IonNote, IonInput, IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { chevronBack, person, warning } from 'ionicons/icons';
+import { chevronBack, person, warning, camera } from 'ionicons/icons';
+import { FotoPerfilComponent } from '../../../components/foto-perfil/foto-perfil';
 
 @Component({
-  imports: [
-    FormField,
-    IonContent,
-    IonButton,
-    IonText,
-    IonNote,
-    IonInput,
-    IonIcon,
-    RouterLink,
-  ],
+  imports: [FormField, IonContent, IonButton, IonText, IonNote, IonInput, IonIcon, RouterLink, FotoPerfilComponent],
   selector: 'app-mi-cuenta',
   styleUrl: './mi-cuenta.page.css',
   templateUrl: './mi-cuenta.page.html',
@@ -137,6 +122,11 @@ export class MiCuentaPage {
       return e.error?.message ?? 'Ocurrió un error inesperado.';
     }
     return 'Ocurrió un error inesperado.';
+  }
+
+  protected async onFotoSubida(): Promise<void> {
+    const usuario = await this.authService.fetchUser();
+    this.authService.setUser(usuario);
   }
 
   constructor() {
