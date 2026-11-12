@@ -1,14 +1,20 @@
 <ion-content>
-  <h2>Novedades</h2>
-  <p class="intro">Enterate de lo último del gimnasio.</p>
+  <div class="pagina">
+    <header class="encabezado">
+      <div>
+        <h1>Novedades</h1>
+        <p class="pagina__intro">Enterate de lo último del gimnasio.</p>
+      </div>
+    </header>
 
-  @if (novedadResource.isLoading()) {
-    <p class="ayuda">Cargando novedades…</p>
-  } @else if (novedadResource.error()) {
-    <p class="error-api" role="alert">
-      No pudimos cargar las novedades. Probá de nuevo en un rato.
-    </p>
-  } @else {
-    <app-novedades-lista [novedades]="novedadResource.value()" />
-  }
+    @if (novedadResource.isLoading()) {
+      <ion-spinner name="crescent" aria-label="Cargando novedades"></ion-spinner>
+    } @else if (novedadResource.error()) {
+      <p class="error-api" role="alert">
+        No pudimos cargar las novedades. Probá de nuevo en un rato.
+      </p>
+    } @else {
+      <app-novedades-lista [novedades]="novedadResource.value()" />
+    }
+  </div>
 </ion-content>

@@ -2,7 +2,16 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { FormField, form, min, required, submit } from '@angular/forms/signals';
-import { IonButton, IonContent, IonIcon } from '@ionic/angular';
+import {
+  IonButton,
+  IonContent,
+  IonIcon,
+  IonInput,
+  IonNote,
+  IonSelect,
+  IonSelectOption,
+  IonTextarea,
+} from '@ionic/angular';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { FinanzaService } from '../../../../../services/finanza.service';
 import { MetodoPago } from '../../../../../models/pago';
@@ -19,7 +28,18 @@ type PagoFormValue = {
 };
 
 @Component({
-  imports: [FormField, RouterLink, IonContent, IonButton, IonIcon],
+  imports: [
+    FormField,
+    RouterLink,
+    IonContent,
+    IonButton,
+    IonIcon,
+    IonInput,
+    IonNote,
+    IonSelect,
+    IonSelectOption,
+    IonTextarea,
+  ],
   selector: 'app-admin-pagos-registrar',
   styleUrl: './admin-pagos-registrar.page.css',
   templateUrl: './admin-pagos-registrar.page.html',

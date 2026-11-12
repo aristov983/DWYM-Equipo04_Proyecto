@@ -12,76 +12,96 @@
 
     <div class="campo">
       <label for="nombre">Nombre</label>
-      <input
+      <ion-input
         id="nombre"
         type="text"
+        placeholder="Nombre del entrenador"
         [formField]="entrenadorForm.nombre"
+        [value]="entrenadorForm.nombre().value()"
         [class.invalid]="entrenadorForm.nombre().touched() && entrenadorForm.nombre().invalid()"
-      />
+      ></ion-input>
       @if (entrenadorForm.nombre().touched() && entrenadorForm.nombre().invalid()) {
-        <output>{{ entrenadorForm.nombre().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ entrenadorForm.nombre().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     <div class="campo">
       <label for="apellido">Apellido</label>
-      <input
+      <ion-input
         id="apellido"
         type="text"
+        placeholder="Apellido del entrenador"
         [formField]="entrenadorForm.apellido"
+        [value]="entrenadorForm.apellido().value()"
         [class.invalid]="entrenadorForm.apellido().touched() && entrenadorForm.apellido().invalid()"
-      />
+      ></ion-input>
       @if (entrenadorForm.apellido().touched() && entrenadorForm.apellido().invalid()) {
-        <output>{{ entrenadorForm.apellido().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ entrenadorForm.apellido().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     <div class="campo">
       <label for="email">Email</label>
-      <input
+      <ion-input
         id="email"
         type="email"
+        placeholder="correo@ejemplo.com"
         [formField]="entrenadorForm.email"
+        [value]="entrenadorForm.email().value()"
         [class.invalid]="entrenadorForm.email().touched() && entrenadorForm.email().invalid()"
-      />
+      ></ion-input>
       @if (entrenadorForm.email().touched() && entrenadorForm.email().invalid()) {
-        <output>{{ entrenadorForm.email().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ entrenadorForm.email().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     <div class="campo">
       <label for="telefono">Teléfono</label>
-      <input
+      <ion-input
         id="telefono"
         type="text"
+        placeholder="Teléfono de contacto"
         [formField]="entrenadorForm.telefono"
+        [value]="entrenadorForm.telefono().value()"
         [class.invalid]="entrenadorForm.telefono().touched() && entrenadorForm.telefono().invalid()"
-      />
+      ></ion-input>
       <small class="ayuda">Opcional.</small>
       @if (entrenadorForm.telefono().touched() && entrenadorForm.telefono().invalid()) {
-        <output>{{ entrenadorForm.telefono().errors()[0].message }}</output>
+        <ion-note color="danger">
+          {{ entrenadorForm.telefono().errors()[0].message }}
+        </ion-note>
       }
     </div>
 
     @if (!editando()) {
       <div class="campo">
         <label for="password">Contraseña</label>
-        <input
+        <ion-input
           id="password"
           type="password"
+          placeholder="Mínimo 8 caracteres"
           [formField]="entrenadorForm.password"
+          [value]="entrenadorForm.password().value()"
           [class.invalid]="
             entrenadorForm.password().touched() && entrenadorForm.password().invalid()
           "
-        />
+        ></ion-input>
         @if (entrenadorForm.password().touched() && entrenadorForm.password().invalid()) {
-          <output>{{ entrenadorForm.password().errors()[0].message }}</output>
+          <ion-note color="danger">
+            {{ entrenadorForm.password().errors()[0].message }}
+          </ion-note>
         }
       </div>
     }
   </section>
 
-  <button class="btn-primary" type="submit">
+  <ion-button class="btn-primary" type="submit" expand="block">
     {{ editando() ? 'Guardar cambios' : 'Crear entrenador' }}
-  </button>
+  </ion-button>
 </form>

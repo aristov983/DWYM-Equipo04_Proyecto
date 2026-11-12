@@ -9,7 +9,7 @@ import {
   submit,
 } from '@angular/forms/signals';
 import { EntrenadorDatos, EntrenadorFormValue } from '../../models/entrenador';
-import { IonIcon } from '@ionic/angular';
+import { IonIcon, IonInput, IonNote, IonButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { fitness } from 'ionicons/icons';
 
@@ -22,7 +22,7 @@ const entrenadorVacio: EntrenadorFormValue = {
 };
 
 @Component({
-  imports: [FormField, IonIcon],
+  imports: [FormField, IonIcon, IonInput, IonNote, IonButton],
   selector: 'app-entrenadores-form',
   styleUrl: './entrenadores.form.css',
   templateUrl: './entrenadores.form.html',
@@ -36,7 +36,7 @@ export class EntrenadoresForm {
 
   readonly #entrenadorModel = linkedSignal<EntrenadorFormValue>(() => {
     const e = this.entrenador();
-    if (!e) return entrenadorVacio;
+    if (!e) return { ...entrenadorVacio };
 
     return { ...e, password: '' };
   });

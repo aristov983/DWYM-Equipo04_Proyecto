@@ -14,7 +14,7 @@ import {
 } from '@angular/forms/signals';
 import { Socio, SocioFormValue } from '../../models/socio';
 import { validarFechaNacimiento } from '../../validators/fecha-nacimiento';
-import { IonIcon } from '@ionic/angular';
+import { IonIcon, IonInput, IonNote, IonSelect, IonSelectOption, IonTextarea, IonButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { fitness, person } from 'ionicons/icons';
 
@@ -33,7 +33,7 @@ const socioVacio: SocioFormValue = {
 };
 
 @Component({
-  imports: [FormField, IonIcon],
+  imports: [FormField, IonIcon, IonInput, IonNote, IonSelect, IonSelectOption, IonTextarea, IonButton],
   selector: 'app-socios-form',
   styleUrl: './socios.form.css',
   templateUrl: './socios.form.html',
@@ -47,7 +47,7 @@ export class SociosForm {
 
   readonly #socioModel = linkedSignal<SocioFormValue>(() => {
     const s = this.socio();
-    if (!s) return socioVacio;
+    if (!s) return { ...socioVacio };
 
     return {
       nombre: s.nombre,

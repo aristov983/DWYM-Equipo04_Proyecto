@@ -29,60 +29,77 @@
         </div>
 
         <div class="campo">
-          <label for="socio">Socio</label>
-          <select
+          <ion-select
             id="socio"
+            label="Socio:"
+            placeholder="Elegí un socio"
+            interface="modal"
             [formField]="pagoForm.id_membresia"
-            [class.invalid]="pagoForm.id_membresia().touched() && pagoForm.id_membresia().invalid()"
+            [class.ion-invalid]="pagoForm.id_membresia().invalid()"
+            [class.ion-touched]="pagoForm.id_membresia().touched()"
           >
-            <option value="">Elegí un socio</option>
             @for (s of socios(); track s.id_membresia) {
-              <option [value]="s.id_membresia">
+              <ion-select-option [value]="`${s.id_membresia}`">
                 {{ s.apellido }}, {{ s.nombre }} — {{ s.plan }}
-              </option>
+              </ion-select-option>
             }
-          </select>
+          </ion-select>
           @if (pagoForm.id_membresia().touched() && pagoForm.id_membresia().invalid()) {
-            <output>{{ pagoForm.id_membresia().errors()[0].message }}</output>
+            <ion-note color="danger">
+              {{ pagoForm.id_membresia().errors()[0].message }}
+            </ion-note>
           }
         </div>
 
         <div class="campo">
-          <label for="monto">Monto</label>
-          <input
+          <ion-input
             id="monto"
+            label="Monto:"
             type="number"
             step="0.01"
+            inputmode="decimal"
+            placeholder="0.00"
             [formField]="pagoForm.monto_pagado"
-            [class.invalid]="pagoForm.monto_pagado().touched() && pagoForm.monto_pagado().invalid()"
-          />
+            [class.ion-invalid]="pagoForm.monto_pagado().invalid()"
+            [class.ion-touched]="pagoForm.monto_pagado().touched()"
+          ></ion-input>
           @if (pagoForm.monto_pagado().touched() && pagoForm.monto_pagado().invalid()) {
-            <output>{{ pagoForm.monto_pagado().errors()[0].message }}</output>
+            <ion-note color="danger">
+              {{ pagoForm.monto_pagado().errors()[0].message }}
+            </ion-note>
           }
         </div>
 
         <div class="campo">
-          <label for="metodo">Método</label>
-          <select id="metodo" [formField]="pagoForm.metodo">
-            <option value="efectivo">Efectivo</option>
-            <option value="tarjeta">Tarjeta</option>
-            <option value="transferencia">Transferencia</option>
-            <option value="otro">Otro</option>
-          </select>
+          <ion-select id="metodo" label="Método:" interface="popover" [formField]="pagoForm.metodo">
+            <ion-select-option value="efectivo">Efectivo</ion-select-option>
+            <ion-select-option value="tarjeta">Tarjeta</ion-select-option>
+            <ion-select-option value="transferencia">Transferencia</ion-select-option>
+            <ion-select-option value="otro">Otro</ion-select-option>
+          </ion-select>
         </div>
 
         <div class="campo">
-          <label for="fecha">Fecha (opcional)</label>
-          <input id="fecha" type="date" [formField]="pagoForm.fecha_pago" />
+          <ion-input
+            id="fecha"
+            label="Fecha (opcional):"
+            type="date"
+            [formField]="pagoForm.fecha_pago"
+          ></ion-input>
         </div>
 
         <div class="campo">
-          <label for="comentarios">Comentarios (opcional)</label>
-          <textarea id="comentarios" rows="3" [formField]="pagoForm.comentarios"></textarea>
+          <ion-textarea
+            id="comentarios"
+            label="Comentarios (opcional):"
+            labelPlacement="stacked"
+            [rows]="3"
+            [formField]="pagoForm.comentarios"
+          ></ion-textarea>
         </div>
       </section>
 
-      <button class="btn-primary" type="submit">Registrar pago</button>
+      <ion-button type="submit" expand="block">Registrar pago</ion-button>
     </form>
   </div>
 </ion-content>

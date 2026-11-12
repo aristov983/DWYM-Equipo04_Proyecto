@@ -28,7 +28,8 @@
               }
 
               <ion-label class="user-label">
-                {{ authService.user()?.nombre }}<span class="user-rol">, {{ authService.user()?.rol }}</span>
+                {{ authService.user()?.nombre
+                }}<span class="user-rol">, {{ authService.user()?.rol }}</span>
               </ion-label>
             </ion-chip>
 
@@ -48,25 +49,21 @@
               Iniciar sesión
             </ion-button>
             <!-- En celular solo icono -->
-             <ion-button class="btn-login--movil" aria-label="Iniciar sesión" routerLink="/login">
+            <ion-button class="btn-login--movil" aria-label="Iniciar sesión" routerLink="/login">
               <ion-icon slot="icon-only" name="log-in"></ion-icon>
-             </ion-button>
-
+            </ion-button>
           }
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
 
-    <ion-tab-bar
-      slot="bottom"
-      [class.tab-bar--solo-movil]="!authService.isAuthenticated()"
-    >
+    <ion-tab-bar slot="bottom" [class.tab-bar--solo-movil]="!authService.isAuthenticated()">
       <ion-tab-button tab="inicio" routerLink="/inicio">
         <ion-icon name="home"></ion-icon>
         Inicio
       </ion-tab-button>
 
-            <ion-tab-button tab="novedades" routerLink="/novedades">
+      <ion-tab-button tab="novedades" routerLink="/novedades">
         <ion-icon name="newspaper"></ion-icon>
         Novedades
       </ion-tab-button>

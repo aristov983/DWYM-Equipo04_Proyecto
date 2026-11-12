@@ -2,11 +2,31 @@ import { Component, effect, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import {
-  FormField, form, email, max, maxLength, min, required, submit, validate,
+  FormField,
+  form,
+  email,
+  max,
+  maxLength,
+  min,
+  required,
+  submit,
+  validate,
 } from '@angular/forms/signals';
-import { IonButton, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent, IonIcon, IonInput, IonNote, IonText } from '@ionic/angular';
+import {
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonIcon,
+  IonInput,
+  IonNote,
+  IonText,
+} from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { chevronBack, fitness, person, mail } from 'ionicons/icons';
+import { chevronBack, fitness, person, mail, chevronForward } from 'ionicons/icons';
 import { AuthService } from '../../../../services/auth.service';
 import { UsuarioService } from '../../../../services/usuario.service';
 import { FotoPerfilComponent } from '../../../../components/foto-perfil/foto-perfil';
@@ -41,7 +61,22 @@ function edadValida(fecha: string): boolean {
 }
 
 @Component({
-  imports: [FormField, RouterLink, IonContent, IonButton, IonIcon, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonInput, IonText, IonNote, FotoPerfilComponent],
+  imports: [
+    FormField,
+    RouterLink,
+    IonContent,
+    IonButton,
+    IonIcon,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
+    IonInput,
+    IonText,
+    IonNote,
+    FotoPerfilComponent,
+  ],
   selector: 'app-socio-editar',
   styleUrl: './socio-editar.page.css',
   templateUrl: './socio-editar.page.html',
@@ -91,9 +126,7 @@ export class SocioEditarPage {
     maxLength(p.telefono, 30, { message: 'Máximo 30 caracteres.' });
 
     validate(p.fecha_nacimiento, ({ value }) =>
-      edadValida(value())
-        ? null
-        : { kind: 'edad', message: 'Tenés que tener entre 6 y 120 años.' },
+      edadValida(value()) ? null : { kind: 'edad', message: 'Tenés que tener entre 6 y 120 años.' },
     );
 
     min(p.altura_cm, 60, { message: 'La altura mínima es 60 cm.' });
@@ -140,12 +173,12 @@ export class SocioEditarPage {
     return 'Ocurrió un error inesperado.';
   }
 
-   protected async onFotoSubida(): Promise<void> {
+  protected async onFotoSubida(): Promise<void> {
     const usuario = await this.authService.fetchUser();
     this.authService.setUser(usuario);
   }
 
   constructor() {
-    addIcons({ chevronBack, fitness, person, mail });
+    addIcons({ chevronBack, fitness, person, mail, chevronForward });
   }
 }

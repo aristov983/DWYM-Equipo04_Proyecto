@@ -16,9 +16,12 @@ import {
   IonInput,
   IonSearchbar,
   IonTextarea,
+  IonList,
+  IonItem,
+  IonLabel,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { add, barbell, chevronBack, clipboard, list, trash } from 'ionicons/icons';
+import { add, alertCircle, barbell, chevronBack, clipboard, list, trash } from 'ionicons/icons';
 import { RutinaService } from '../../../../../services/rutina.service';
 import { Ejercicio, RutinaDetalleCreate } from '../../../../../models/rutina';
 import { NOMBRES_DIA } from '../../../../../models/dias';
@@ -43,6 +46,9 @@ type Borrador = {
     IonInput,
     IonTextarea,
     IonSearchbar,
+    IonList,
+    IonItem,
+    IonLabel,
   ],
   selector: 'app-entrenador-rutinas-nueva',
   styleUrl: './entrenador-rutinas-nueva.page.css',
@@ -188,6 +194,6 @@ export class EntrenadorRutinasNuevaPage {
   );
 
   constructor() {
-    addIcons({ add, barbell, chevronBack, clipboard, list, trash });
+    addIcons({ add, barbell, chevronBack, clipboard, list, trash, alertCircle });
   }
 }

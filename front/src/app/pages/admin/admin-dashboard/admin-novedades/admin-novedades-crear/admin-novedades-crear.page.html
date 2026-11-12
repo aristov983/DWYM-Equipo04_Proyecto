@@ -1,9 +1,21 @@
 <ion-content>
-  <h2>Crear novedad</h2>
+  <div class="pagina">
+    <ion-button class="volver" fill="clear" size="small" routerLink="/admin/novedades">
+      <ion-icon slot="start" name="chevron-back"></ion-icon>
+      Volver
+    </ion-button>
 
-  @if (error(); as mensaje) {
-    <p class="error-api" role="alert">{{ mensaje }}</p>
-  }
+    <header class="encabezado">
+      <div>
+        <h1>Crear novedad</h1>
+        <p class="pagina__intro">Redactá una novedad para compartir con los socios del gimnasio.</p>
+      </div>
+    </header>
 
-  <app-novedades-form (novedadSubmit)="crear($event)" />
+    @if (error(); as mensaje) {
+      <p class="error-api" role="alert">{{ mensaje }}</p>
+    }
+
+    <app-novedades-form (novedadSubmit)="crear($event)" />
+  </div>
 </ion-content>
