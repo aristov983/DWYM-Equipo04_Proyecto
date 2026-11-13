@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CENOVA</string>
+    <string name="title_activity_main">CENOVA</string>
+    <string name="package_name">online.cenova.app</string>
+    <string name="custom_url_scheme">online.cenova.app</string>
+</resources>
