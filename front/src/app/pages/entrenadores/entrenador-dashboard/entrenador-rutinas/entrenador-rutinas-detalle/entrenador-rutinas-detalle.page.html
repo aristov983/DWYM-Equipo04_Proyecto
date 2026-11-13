@@ -38,6 +38,16 @@
             Asignar
           </ion-button>
 
+          <ion-button
+            shape="round"
+            size="small"
+            fill="outline"
+            [routerLink]="['/entrenador/rutinas', r.id_rutina, 'editar']"
+          >
+            <ion-icon slot="start" name="create"></ion-icon>
+            Editar
+          </ion-button>
+
           <ion-button shape="round" size="small" fill="outline" color="danger" (click)="eliminar()">
             <ion-icon slot="start" name="trash"></ion-icon>
             Eliminar

@@ -6,226 +6,250 @@
     </ion-button>
 
     <header class="cabecera">
-      <h1>Nueva rutina</h1>
-      <p class="intro">Armá una plantilla por días y reutilizala con tus socios.</p>
+      @if (editando()) {
+        <h1>Editar rutina</h1>
+        <p class="intro">
+          Modificá los datos y ejercicios. Si ya está asignada, tus socios verán los cambios.
+        </p>
+      } @else {
+        <h1>Nueva rutina</h1>
+        <p class="intro">Armá una plantilla por días y reutilizala con tus socios.</p>
+      }
     </header>
 
     @if (error(); as mensaje) {
       <p class="error-api" role="alert">{{ mensaje }}</p>
     }
 
-    <!-- 1. DATOS -->
-    <section class="panel">
-      <div class="panel__titulo">
-        <div class="icono-tile">
-          <ion-icon name="clipboard" aria-hidden="true"></ion-icon>
+    @if (plantilla.isLoading()) {
+      <p class="ayuda">Cargando rutina…</p>
+    } @else if (plantilla.error()) {
+      <p class="error-api" role="alert">No encontramos esa rutina.</p>
+    } @else {
+      <!-- 1. DATOS -->
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="clipboard" aria-hidden="true"></ion-icon>
+          </div>
+          <div>
+            <h2>Datos de la rutina</h2>
+            <p>Cómo la vas a reconocer en tu listado.</p>
+          </div>
         </div>
-        <div>
-          <h2>Datos de la rutina</h2>
-          <p>Cómo la vas a reconocer en tu listado.</p>
-        </div>
-      </div>
 
-      <ion-input
-        label="Nombre"
-        labelPlacement="floating"
-        fill="outline"
-        maxlength="100"
-        [value]="nombre()"
-        (ionInput)="nombre.set(texto($event.detail.value))"
-      />
-
-      <ion-textarea
-        label="Descripción (opcional)"
-        labelPlacement="floating"
-        fill="outline"
-        [autoGrow]="true"
-        rows="2"
-        [value]="descripcion()"
-        (ionInput)="descripcion.set(texto($event.detail.value))"
-      />
-    </section>
-
-    <!-- 2. AGREGAR EJERCICIOS -->
-    <section class="panel">
-      <div class="panel__titulo">
-        <div class="icono-tile">
-          <ion-icon name="barbell" aria-hidden="true"></ion-icon>
-        </div>
-        <div>
-          <h2>Agregar ejercicios</h2>
-          <p>Elegí el día y buscá en el catálogo.</p>
-        </div>
-      </div>
-
-      <ion-segment
-        class="dias"
-        scrollable="true"
-        [value]="diaElegido()"
-        (ionChange)="diaElegido.set(+$event.detail.value!)"
-        aria-label="Día de la semana"
-      >
-        @for (n of nombresDia; track $index) {
-          <ion-segment-button class="dia" [value]="$index + 1">
-            <ion-label>
-              {{ n.slice(0, 3) }}
-              @if (cantidadPorDia()[$index] > 0) {
-                <span class="dia__cuenta">{{ cantidadPorDia()[$index] }}</span>
-              }
-            </ion-label>
-          </ion-segment-button>
+        <ion-input
+          label="Nombre"
+          labelPlacement="floating"
+          fill="outline"
+          maxlength="100"
+          [formField]="rutinaForm.nombre"
+          [class.ion-invalid]="rutinaForm.nombre().invalid()"
+          [class.ion-touched]="rutinaForm.nombre().touched()"
+        />
+        @if (rutinaForm.nombre().touched() && rutinaForm.nombre().invalid()) {
+          <ion-note color="danger">{{ rutinaForm.nombre().errors()[0].message }}</ion-note>
         }
-      </ion-segment>
 
-      <ion-searchbar
-        class="buscador"
-        placeholder="Buscar ejercicio (mínimo 2 letras)"
-        [debounce]="300"
-        (ionInput)="busqueda.set($event.detail.value ?? '')"
-      />
+        <ion-textarea
+          label="Descripción (opcional)"
+          labelPlacement="floating"
+          fill="outline"
+          [autoGrow]="true"
+          rows="2"
+          [formField]="rutinaForm.descripcion"
+        />
+      </section>
 
-      <p class="destino">
-        Se agregan al día: <strong>{{ nombresDia[diaElegido() - 1] }}</strong>
-      </p>
+      <!-- 2. AGREGAR EJERCICIOS -->
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+          </div>
+          <div>
+            <h2>Agregar ejercicios</h2>
+            <p>Elegí el día y buscá en el catálogo.</p>
+          </div>
+        </div>
 
-      @if (resultados.isLoading()) {
-        <p class="ayuda">Buscando…</p>
-      }
+        <ion-segment
+          class="dias"
+          scrollable="true"
+          [value]="diaElegido()"
+          (ionChange)="diaElegido.set(+$event.detail.value!)"
+          aria-label="Día de la semana"
+        >
+          @for (n of nombresDia; track $index) {
+            <ion-segment-button class="dia" [value]="$index + 1">
+              <ion-label>
+                {{ n.slice(0, 3) }}
+                @if (cantidadPorDia()[$index] > 0) {
+                  <span class="dia__cuenta">{{ cantidadPorDia()[$index] }}</span>
+                }
+              </ion-label>
+            </ion-segment-button>
+          }
+        </ion-segment>
 
-      <ion-list lines="full" class="resultados">
-        @for (e of resultados.value(); track e.id_ejercicio) {
-          <ion-item>
-            <ion-label>
-              <h3>{{ e.nombre }}</h3>
-              <p>{{ e.parte_cuerpo }} · {{ e.equipamiento }}</p>
-            </ion-label>
-            <ion-button
-              slot="end"
-              size="small"
-              shape="round"
-              [attr.aria-label]="'Agregar ' + e.nombre"
-              (click)="agregar(e)"
-            >
-              <ion-icon slot="icon-only" name="add"></ion-icon>
-            </ion-button>
-          </ion-item>
+        <ion-searchbar
+          class="buscador"
+          placeholder="Buscar ejercicio (mínimo 2 letras)"
+          [debounce]="300"
+          (ionInput)="busqueda.set($event.detail.value ?? '')"
+        />
+
+        <p class="destino">
+          Se agregan al día: <strong>{{ nombresDia[diaElegido() - 1] }}</strong>
+        </p>
+
+        @if (resultados.isLoading()) {
+          <p class="ayuda">Buscando…</p>
         }
-      </ion-list>
-    </section>
 
-    <!-- 3. RUTINA ARMADA -->
-    <section class="panel">
-      <div class="panel__titulo">
-        <div class="icono-tile">
-          <ion-icon name="list" aria-hidden="true"></ion-icon>
-        </div>
-        <div>
-          <h2>Rutina armada</h2>
-          <p>Ajustá series, repeticiones y descanso de cada ejercicio.</p>
-        </div>
-      </div>
-
-      @for (d of porDia(); track d.dia) {
-        <h3 class="dia-titulo">
-          {{ d.nombre }}
-          <span>{{ d.items.length }} {{ d.items.length === 1 ? 'ejercicio' : 'ejercicios' }}</span>
-        </h3>
-
-        @for (b of d.items; track b.clave) {
-          <article class="ejercicio">
-            <header class="ejercicio__cabecera">
-              <h4>{{ b.nombre }}</h4>
+        <ion-list lines="full" class="resultados">
+          @for (e of resultados.value(); track e.id_ejercicio) {
+            <ion-item>
+              <ion-label>
+                <h3>{{ e.nombre }}</h3>
+                <p>{{ e.parte_cuerpo }} · {{ e.equipamiento }}</p>
+              </ion-label>
               <ion-button
-                fill="clear"
-                color="danger"
+                slot="end"
                 size="small"
-                aria-label="Quitar ejercicio"
-                (click)="quitar(b.clave)"
+                shape="round"
+                [attr.aria-label]="'Agregar ' + e.nombre"
+                (click)="agregar(e)"
               >
-                <ion-icon slot="icon-only" name="trash"></ion-icon>
+                <ion-icon slot="icon-only" name="add"></ion-icon>
               </ion-button>
-            </header>
+            </ion-item>
+          }
+        </ion-list>
+      </section>
 
-            <div class="ejercicio__campos">
-              <ion-input
-                label="Series"
-                labelPlacement="floating"
-                fill="outline"
-                type="number"
-                min="1"
-                inputmode="numeric"
-                [value]="b.series"
-                (ionInput)="cambiar(b.clave, { series: numero($event.detail.value) ?? 0 })"
-              />
-              <ion-input
-                label="Repeticiones"
-                labelPlacement="floating"
-                fill="outline"
-                maxlength="20"
-                [value]="b.repeticiones"
-                (ionInput)="cambiar(b.clave, { repeticiones: texto($event.detail.value) })"
-              />
-              <ion-input
-                label="Descanso (s)"
-                labelPlacement="floating"
-                fill="outline"
-                type="number"
-                min="0"
-                inputmode="numeric"
-                [value]="b.descanso_segundos"
-                (ionInput)="cambiar(b.clave, { descanso_segundos: numero($event.detail.value) })"
-              />
-            </div>
-
-            <ion-input
-              label="Observaciones (opcional)"
-              labelPlacement="floating"
-              fill="outline"
-              [value]="b.observaciones"
-              (ionInput)="cambiar(b.clave, { observaciones: texto($event.detail.value) })"
-            />
-          </article>
-        }
-      } @empty {
-        <div class="vacio">
-          <ion-icon name="barbell" aria-hidden="true"></ion-icon>
-          <p>Todavía no agregaste ejercicios. Buscá uno arriba y tocá <strong>+</strong>.</p>
+      <!-- 3. RUTINA ARMADA -->
+      <section class="panel">
+        <div class="panel__titulo">
+          <div class="icono-tile">
+            <ion-icon name="list" aria-hidden="true"></ion-icon>
+          </div>
+          <div>
+            <h2>Rutina armada</h2>
+            <p>Ajustá series, repeticiones y descanso de cada ejercicio.</p>
+          </div>
         </div>
-      }
-    </section>
 
-    <!-- PENDIENTES + BARRA DE GUARDADO -->
-    @if (problemas().length > 0) {
-      <ion-list lines="none" class="pendientes">
-        @for (p of problemas(); track p) {
-          <ion-item>
-            <ion-icon
-              slot="start"
-              name="alert-circle"
-              color="warning"
-              aria-hidden="true"
-            ></ion-icon>
-            <ion-label class="ion-text-wrap">{{ p }}</ion-label>
-          </ion-item>
+        @for (d of porDia(); track d.dia) {
+          <h3 class="dia-titulo">
+            {{ d.nombre }}
+            <span
+              >{{ d.items.length }} {{ d.items.length === 1 ? 'ejercicio' : 'ejercicios' }}</span
+            >
+          </h3>
+
+          @for (b of d.items; track b.clave) {
+            @let campo = rutinaForm.detalles[b.indice];
+            <article class="ejercicio">
+              <header class="ejercicio__cabecera">
+                <h4>{{ b.nombre }}</h4>
+                <ion-button
+                  fill="clear"
+                  color="danger"
+                  size="small"
+                  aria-label="Quitar ejercicio"
+                  (click)="quitar(b.clave)"
+                >
+                  <ion-icon slot="icon-only" name="trash"></ion-icon>
+                </ion-button>
+              </header>
+
+              <div class="ejercicio__campos">
+                <ion-input
+                  label="Series"
+                  labelPlacement="floating"
+                  fill="outline"
+                  type="number"
+                  min="1"
+                  inputmode="numeric"
+                  [formField]="campo.series"
+                  [class.ion-invalid]="campo.series().invalid()"
+                  [class.ion-touched]="campo.series().touched()"
+                />
+                <ion-input
+                  label="Repeticiones"
+                  labelPlacement="floating"
+                  fill="outline"
+                  maxlength="20"
+                  [formField]="campo.repeticiones"
+                  [class.ion-invalid]="campo.repeticiones().invalid()"
+                  [class.ion-touched]="campo.repeticiones().touched()"
+                />
+                <ion-input
+                  label="Descanso (s)"
+                  labelPlacement="floating"
+                  fill="outline"
+                  type="number"
+                  min="0"
+                  inputmode="numeric"
+                  [formField]="campo.descanso_segundos"
+                  [class.ion-invalid]="campo.descanso_segundos().invalid()"
+                  [class.ion-touched]="campo.descanso_segundos().touched()"
+                />
+              </div>
+
+              <ion-input
+                label="Observaciones (opcional)"
+                labelPlacement="floating"
+                fill="outline"
+                [formField]="campo.observaciones"
+              />
+            </article>
+          }
+        } @empty {
+          <div class="vacio">
+            <ion-icon name="barbell" aria-hidden="true"></ion-icon>
+            <p>Todavía no agregaste ejercicios. Buscá uno arriba y tocá <strong>+</strong>.</p>
+          </div>
         }
-      </ion-list>
-    }
+      </section>
 
-    <div class="barra">
-      <div class="barra__resumen">
-        <strong>
-          {{ borradores().length }} {{ borradores().length === 1 ? 'ejercicio' : 'ejercicios' }}
-        </strong>
-        <span>{{ porDia().length }} {{ porDia().length === 1 ? 'día' : 'días' }}</span>
+      <!-- PENDIENTES + BARRA DE GUARDADO -->
+      @if (problemas().length > 0) {
+        <ion-list lines="none" class="pendientes">
+          @for (p of problemas(); track p) {
+            <ion-item>
+              <ion-icon
+                slot="start"
+                name="alert-circle"
+                color="warning"
+                aria-hidden="true"
+              ></ion-icon>
+              <ion-label class="ion-text-wrap">{{ p }}</ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      }
+
+      <div class="barra">
+        <div class="barra__resumen">
+          @let total = rutinaForm.detalles().value().length;
+          <strong>{{ total }} {{ total === 1 ? 'ejercicio' : 'ejercicios' }}</strong>
+          <span>{{ porDia().length }} {{ porDia().length === 1 ? 'día' : 'días' }}</span>
+        </div>
+
+        <ion-button
+          shape="round"
+          [disabled]="rutinaForm().invalid() || rutinaForm().submitting()"
+          (click)="guardar()"
+        >
+          @if (rutinaForm().submitting()) {
+            Guardando…
+          } @else {
+            {{ editando() ? 'Guardar cambios' : 'Guardar rutina' }}
+          }
+        </ion-button>
       </div>
-
-      <ion-button
-        shape="round"
-        [disabled]="problemas().length > 0 || guardando()"
-        (click)="guardar()"
-      >
-        {{ guardando() ? 'Guardando…' : 'Guardar rutina' }}
-      </ion-button>
-    </div>
+    }
   </div>
 </ion-content>

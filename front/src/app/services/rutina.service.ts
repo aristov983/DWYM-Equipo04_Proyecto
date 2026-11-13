@@ -21,6 +21,9 @@ export class RutinaService {
   public async crearRutina(rutina: RutinaCreate) {
     return firstValueFrom(this.#httpClient.post(this.#rutinaUrl, rutina));
   }
+  public async actualizarRutina(idRutina: number, rutina: RutinaCreate) {
+    return firstValueFrom(this.#httpClient.put(`${this.#rutinaUrl}/${idRutina}`, rutina));
+  }
   public async getMisRutinasdia(diaSemana?: number) {
     return firstValueFrom(
       this.#httpClient.get<EjercicioDelDia[]>(`${this.#rutinaUrl}/mis-rutinas`, {
