@@ -11,13 +11,13 @@ import {
 } from '@angular/forms/signals';
 import { AuthService } from '../../../services/auth.service';
 import { UsuarioService } from '../../../services/usuario.service';
-import { IonContent, IonButton, IonText, IonNote, IonInput, IonIcon } from '@ionic/angular';
+import { IonContent, IonButton, IonNote, IonInput, IonIcon, ToastController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { chevronBack, person, warning, camera } from 'ionicons/icons';
+import { chevronBack, person, warning, camera, checkmarkCircle, alertCircle } from 'ionicons/icons';
 import { FotoPerfilComponent } from '../../../components/foto-perfil/foto-perfil';
 
 @Component({
-  imports: [FormField, IonContent, IonButton, IonText, IonNote, IonInput, IonIcon, RouterLink, FotoPerfilComponent],
+  imports: [FormField, IonContent, IonButton, IonNote, IonInput, IonIcon, RouterLink, FotoPerfilComponent],
   selector: 'app-mi-cuenta',
   styleUrl: './mi-cuenta.page.css',
   templateUrl: './mi-cuenta.page.html',
@@ -26,9 +26,9 @@ export class MiCuentaPage {
   protected readonly authService = inject(AuthService);
   readonly #usuarioService = inject(UsuarioService);
   readonly #router = inject(Router);
+  readonly #toastController = inject(ToastController);
 
   protected readonly error = signal<string | null>(null);
-  protected readonly guardado = signal(false);
 
   //se recalcula si cambia el usuario logueado
   readonly #datosModel = linkedSignal(() => {
@@ -58,7 +58,6 @@ export class MiCuentaPage {
   protected submitForm(evento: Event) {
     evento.preventDefault();
     this.error.set(null);
-    this.guardado.set(false);
 
     submit(this.datosForm, async (f) => {
       try {
@@ -74,7 +73,7 @@ export class MiCuentaPage {
         const actualizado = await this.authService.fetchUser();
         this.authService.setUser(actualizado);
 
-        this.guardado.set(true);
+        await this.#avisar('Tus datos se guardaron.');
       } catch (e) {
         this.error.set(this.#mensajeDeGuardado(e));
       }
@@ -127,9 +126,23 @@ export class MiCuentaPage {
   protected async onFotoSubida(): Promise<void> {
     const usuario = await this.authService.fetchUser();
     this.authService.setUser(usuario);
+    await this.#avisar('Tu foto se actualizó.')
+  }
+
+  //aviso cuando se guarda un cambio
+    async #avisar(mensaje: string, color: 'success' | 'danger' = 'success'): Promise<void> {
+    const toast = await this.#toastController.create({
+      message: mensaje,
+      duration: 2500,
+      color,
+      position: 'top',
+      icon: color === 'success' ? 'checkmark-circle' : 'alert-circle',
+    });
+
+    await toast.present();
   }
 
   constructor() {
-    addIcons({ chevronBack, person, warning });
+    addIcons({ chevronBack, person, warning, checkmarkCircle, alertCircle });
   }
 }

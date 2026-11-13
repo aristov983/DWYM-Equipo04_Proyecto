@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, resource, signal } from '@angular/core';
-import { IonButton, IonContent, IonIcon, IonItem, IonLabel, IonList, IonSkeletonText, ViewWillEnter, IonSpinner } from '@ionic/angular';
+import { IonContent, ViewWillEnter, IonSpinner } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { refresh } from 'ionicons/icons';
 import { NovedadService } from '../../../services/novedad.service';
@@ -8,13 +8,7 @@ import { NovedadesLista } from '../../../components/novedades/novedades.lista';
 @Component({
   imports: [
     NovedadesLista,
-    IonButton,
     IonContent,
-    IonIcon,
-    IonItem,
-    IonLabel,
-    IonList,
-    IonSkeletonText,
     IonSpinner
 ],
   selector: 'app-novedades',
