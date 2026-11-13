@@ -11,7 +11,6 @@ import {
   IonButtons,
   IonButton,
   IonChip,
-  IonAvatar,
   IonLabel,
   IonIcon,
 } from '@ionic/angular';
@@ -35,7 +34,6 @@ import { AuthService } from './services/auth.service';
     IonButtons,
     IonButton,
     IonChip,
-    IonAvatar,
     IonLabel,
     IonIcon, 
     RouterLinkActive

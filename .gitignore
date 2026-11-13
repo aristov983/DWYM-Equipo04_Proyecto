@@ -36,3 +36,6 @@ pnpm-debug.log*
 *.code-workspace
 .DS_Store
 Thumbs.db
+
+#ejercicios
+api/exercises-dataset/

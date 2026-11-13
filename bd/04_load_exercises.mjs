@@ -123,7 +123,7 @@ function normalizar(e) {
     equipamiento: (e.equipment ?? "").slice(0, 60),
     instrucciones_es: texto("es"),
     instrucciones_en: texto("en"),
-    imagen_url: e.image ? e.image.slice(0, 255) : null,
+    imagen_url: e.image ? `/${e.image.replace(/^\/+/u, "")}`.slice(0, 255) : null,
     gif_url: e.gif_url ? e.gif_url.slice(0, 255) : null,
     atribucion: e.attribution ? e.attribution.slice(0, 255) : null,
     secundarios: [
