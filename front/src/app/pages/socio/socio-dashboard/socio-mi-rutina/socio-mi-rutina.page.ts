@@ -1,6 +1,6 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { IonContent, IonButton, IonIcon } from '@ionic/angular';
+import { IonContent, IonButton, IonIcon, IonSegment, IonLabel, IonSegmentButton } from '@ionic/angular';
 import { RutinaService } from '../../../../services/rutina.service';
 import { EjercicioDelDia } from '../../../../models/rutina';
 import { urlMedia } from '../../../../models/media';
@@ -11,7 +11,7 @@ import { barbell, chevronBack } from 'ionicons/icons';
 const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
 @Component({
-  imports: [RouterLink, IonContent, IonButton, IonIcon],
+  imports: [RouterLink, IonContent, IonButton, IonIcon, IonSegment, IonLabel, IonSegmentButton],
   selector: 'app-socio-mi-rutina',
   styleUrl: './socio-mi-rutina.page.css',
   templateUrl: './socio-mi-rutina.page.html',

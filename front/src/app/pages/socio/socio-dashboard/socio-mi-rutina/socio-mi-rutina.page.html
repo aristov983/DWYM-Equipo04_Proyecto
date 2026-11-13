@@ -18,19 +18,19 @@
       </div>
     </header>
 
-    <div class="dias" role="group" aria-label="Día de la semana">
+    <ion-segment
+      class="dias"
+      scrollable="true"
+      [value]="diaSeleccionado()"
+      (ionChange)="cambiarDia(+$event.detail.value!)"
+      aria-label="Día de la semana"
+    >
       @for (d of dias; track $index) {
-        <ion-button
-          type="button"
-          class="dia"
-          [class.dia--activo]="diaSeleccionado() === $index + 1"
-          [attr.aria-pressed]="diaSeleccionado() === $index + 1"
-          (click)="cambiarDia($index + 1)"
-        >
-          {{ d.slice(0, 3) }}
-        </ion-button>
+        <ion-segment-button class="dia" [value]="$index + 1">
+          <ion-label>{{ d.slice(0, 3) }}</ion-label>
+        </ion-segment-button>
       }
-    </div>
+    </ion-segment>
 
     @if (error(); as mensaje) {
       <p class="error-api" role="alert">{{ mensaje }}</p>

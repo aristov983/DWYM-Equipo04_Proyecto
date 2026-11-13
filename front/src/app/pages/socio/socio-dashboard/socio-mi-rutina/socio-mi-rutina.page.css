@@ -1,42 +1,25 @@
 /* ===== DÍAS ===== */
 
 .dias {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: none;
+  margin-bottom: 1rem;
+  --background: transparent;
 }
 
 .dia {
-  flex: 0 0 auto;
-  min-width: 52px;
-  height: 38px;
-  margin: 0;
-
+  min-width: 56px;
   font-size: 0.85rem;
   font-weight: 600;
   text-transform: none;
-
   --background: #fff;
-  --color: var(--ion-color-primary);
+  --color: #1f2937;
+  --indicator-color: var(--ion-color-primary);
+  --color-checked: #fff;
+
+  --border-radius: 999px;
   --border-width: 1px;
   --border-style: solid;
   --border-color: var(--color-border);
-  --border-radius: 999px;
-  --box-shadow: none;
-  --padding-start: 14px;
-  --padding-end: 14px;
-
-  --background-hover: var(--ion-color-primary);
-  --background-hover-opacity: 1;
-  --background-activated: var(--ion-color-primary);
-  --background-activated-opacity: 1;
-  --background-focused: var(--ion-color-primary);
-  --background-focused-opacity: 1;
-  --color-hover: #fff;
-  --color-activated: #fff;
-  --color-focused: #fff;
+  --indicator-box-shadow: none;
   
 }
 
