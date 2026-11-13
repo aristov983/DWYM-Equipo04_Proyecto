@@ -63,54 +63,38 @@ ion-textarea {
 /* ===== DÍAS ===== */
 
 .dias {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: none;
+  margin-bottom: 1rem;
+  --background: transparent;
 }
 
 .dia {
-  flex: 0 0 auto;
-  min-width: 52px;
-  padding: 9px 14px;
-
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface-muted);
-  color: var(--color-text);
-
-  font: inherit;
+  min-width: 56px;
   font-size: 0.85rem;
   font-weight: 600;
-  cursor: pointer;
-
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.dia:focus-visible {
-  outline: 2px solid var(--ion-color-primary);
-  outline-offset: 2px;
-}
-
-.dia--activo {
-  background: var(--ion-color-primary);
-  border-color: var(--ion-color-primary);
-  color: var(--ion-color-primary-contrast, #fff);
-}
-
-.dia__cuenta {
-  margin-left: 6px;
-  padding: 1px 7px;
+  text-transform: none;
   border-radius: 999px;
-  background: rgb(0 0 0 / 12%);
-  font-size: 0.7rem;
+  overflow: hidden;
+
+  --background: #fff;
+  --color: #1f2937;
+
+  --border-radius: 999px;
+  --border-width: 1px;
+  --border-style: solid;
+  --border-color: var(--color-border);
 }
 
-.dia--activo .dia__cuenta {
+.dia::part(indicator) {
+  display: none;
+}
+
+.dia.segment-button-checked {
+  --background: var(--ion-color-primary);
+  --color: #fff;
+  --border-color: var(--ion-color-primary);
+}
+
+.dia.segment-button-checked .dia__cuenta {
   background: rgb(255 255 255 / 25%);
 }
 

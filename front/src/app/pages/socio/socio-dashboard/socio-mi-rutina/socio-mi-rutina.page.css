@@ -7,21 +7,24 @@
 
 .dia {
   min-width: 56px;
+  border-radius: 999px;
+  overflow: hidden;
+
   font-size: 0.85rem;
   font-weight: 600;
   text-transform: none;
+
   --background: #fff;
   --color: #1f2937;
-  --indicator-color: transparent;
-  --background-checked: var(--ion-color-primary);
-  --color-checked: #fff;
 
   --border-radius: 999px;
   --border-width: 1px;
   --border-style: solid;
-  --border-color: var(--color-border);
-  --indicator-box-shadow: none;
-  
+  --border-color: var(--color-border);  
+}
+
+.dia::part(indicator) {
+  display: none;
 }
 
 .dia:focus-visible {
@@ -29,14 +32,10 @@
   outline-offset: 2px;
 }
 
-.dia--activo {
-  background: var(--ion-color-primary);
-  border-color: var(--ion-color-primary);
-  color: #fff;
-}
-
 .dia.segment-button-checked {
   --border-color: var(--ion-color-primary);
+  --background: var(--ion-color-primary);
+  --color: #fff;
 }
 
 /* ===== EJERCICIOS ===== */

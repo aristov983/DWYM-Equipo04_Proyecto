@@ -58,22 +58,24 @@
         </div>
       </div>
 
-      <div class="dias" role="group" aria-label="Día de la semana">
+      <ion-segment
+        class="dias"
+        scrollable="true"
+        [value]="diaElegido()"
+        (ionChange)="diaElegido.set(+$event.detail.value!)"
+        aria-label="Día de la semana"
+      >
         @for (n of nombresDia; track $index) {
-          <ion-button
-            type="button"
-            class="dia"
-            [class.dia--activo]="diaElegido() === $index + 1"
-            [attr.aria-pressed]="diaElegido() === $index + 1"
-            (click)="diaElegido.set($index + 1)"
-          >
-            {{ n.slice(0, 3) }}
-            @if (cantidadPorDia()[$index] > 0) {
-              <span class="dia__cuenta">{{ cantidadPorDia()[$index] }}</span>
-            }
-          </ion-button>
+          <ion-segment-button class="dia" [value]="$index + 1">
+            <ion-label>
+              {{ n.slice(0, 3) }}
+              @if (cantidadPorDia()[$index] > 0) {
+                <span class="dia__cuenta">{{ cantidadPorDia()[$index] }}</span>
+              }
+            </ion-label>
+          </ion-segment-button>
         }
-      </div>
+      </ion-segment>
 
       <ion-searchbar
         class="buscador"

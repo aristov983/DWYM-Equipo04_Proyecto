@@ -19,6 +19,8 @@ import {
   IonList,
   IonItem,
   IonLabel,
+  IonSegment,
+  IonSegmentButton,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add, alertCircle, barbell, chevronBack, clipboard, list, trash } from 'ionicons/icons';
@@ -49,6 +51,8 @@ type Borrador = {
     IonList,
     IonItem,
     IonLabel,
+    IonSegment,
+    IonSegmentButton
   ],
   selector: 'app-entrenador-rutinas-nueva',
   styleUrl: './entrenador-rutinas-nueva.page.css',
