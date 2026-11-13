@@ -80,6 +80,86 @@ export class RutinaRepository {
     }
   }
 
+  //editar una plantilla: reemplaza la cabecera y todos sus ejercicios
+  async actualizar(
+    idRutina: number,
+    idEntrenador: number | null,
+    data: RutinaCreateBody,
+  ) {
+    const client = await myPool.connect();
+
+    try {
+      await client.query("BEGIN");
+
+      // idEntrenador null = administrador (puede editar cualquiera)
+      const rutinaResult = await client.query(
+        `
+        UPDATE public.rutinas
+           SET nombre = $3,
+               descripcion = $4
+         WHERE id_rutina = $1
+           AND ($2::int IS NULL OR id_entrenador = $2)
+        RETURNING
+          id_rutina,
+          id_entrenador,
+          nombre,
+          descripcion,
+          es_plantilla,
+          fecha_creacion;
+        `,
+        [idRutina, idEntrenador, data.nombre, data.descripcion ?? null],
+      );
+
+      if (rutinaResult.rowCount === 0) {
+        await client.query("ROLLBACK");
+        return null;
+      }
+
+      // Borramos los ejercicios anteriores y cargamos los nuevos.
+      await client.query(
+        `DELETE FROM public.rutina_detalle WHERE id_rutina = $1;`,
+        [idRutina],
+      );
+
+      for (const detalle of data.detalles) {
+        await client.query(
+          `
+          INSERT INTO public.rutina_detalle (
+            id_rutina,
+            id_ejercicio,
+            dia_semana,
+            orden,
+            series,
+            repeticiones,
+            descanso_segundos,
+            observaciones
+          )
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8);
+          `,
+          [
+            idRutina,
+            detalle.id_ejercicio,
+            detalle.dia_semana,
+            detalle.orden,
+            detalle.series,
+            detalle.repeticiones,
+            detalle.descanso_segundos ?? null,
+            detalle.observaciones ?? null,
+          ],
+        );
+      }
+
+      await client.query("COMMIT");
+
+      return rutinaResult.rows[0];
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
   async obtenerEjerciciosDelDia(
     idSocio: number,
     diaSemana?: number,

@@ -116,6 +116,51 @@ const rutinasRoutes: FastifyPluginAsyncTypebox = async (
     },
   );
 
+  // EDITAR UNA PLANTILLA DE RUTINA
+  fastify.put(
+    "/:id",
+    {
+      schema: {
+        summary: "Editar una plantilla de rutina",
+        description:
+          "Reemplaza el nombre, la descripcion y todos los ejercicios de la plantilla. Solo puede hacerlo el entrenador que la creo (o un administrador). Si la rutina esta asignada, los socios ven los cambios.",
+        tags: ["Rutinas"],
+        params: Type.Object({
+          id: Type.Integer({ minimum: 1 }),
+        }),
+        body: RutinaCreateSchema,
+        response: {
+          200: Type.Object({
+            id_rutina: Type.Integer(),
+            id_entrenador: Type.Integer(),
+            nombre: Type.String(),
+            descripcion: Type.Union([Type.String(), Type.Null()]),
+            es_plantilla: Type.Boolean(),
+            fecha_creacion: Type.String(),
+          }),
+        },
+        security: [{ bearerAuth: [] }],
+      },
+
+      onRequest: [fastify.authenticate, fastify.isTrainerOrAdmin],
+    },
+
+    async (request, reply) => {
+      const idEntrenador =
+        request.user.rol === "entrenador" ? request.user.id_usuario : null;
+
+      const rutina = await rutinaRepository.actualizar(
+        request.params.id,
+        idEntrenador,
+        request.body,
+      );
+
+      if (!rutina) throw new RutinaNotFound();
+
+      return reply.status(200).send(rutina);
+    },
+  );
+
   //CONSULTAR MI RUTINA DEL DIA
   fastify.get(
     "/mis-rutinas",

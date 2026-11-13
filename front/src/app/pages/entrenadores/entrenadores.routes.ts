@@ -37,6 +37,14 @@ export const entrenadoresRoutes: Routes = [
         }
     },
     {
+        path: 'rutinas/:id/editar',
+        title: 'Editar rutina',
+        loadComponent: async () => {
+            const module = await import('./entrenador-dashboard/entrenador-rutinas/entrenador-rutinas-nueva/entrenador-rutinas-nueva.page');
+            return module.EntrenadorRutinasNuevaPage;
+        }
+    },
+    {
         path: 'rutinas/:id',
         title: 'Detalle de la rutina',
         loadComponent: async () => {
