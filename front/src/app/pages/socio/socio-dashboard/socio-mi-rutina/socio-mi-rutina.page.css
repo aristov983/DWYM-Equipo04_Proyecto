@@ -12,7 +12,8 @@
   text-transform: none;
   --background: #fff;
   --color: #1f2937;
-  --indicator-color: var(--ion-color-primary);
+  --indicator-color: transparent;
+  --background-checked: var(--ion-color-primary);
   --color-checked: #fff;
 
   --border-radius: 999px;
@@ -32,6 +33,10 @@
   background: var(--ion-color-primary);
   border-color: var(--ion-color-primary);
   color: #fff;
+}
+
+.dia.segment-button-checked {
+  --border-color: var(--ion-color-primary);
 }
 
 /* ===== EJERCICIOS ===== */
