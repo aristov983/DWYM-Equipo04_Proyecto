@@ -154,3 +154,9 @@ ion-thumbnail img {
   font-size: 0.75rem;
   color: var(--color-muted);
 }
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

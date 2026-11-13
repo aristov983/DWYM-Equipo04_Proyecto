@@ -17,3 +17,9 @@ export const AsignacionNotFound = createError(
 	"La asignación no existe, ya fue desvinculada o no te pertenece.",
 	404,
 );
+
+export const RutinaConAsignaciones = createError(
+	"ERR_CONFLICT",
+	"No se puede eliminar la rutina porque está asignada a uno o más socios. Desvinculá las asignaciones primero.",
+	409,
+);

@@ -6,15 +6,16 @@ import {
   resource,
   computed,
 } from '@angular/core';
-import { IonButton, IonContent, IonIcon } from '@ionic/angular';
+import { IonButton, IonContent, IonIcon, AlertController, ToastController } from '@ionic/angular';
 import { RutinaService } from '../../../../../services/rutina.service';
 import { Router } from '@angular/router';
 import { DiaConEjercicios, RutinaEjercicio } from '../../../../../models/rutina';
 import { nombreDia } from '../../../../../models/dias';
 import { addIcons } from 'ionicons';
-import { chevronBack, barbell, calendar, personAdd } from 'ionicons/icons';
+import { chevronBack, barbell, calendar, personAdd, trash } from 'ionicons/icons';
 import { Location } from '@angular/common';
 import { urlMedia } from '../../../../../models/media';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,6 +32,9 @@ export class EntrenadorRutinasDetallePage {
   readonly #rutinaService = inject(RutinaService);
   readonly #location = inject(Location);
   readonly #router = inject(Router);
+  readonly #alertController = inject(AlertController);
+  readonly #toastController = inject(ToastController);
+
   protected readonly urlMedia = urlMedia;
 
   protected readonly rutina = resource({
@@ -59,6 +63,46 @@ export class EntrenadorRutinasDetallePage {
       }));
   });
 
+  protected async eliminar(): Promise<void> {
+    const alerta = await this.#alertController.create({
+      header: 'Eliminar rutina',
+      message: '¿Seguro que querés eliminar esta plantilla? No se puede deshacer.',
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        { text: 'Eliminar', role: 'destructive' },
+      ],
+    });
+
+    await alerta.present();
+    const { role } = await alerta.onDidDismiss();
+    if (role !== 'destructive') return;
+
+    try {
+      await this.#rutinaService.eliminarRutina(this.id());
+      await this.#avisar('Rutina eliminada.');
+      await this.#router.navigateByUrl('/entrenador/rutinas');
+    } catch (error: unknown) {
+      const asignada = error instanceof HttpErrorResponse && error.status === 409;
+      await this.#avisar(
+        asignada
+          ? 'No se puede eliminar: la rutina está asignada a algún socio.'
+          : 'No pudimos eliminar la rutina.',
+        'danger',
+      );
+    }
+  }
+
+  async #avisar(mensaje: string, color = 'success'): Promise<void> {
+    const toast = await this.#toastController.create({
+      message: mensaje,
+      duration: 2500,
+      color,
+      position: 'bottom',
+    });
+
+    await toast.present();
+  }
+
   public ionViewWillEnter(): void {
     this.rutina.reload();
   }
@@ -72,6 +116,6 @@ export class EntrenadorRutinasDetallePage {
   }
 
   constructor() {
-    addIcons({ barbell, calendar, chevronBack, personAdd });
+    addIcons({ barbell, calendar, chevronBack, personAdd, trash });
   }
 }

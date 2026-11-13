@@ -72,4 +72,8 @@ export class RutinaService {
       this.#httpClient.delete(`${this.#rutinaUrl}/asignaciones/${idAsignacion}`),
     );
   }
+
+  public async eliminarRutina(idRutina: number) {
+    return firstValueFrom(this.#httpClient.delete(`${this.#rutinaUrl}/${idRutina}`));
+  }
 }

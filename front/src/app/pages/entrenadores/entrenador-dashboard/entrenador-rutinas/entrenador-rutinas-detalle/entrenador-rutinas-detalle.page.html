@@ -28,14 +28,21 @@
           </p>
         </div>
 
-        <ion-button
-          shape="round"
-          size="small"
-          [href]="'/entrenador/rutinas/asignar?rutina=' + r.id_rutina"
-        >
-          <ion-icon slot="start" name="person-add"></ion-icon>
-          Asignar
-        </ion-button>
+        <div class="acciones">
+          <ion-button
+            shape="round"
+            size="small"
+            [href]="'/entrenador/rutinas/asignar?rutina=' + r.id_rutina"
+          >
+            <ion-icon slot="start" name="person-add"></ion-icon>
+            Asignar
+          </ion-button>
+
+          <ion-button shape="round" size="small" fill="outline" color="danger" (click)="eliminar()">
+            <ion-icon slot="start" name="trash"></ion-icon>
+            Eliminar
+          </ion-button>
+        </div>
       </header>
 
       @for (grupo of porDia(); track grupo.dia) {
