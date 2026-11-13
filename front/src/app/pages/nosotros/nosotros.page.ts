@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { IonContent } from '@ionic/angular';
+import { IonAvatar, IonCard, IonCardContent, IonChip, IonCol, IonContent, IonGrid, IonRow, IonText } from '@ionic/angular';
 import { FooterComponent } from '../../components/footer/footer';
 
 type Integrante = {
@@ -11,7 +11,7 @@ type Integrante = {
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IonContent, FooterComponent],
+  imports: [IonContent, FooterComponent, IonAvatar, IonCard, IonCardContent, IonChip, IonCol, IonGrid, IonGrid, IonRow, IonText],
   selector: 'app-nosotros',
   styleUrl: './nosotros.page.css',
   templateUrl: './nosotros.page.html',

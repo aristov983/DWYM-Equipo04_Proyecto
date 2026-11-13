@@ -1,0 +1,54 @@
+<ion-content class="ion-no-padding">
+  <header class="func-hero">
+    <h1>Funcionalidades</h1>
+    <p>
+      Qué hace CENOVA hoy, y dónde se puede verificar cada cosa dentro del
+      proyecto.
+    </p>
+  </header>
+
+  <div class="func-cuerpo">
+    @for (bloque of bloques; track bloque.titulo) {
+      <ion-card class="bloque">
+        <ion-card-header>
+          <div class="bloque__encabezado">
+            <ion-icon [name]="bloque.icono" aria-hidden="true" />
+            <div>
+              <ion-card-title>{{ bloque.titulo }}</ion-card-title>
+              <ion-card-subtitle>{{ bloque.bajada }}</ion-card-subtitle>
+            </div>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content class="ion-no-padding">
+          <ion-list lines="full">
+            @for (item of bloque.items; track item.titulo) {
+              <ion-item>
+                <ion-label class="ion-text-wrap">
+                  <div class="item__titulo">
+                    <h3>{{ item.titulo }}</h3>
+                    <ion-chip
+                      [class.chip--pendiente]="!item.listo"
+                      class="chip-estado"
+                      [disabled]="true"
+                    >
+                      <ion-icon
+                        [name]="item.listo ? 'checkmark-circle' : 'construct-outline'"
+                        aria-hidden="true"
+                      />
+                      {{ item.listo ? 'Listo' : 'Pendiente' }}
+                    </ion-chip>
+                  </div>
+                  <p>{{ item.detalle }}</p>
+                  <p class="item__evidencia">{{ item.evidencia }}</p>
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+    }
+  </div>
+
+  <app-footer />
+</ion-content>

@@ -1,5 +1,5 @@
 .cabecera {
-  padding: 4rem 2rem 3rem;
+  padding: clamp(3rem, 7vw, 4rem) clamp(1.25rem, 4vw, 2rem) 3rem;
   color: #fff;
   background:
     radial-gradient(120% 90% at 85% 10%, rgba(56, 189, 248, 0.3), transparent 60%),
@@ -12,14 +12,16 @@
 }
 
 .kicker {
-  display: inline-block;
+  height: auto;
   margin: 0 0 1.25rem;
   padding: 0.35rem 0.85rem;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  opacity: 1;
+  --background: transparent;
+  --color: #fff;
 }
 
 .cabecera h1 {
@@ -38,7 +40,7 @@
 }
 
 .seccion {
-  padding: 3.5rem 2rem;
+  padding: clamp(2.5rem, 6vw, 3.5rem) clamp(1.25rem, 4vw, 2rem);
 }
 
 .seccion--gris {
@@ -46,30 +48,31 @@
 }
 
 .equipo {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  max-width: 1000px;
-  margin: 0 auto;
+  --ion-grid-width-md: 1000px;
 }
 
 .persona {
-  text-align: center;
+  height: 100%;
+  margin: 0;
+  border-radius: 18px;
+  box-shadow: 0 2px 14px rgba(11, 31, 59, 0.07);
+}
+
+.persona ion-card-content {
+  padding: 1.75rem 1.25rem 2rem;
 }
 
 .persona__foto {
-  width: 100%;
-  max-width: 220px;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-  margin-bottom: 1.25rem;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 1.25rem;
   background: #e3e8ef;
 }
 
 .persona__nombre {
   margin: 0 0 0.25rem;
   font-size: 1.15rem;
+  color: #16213a;
 }
 
 .persona__rol {
@@ -102,19 +105,4 @@
   margin: 0 0 1rem;
   line-height: 1.75;
   color: #3d4756;
-}
-
-@media (max-width: 760px) {
-  .equipo {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .seccion {
-    padding: 2.5rem 1.25rem;
-  }
-
-  .cabecera {
-    padding: 3rem 1.25rem 2.5rem;
-  }
 }

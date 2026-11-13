@@ -1,0 +1,136 @@
+.func-hero {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(100% 80% at 50% 0%, rgba(59, 201, 168, 0.25), transparent 65%),
+    linear-gradient(160deg, #0b1f3b 0%, #16447e 100%);
+}
+
+.func-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  letter-spacing: -0.01em;
+}
+
+.func-hero p {
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.func-cuerpo {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3.5rem;
+}
+
+.bloque {
+  margin: 0 0 1.5rem;
+  border-radius: 18px;
+  box-shadow: 0 2px 14px rgba(11, 31, 59, 0.08);
+}
+
+.bloque__encabezado {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bloque__encabezado ion-icon {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: 12px;
+  background: rgba(22, 68, 126, 0.08);
+  color: var(--ion-color-primary, #16447e);
+}
+
+.bloque__encabezado ion-card-title {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.bloque__encabezado ion-card-subtitle {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ion-list trae su propio fondo; sobre la card queda un rectángulo distinto. */
+.bloque ion-list {
+  background: transparent;
+}
+
+.bloque ion-item {
+  --background: transparent;
+  --padding-start: 1rem;
+  --inner-padding-end: 1rem;
+  --padding-top: 0.5rem;
+  --padding-bottom: 0.5rem;
+}
+
+.item__titulo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.item__titulo h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #16213a;
+}
+
+.chip-estado {
+  height: 22px;
+  margin: 0;
+  padding: 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 1;
+  --background: rgba(59, 201, 168, 0.16);
+  --color: #157a63;
+}
+
+.chip-estado ion-icon {
+  width: 13px;
+  height: 13px;
+  margin-inline-end: 4px;
+  color: inherit;
+}
+
+.chip--pendiente {
+  --background: rgba(107, 116, 130, 0.14);
+  --color: #5a6472;
+}
+
+.bloque ion-item p {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #3d4756;
+}
+
+.item__evidencia {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem !important;
+  color: #6b7482 !important;
+}
+
+@media (max-width: 600px) {
+  .func-hero {
+    padding: 3rem 1.25rem;
+  }
+
+  .func-cuerpo {
+    padding: 1.75rem 0.5rem 2.5rem;
+  }
+}
