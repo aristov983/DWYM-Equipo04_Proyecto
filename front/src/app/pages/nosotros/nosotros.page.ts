@@ -11,7 +11,7 @@ type Integrante = {
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IonContent, FooterComponent, IonAvatar, IonCard, IonCardContent, IonChip, IonCol, IonGrid, IonGrid, IonRow, IonText],
+  imports: [IonContent, FooterComponent, IonAvatar, IonCard, IonCardContent, IonCol, IonGrid, IonGrid, IonRow, IonText],
   selector: 'app-nosotros',
   styleUrl: './nosotros.page.css',
   templateUrl: './nosotros.page.html',
