@@ -76,25 +76,47 @@ export class PlanRepository {
     return res.rows[0];
   }
 
+  // Asocia un plan al socio. Si ya tenía una membresía activa, se cancela en la misma
+  // transacción: un socio tiene como máximo UNA membresía activa. Si no, los pagos podían
+  // ir a una membresía y la vista mostrar la otra (que seguía figurando como morosa).
   async asociate(id_socio: number, id_plan: number): Promise<boolean> {
-    const consulta = `INSERT INTO membresias (id_socio, id_plan, fecha_vencimiento, precio_acordado)
-          SELECT 
-            $1, 
-            id_plan, 
-            CURRENT_DATE + dias_duracion, 
-            precio
-          FROM planes
-          WHERE id_plan = $2 AND activo = TRUE
-          RETURNING id_membresia;
-        `;
+    const client = await myPool.connect();
 
-    const res = await myPool.query(consulta, [id_socio, id_plan]);
+    try {
+      await client.query("BEGIN");
 
-    if (res.rowCount === 0) {
-      throw new PlanNotFound("");
+      const plan = await client.query(
+        `SELECT id_plan, dias_duracion, precio
+           FROM public.planes
+          WHERE id_plan = $1 AND activo = TRUE`,
+        [id_plan],
+      );
+
+      if (plan.rowCount === 0) {
+        throw new PlanNotFound("");
+      }
+
+      await client.query(
+        `UPDATE public.membresias
+            SET estado = 'cancelada'
+          WHERE id_socio = $1 AND estado = 'activa'`,
+        [id_socio],
+      );
+
+      await client.query(
+        `INSERT INTO public.membresias (id_socio, id_plan, fecha_vencimiento, precio_acordado)
+         VALUES ($1, $2, CURRENT_DATE + $3::int, $4)`,
+        [id_socio, id_plan, plan.rows[0].dias_duracion, plan.rows[0].precio],
+      );
+
+      await client.query("COMMIT");
+      return true;
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
     }
-
-    return true;
   }
 
   async update(id_plan: number, datos: PlanPatch): Promise<boolean> {
