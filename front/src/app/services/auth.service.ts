@@ -7,6 +7,10 @@ import { firstValueFrom } from 'rxjs';
 import { Usuario } from '../models/usuario';
 
 // A qué página va cada rol después de iniciar sesión
+// Claves de localStorage donde se guarda la sesión (sobrevive a recargar la página)
+const CLAVE_TOKEN = 'access_token';
+const CLAVE_USUARIO = 'user';
+
 const RUTA_INICIO: Record<RolUsuario, string> = {
   administrador: '/admin',
   entrenador: '/entrenador',
@@ -32,12 +36,38 @@ export class AuthService {
     return usuario ? RUTA_INICIO[usuario.rol] : '/login';
   });
 
+  constructor() {
+    // Al arrancar la app se recupera la sesión guardada, si había una
+    const token = localStorage.getItem(CLAVE_TOKEN);
+    const usuario = localStorage.getItem(CLAVE_USUARIO);
+
+    if (token && usuario) {
+      try {
+        this.#token.set(token);
+        this.#user.set(JSON.parse(usuario) as Usuario);
+      } catch {
+        // Si lo guardado está corrupto, se descarta y el usuario vuelve a iniciar sesión
+        this.logout();
+      }
+    }
+  }
+
   public setToken(token: string | null) {
     this.#token.set(token);
+    if (token) {
+      localStorage.setItem(CLAVE_TOKEN, token);
+    } else {
+      localStorage.removeItem(CLAVE_TOKEN);
+    }
   }
 
   public setUser(usuario: Usuario | null) {
     this.#user.set(usuario);
+    if (usuario) {
+      localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
+    } else {
+      localStorage.removeItem(CLAVE_USUARIO);
+    }
   }
 
   public async doLogin(data: Login) {
@@ -54,8 +84,8 @@ export class AuthService {
 
   // No invoca la API: solo descarta la sesión en el front
   public logout() {
-    this.#token.set(null);
-    this.#user.set(null);
+    this.setToken(null);
+    this.setUser(null);
   }
 
   public async pedirRecuperacion(email: string) {
