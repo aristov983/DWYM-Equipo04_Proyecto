@@ -1,5 +1,7 @@
+import type { PoolClient } from "pg";
 import {
   MembresiaNotFound,
+  PlanNoRenovable,
   SocioSinMembresiaActiva,
 } from "../errors/pagoErrors.ts";
 import { NotFound } from "../errors/usuariosErrors.ts";
@@ -11,19 +13,28 @@ import type {
   PagoQuery,
 } from "../schemas/pago-schemas.ts";
 
+// Estado que recibe una membresía vencida cuando se renueva. Si el enum estado_membresia
+// tiene un valor 'vencida', conviene usar ese en lugar de 'cancelada'.
+const ESTADO_MEMBRESIA_RENOVADA = "cancelada";
+
 export class PagoRepository {
   // Devuelve la membresía activa del socio. Si no tiene, distingue si el socio
   // no existe (404) o si existe pero no tiene membresía activa (409).
-  private async getMembresiaActivaDeSocio(idSocio: number): Promise<number> {
-    const activa = await myPool.query(
+  private async getMembresiaActivaDeSocio(
+    client: PoolClient,
+    idSocio: number,
+  ): Promise<number> {
+    const activa = await client.query(
       `SELECT id_membresia
        FROM public.membresias
-       WHERE id_socio = $1 AND estado = 'activa';`,
+       WHERE id_socio = $1 AND estado = 'activa'
+       ORDER BY fecha_inicio DESC, id_membresia DESC
+       LIMIT 1;`,
       [idSocio],
     );
 
     if (activa.rowCount === 0) {
-      const socio = await myPool.query(
+      const socio = await client.query(
         `SELECT 1 FROM public.usuarios WHERE id_usuario = $1 AND rol = 'socio';`,
         [idSocio],
       );
@@ -35,55 +46,120 @@ export class PagoRepository {
     return activa.rows[0].id_membresia;
   }
 
-  async create(id_registrador: number, data: PagoCreateBody): Promise<Pago> {
-    // Por id_membresia se usa tal cual; por id_socio se busca su membresía activa.
-    const idMembresia =
-      data.id_membresia ??
-      (await this.getMembresiaActivaDeSocio(data.id_socio as number));
+  // Si la membresía venció y no tiene deuda, se renueva: la vencida se cierra y se crea
+  // una nueva con el mismo plan (precio actual, vence hoy + dias_duracion). El pago va a
+  // la nueva y el socio vuelve a quedar "Al dia".
+  // Si la membresía vencida todavía tiene saldo pendiente, NO se renueva: el pago se
+  // imputa a esa deuda primero, para que no se pierda.
+  private async resolverMembresiaParaPago(
+    client: PoolClient,
+    idMembresia: number,
+  ): Promise<number> {
+    const res = await client.query(
+      `SELECT
+         m.id_membresia,
+         m.id_socio,
+         m.id_plan,
+         (m.fecha_vencimiento < CURRENT_DATE) AS vencida,
+         m.precio_acordado - COALESCE(
+           (SELECT SUM(p.monto_pagado) FROM public.pagos p
+             WHERE p.id_membresia = m.id_membresia), 0
+         ) AS saldo_pendiente,
+         pl.activo AS plan_activo
+       FROM public.membresias m
+       JOIN public.planes pl ON pl.id_plan = m.id_plan
+       WHERE m.id_membresia = $1 AND m.estado = 'activa'
+       FOR UPDATE OF m;`,
+      [idMembresia],
+    );
 
-    const consulta = `
-      INSERT INTO public.pagos (
-        id_membresia,
-        id_registrador,
-        monto_pagado,
-        fecha_pago,
-        metodo,
-        comentarios
-      )
-      SELECT
-        $1,
-        $2,
-        $3,
-        COALESCE($4::date, CURRENT_DATE),
-        COALESCE($5::metodo_pago, 'efectivo'),
-        $6
-      WHERE EXISTS (
-        SELECT 1 FROM public.membresias WHERE id_membresia = $1
-      )
-      RETURNING
-        id_pago,
-        id_membresia,
-        id_registrador,
-        monto_pagado::float AS monto_pagado,
-        TO_CHAR(fecha_pago, 'YYYY-MM-DD') AS fecha_pago,
-        metodo,
-        comentarios;
-    `;
+    if (res.rowCount === 0) throw new MembresiaNotFound();
 
-    const res = await myPool.query(consulta, [
-      idMembresia,
-      id_registrador,
-      data.monto_pagado,
-      data.fecha_pago ?? null,
-      data.metodo ?? null,
-      data.comentarios ?? null,
-    ]);
+    const m = res.rows[0];
 
-    if (res.rowCount === 0) {
-      throw new MembresiaNotFound();
+    if (!m.vencida || Number(m.saldo_pendiente) > 0) {
+      return m.id_membresia;
     }
 
-    return res.rows[0];
+    if (!m.plan_activo) throw new PlanNoRenovable();
+
+    await client.query(
+      `UPDATE public.membresias SET estado = $2 WHERE id_membresia = $1;`,
+      [m.id_membresia, ESTADO_MEMBRESIA_RENOVADA],
+    );
+
+    const nueva = await client.query(
+      `INSERT INTO public.membresias (id_socio, id_plan, fecha_vencimiento, precio_acordado)
+       SELECT $1, id_plan, CURRENT_DATE + dias_duracion, precio
+       FROM public.planes
+       WHERE id_plan = $2
+       RETURNING id_membresia;`,
+      [m.id_socio, m.id_plan],
+    );
+
+    return nueva.rows[0].id_membresia;
+  }
+
+  async create(id_registrador: number, data: PagoCreateBody): Promise<Pago> {
+    const client = await myPool.connect();
+
+    try {
+      await client.query("BEGIN");
+
+      // Por id_membresia se usa tal cual; por id_socio se busca su membresía activa.
+      const idOriginal =
+        data.id_membresia ??
+        (await this.getMembresiaActivaDeSocio(client, data.id_socio as number));
+
+      const idMembresia = await this.resolverMembresiaParaPago(
+        client,
+        idOriginal,
+      );
+
+      const res = await client.query(
+        `INSERT INTO public.pagos (
+           id_membresia,
+           id_registrador,
+           monto_pagado,
+           fecha_pago,
+           metodo,
+           comentarios
+         )
+         VALUES (
+           $1,
+           $2,
+           $3,
+           COALESCE($4::date, CURRENT_DATE),
+           COALESCE($5::metodo_pago, 'efectivo'),
+           $6
+         )
+         RETURNING
+           id_pago,
+           id_membresia,
+           id_registrador,
+           monto_pagado::float AS monto_pagado,
+           TO_CHAR(fecha_pago, 'YYYY-MM-DD') AS fecha_pago,
+           metodo,
+           comentarios;`,
+        [
+          idMembresia,
+          id_registrador,
+          data.monto_pagado,
+          data.fecha_pago ?? null,
+          data.metodo ?? null,
+          data.comentarios ?? null,
+        ],
+      );
+
+      await client.query("COMMIT");
+
+      return res.rows[0];
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
   }
 
   async getAll(filtros: PagoQuery): Promise<PagoListado> {
