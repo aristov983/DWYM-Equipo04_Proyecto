@@ -27,6 +27,14 @@ type PagoFormValue = {
   comentarios: string;
 };
 
+function hoy(): string {
+  const d = new Date();
+  const mes = `${d.getMonth() + 1}`.padStart(2, '0');
+  const dia = `${d.getDate()}`.padStart(2, '0');
+
+  return `${d.getFullYear()}-${mes}-{dia}`;
+}
+
 @Component({
   imports: [
     FormField,
@@ -70,7 +78,7 @@ export class AdminPagosRegistrarPage {
   readonly #modelo = signal<PagoFormValue>({
     id_membresia: '',
     monto_pagado: null,
-    fecha_pago: '',
+    fecha_pago: hoy(),
     metodo: 'efectivo',
     comentarios: '',
   });
