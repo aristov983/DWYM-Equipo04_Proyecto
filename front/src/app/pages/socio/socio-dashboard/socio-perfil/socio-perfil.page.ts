@@ -11,7 +11,7 @@ import {
   IonNote,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { calendar, call, chevronBack, fitness, mail, flag, resize, trendingUp, person } from 'ionicons/icons';
+import { calendar, call, chevronBack, fitness, mail, flag, resize, person } from 'ionicons/icons';
 import { AuthService } from '../../../../services/auth.service';
 
 @Component({
@@ -63,6 +63,6 @@ export class SocioPerfilPage {
   }
 
   constructor() {
-    addIcons({ calendar, call, chevronBack, fitness, flag, mail, person, resize, trendingUp });
+    addIcons({ calendar, call, chevronBack, fitness, flag, mail, person, resize });
   }
 }

@@ -200,14 +200,6 @@ export class UsuarioRepository {
     return resUsuario.rows[0];
   }
 
-  async getOneBy(data: Partial<Usuario>): Promise<Usuario> {
-    throw new Error("Not implemented");
-  }
-
-  async findAll(data: Partial<Usuario>): Promise<Usuario[]> {
-    throw new Error("Not implemented");
-  }
-
   async createSocio(data: SocioCreateBody): Promise<Socio> {
     const client = await myPool.connect();
 
@@ -393,10 +385,6 @@ export class UsuarioRepository {
     if (res.rowCount === 0) throw new NotFound("");
 
     return res.rows[0];
-  }
-
-  async erase(id: number): Promise<void> {
-    throw new Error("Not implemented");
   }
 
   async createEntrenador(data: EntrenadorCreateBody): Promise<Entrenador> {
