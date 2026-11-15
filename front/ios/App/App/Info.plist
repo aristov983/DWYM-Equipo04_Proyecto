@@ -4,6 +4,8 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>CENOVA usa la cámara para que puedas sacarte la foto de perfil.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>CENOVA usa tu ubicación solo para mostrarte a qué distancia estás del gimnasio.</string>
   <key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>

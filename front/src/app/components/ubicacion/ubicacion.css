@@ -1,0 +1,84 @@
+/* El host tiene que llenar la columna para que las dos cards queden parejas. */
+:host {
+  display: block;
+  height: 100%;
+}
+
+.ubicacion {
+  height: 100%;
+  margin: 0;
+  padding: 20px;
+
+  --background: linear-gradient(126deg, #0b1f3b 0%, #11294b 52%, #0a1733 100%);
+  --color: #fff;
+
+  border-radius: 22px;
+  box-shadow: none;
+}
+
+.ubicacion__titulo {
+  margin-top: 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5bf0d2;
+}
+
+.ubicacion__direccion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  color: #fff;
+}
+
+.ubicacion__direccion ion-icon {
+  color: #5bf0d2;
+  font-size: 18px;
+}
+
+.ubicacion__mapa {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 14px;
+}
+
+.ubicacion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Sobre el fondo azul los botones por defecto no se leen. */
+.ubicacion__acciones ion-button {
+  --color: #0b1f3b;
+  --background: #5bf0d2;
+  --background-activated: #3bc9a8;
+  --background-hover: #3bc9a8;
+}
+
+.ubicacion__acciones ion-button[fill='outline'] {
+  --color: #5bf0d2;
+  --background: transparent;
+  --border-color: #5bf0d2;
+}
+
+.ubicacion__resultado {
+  margin: 0.75rem 0 0;
+  color: #fff;
+}
+
+.ubicacion__resultado strong {
+  color: #5bf0d2;
+}
+
+.ubicacion__error {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #ffb4b4 !important;
+}

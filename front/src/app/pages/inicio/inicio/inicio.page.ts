@@ -12,12 +12,15 @@ import {
   IonCardContent,
   IonCardHeader,
   IonCardTitle,
+  IonCol,
   IonContent,
+  IonGrid,
   IonIcon,
   IonItem,
   IonLabel,
   IonList,
   IonNote,
+  IonRow,
   ViewWillEnter,
 } from '@ionic/angular';
 import { NovedadesLista } from '../../../components/novedades/novedades.lista';
@@ -27,6 +30,7 @@ import { RouterLink } from '@angular/router';
 import { FooterComponent } from '../../../components/footer/footer';
 import { timeOutline } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
+import { UbicacionComponent } from '../../../components/ubicacion/ubicacion';
 
 //defino tipo horario aca nomas porq no van a cambiar mucho
 type Horario = { dias: string; apertura: string; cierre: string };
@@ -47,6 +51,10 @@ type Horario = { dias: string; apertura: string; cierre: string };
     IonList,
     IonIcon,
     IonNote,
+    UbicacionComponent,
+    IonGrid,
+    IonRow, 
+    IonCol
   ],
   selector: 'app-inicio',
   styleUrl: './inicio.page.css',

@@ -28,29 +28,39 @@
     Ver todas las novedades
   </ion-button>
 
-  <ion-card class="horarios">
-    <ion-card-header>
-      <ion-card-title class="horarios__titulo">Horarios</ion-card-title>
-    </ion-card-header>
+  <ion-grid class="bloques" fixed>
+    <ion-row class="ion-align-items-stretch">
+      <ion-col size="12" size-md="6">
+        <app-ubicacion />
+      </ion-col>
 
-    <ion-card-content>
-      <ion-list lines="full">
-        @for (h of horarios; track h.dias) {
-          <ion-item>
-            <ion-icon slot="start" name="time-outline" aria-hidden="true"></ion-icon>
-            <ion-label>{{ h.dias }}</ion-label>
-            <ion-note slot="end">
-              @if (h.cierre) {
-                {{ h.apertura }} a {{ h.cierre }}
-              } @else {
-                {{ h.apertura }}
+      <ion-col size="12" size-md="6">
+        <ion-card class="horarios">
+          <ion-card-header>
+            <ion-card-title class="horarios__titulo">Horarios</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-list lines="full">
+              @for (h of horarios; track h.dias) {
+                <ion-item>
+                  <ion-icon slot="start" name="time-outline" aria-hidden="true"></ion-icon>
+                  <ion-label>{{ h.dias }}</ion-label>
+                  <ion-note slot="end">
+                    @if (h.cierre) {
+                      {{ h.apertura }} a {{ h.cierre }}
+                    } @else {
+                      {{ h.apertura }}
+                    }
+                  </ion-note>
+                </ion-item>
               }
-            </ion-note>
-          </ion-item>
-        }
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
 
   <app-footer />
 </ion-content>

@@ -1,0 +1,51 @@
+<ion-card class="ubicacion">
+  <ion-card-header>
+    <ion-card-title class="ubicacion__titulo">Cómo llegar</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p class="ubicacion__direccion">
+      <ion-icon name="location" aria-hidden="true"></ion-icon>
+      {{ gimnasio.direccion }}
+    </p>
+
+    <iframe
+      class="ubicacion__mapa"
+      title="Mapa con la ubicación del gimnasio"
+      loading="lazy"
+      src="https://www.openstreetmap.org/export/embed.html?bbox=-57.9644%2C-31.3919%2C-57.9544%2C-31.3869&layer=mapnik&marker=-31.3894197%2C-57.9594308"    ></iframe>
+
+    <div class="ubicacion__acciones">
+      <ion-button
+        size="small"
+        shape="round"
+        fill="outline"
+        [disabled]="estado() === 'buscando'"
+        (click)="calcularDistancia()"
+      >
+        @if (estado() === 'buscando') {
+          <ion-spinner slot="start" name="dots"></ion-spinner>
+          Buscándote…
+        } @else {
+          <ion-icon slot="start" name="navigate" aria-hidden="true"></ion-icon>
+          ¿A qué distancia estoy?
+        }
+      </ion-button>
+
+      <ion-button size="small" shape="round" [href]="comoLlegar" target="_blank">
+        <ion-icon slot="start" name="open-outline" aria-hidden="true"></ion-icon>
+        Abrir en Maps
+      </ion-button>
+    </div>
+
+    @if (estado() === 'ok') {
+      <p class="ubicacion__resultado">
+        Estás a <strong>{{ distanciaTexto() }}</strong> del gimnasio.
+      </p>
+    } @else if (estado() === 'error') {
+      <ion-note color="danger" class="ubicacion__error" role="alert">
+        {{ mensajeError() }}
+      </ion-note>
+    }
+  </ion-card-content>
+</ion-card>

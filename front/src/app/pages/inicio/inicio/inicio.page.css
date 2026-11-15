@@ -156,11 +156,15 @@
 }
 
 
-/* ===== HORARIOS ===== */
+.bloques {
+  max-width: 1100px;
+  margin: 2.5rem auto 0;
+  --ion-grid-column-padding: 8px;
+}
 
 .horarios {
-  max-width: 900px;
-  margin: 2.5rem auto 0;
+  height: 100%;
+  margin: 0;
   padding: 20px;
 
   --background: linear-gradient(126deg, #0b1f3b 0%, #11294b 52%, #0a1733 100%);
