@@ -77,6 +77,13 @@ export class FuncionalidadesPage {
           listo: true,
         },
         {
+          titulo: 'Sesión que sobrevive al refresco',
+          detalle:
+            'El token y los datos del usuario quedan guardados en el navegador, así recargar la página no obliga a volver a entrar.',
+          evidencia: 'front/src/app/services/auth.service.ts',
+          listo: true,
+        },
+        {
           titulo: 'Tres roles con accesos distintos',
           detalle:
             'Socio, entrenador y administrador. El front bloquea las rutas con un guard y la API vuelve a verificar el rol en cada endpoint.',
@@ -139,6 +146,13 @@ export class FuncionalidadesPage {
           detalle:
             'El entrenador arma la rutina por día, elige ejercicios del catálogo y la asigna. El socio la ve en su panel.',
           evidencia: '/entrenador/rutinas · /socio/mi-rutina · api/src/routes/rutinas',
+          listo: true,
+        },
+        {
+          titulo: 'Editar y eliminar rutinas',
+          detalle:
+            'Una plantilla se puede modificar después de creada, o borrarse si ya no se usa, sin afectar a las que están asignadas.',
+          evidencia: '/entrenador/rutinas/:id/editar',
           listo: true,
         },
         {
@@ -224,6 +238,20 @@ export class FuncionalidadesPage {
           listo: true,
         },
         {
+          titulo: 'Animación de cada ejercicio',
+          detalle:
+            'El catálogo trae el GIF del movimiento, así el socio ve cómo se hace sin depender de la descripción.',
+          evidencia: 'front/src/app/models/media.ts · campo gif_url',
+          listo: true,
+        },
+        {
+          titulo: 'Estados de carga y de error',
+          detalle:
+            'Mientras llegan los datos se muestran placeholders, y si la petición falla aparece un botón para reintentar sin recargar la página.',
+          evidencia: 'front/src/app/components/error-carga',
+          listo: true,
+        },
+        {
           titulo: 'Diseño responsive',
           detalle:
             'El header, las tablas y las tarjetas se reacomodan en pantallas chicas en vez de desbordarse.',
@@ -232,9 +260,10 @@ export class FuncionalidadesPage {
         },
         {
           titulo: 'PWA instalable',
-          detalle: 'Manifest y service worker para poder instalarla desde el navegador.',
-          evidencia: 'Pendiente de implementar.',
-          listo: false,
+          detalle:
+            'Manifest, iconos y service worker: se puede instalar desde el navegador y queda como una aplicación más.',
+          evidencia: 'front/ngsw-config.json · public/manifest.webmanifest',
+          listo: true,
         },
       ],
     },
@@ -259,9 +288,10 @@ export class FuncionalidadesPage {
         },
         {
           titulo: 'Geolocalización',
-          detalle: 'Mostrar la ubicación del gimnasio y la distancia desde donde está el socio.',
-          evidencia: 'Pendiente de implementar.',
-          listo: false,
+          detalle:
+            'El inicio muestra la dirección del gimnasio y, con permiso del navegador, a qué distancia está quien mira la página, con enlace a Google Maps.',
+          evidencia: 'front/src/app/components/ubicacion · /inicio',
+          listo: true,
         },
       ],
     },
@@ -289,6 +319,13 @@ export class FuncionalidadesPage {
           listo: true,
         },
         {
+          titulo: 'Aplicación Android',
+          detalle:
+            'El front empaquetado con Capacitor: proyecto nativo generado y APK de debug compilado.',
+          evidencia: 'front/android · front/ios',
+          listo: true,
+        },
+        {
           titulo: 'Envío de mails real',
           detalle:
             'Los mails salen por HTTPS desde un dominio propio verificado, con SPF, DKIM y DMARC.',
@@ -306,12 +343,6 @@ export class FuncionalidadesPage {
           titulo: 'Notificaciones en tiempo real',
           detalle:
             'Websockets para avisar al socio cuando el entrenador le cambia la rutina y para el aforo de la sala.',
-          evidencia: 'Pendiente de implementar.',
-          listo: false,
-        },
-        {
-          titulo: 'Aplicación Android',
-          detalle: 'Empaquetar el front con Capacitor y generar el APK.',
           evidencia: 'Pendiente de implementar.',
           listo: false,
         },
