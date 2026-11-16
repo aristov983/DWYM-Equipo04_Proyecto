@@ -5,6 +5,7 @@ import { IonButton, IonChip, IonContent, IonIcon, IonLabel, IonSkeletonText } fr
 import { addIcons } from 'ionicons';
 import { add, chevronBack, create, personAdd, pricetag } from 'ionicons/icons';
 import { FinanzaService } from '../../../../services/finanza.service';
+import { ErrorCargaComponent } from '../../../../components/error-carga/error-carga';
 
 @Component({
   imports: [
@@ -16,6 +17,7 @@ import { FinanzaService } from '../../../../services/finanza.service';
     IonIcon,
     IonLabel,
     IonSkeletonText,
+    ErrorCargaComponent
   ],
   selector: 'app-admin-membresias',
   styleUrl: './admin-membresias.page.css',

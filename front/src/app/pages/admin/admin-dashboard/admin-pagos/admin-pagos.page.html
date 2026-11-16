@@ -13,15 +13,10 @@
     </header>
 
     @if (resumenResource.error()) {
-      <p class="error-api" role="alert">No se pudo cargar el resumen de pagos.</p>
-      <ion-button
-        class="reintentar"
-        fill="outline"
-        shape="round"
-        (click)="resumenResource.reload()"
-      >
-        Reintentar
-      </ion-button>
+      <app-error-carga
+        mensaje="No se pudo cargar el resumen de pagos."
+        (reintentar)="resumenResource.reload()"
+      />
     }
 
     <!-- RESUMEN -->

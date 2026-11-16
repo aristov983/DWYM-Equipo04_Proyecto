@@ -15,6 +15,7 @@ import { addIcons } from 'ionicons';
 import { alertCircle, chevronBack } from 'ionicons/icons';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { SocioEstado } from '../../../../../models/socio';
+import { ErrorCargaComponent } from '../../../../../components/error-carga/error-carga';
 
 @Component({
   imports: [
@@ -27,6 +28,7 @@ import { SocioEstado } from '../../../../../models/socio';
     IonLabel,
     IonList,
     IonNote,
+    ErrorCargaComponent
   ],
   selector: 'app-admin-pagos-vencidos',
   styleUrl: './admin-pagos-vencidos.page.css',

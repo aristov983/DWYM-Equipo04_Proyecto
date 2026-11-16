@@ -14,6 +14,7 @@ import { addIcons } from 'ionicons';
 import { addCircle, alertCircle, cash, chevronBack, list } from 'ionicons/icons';
 import { FinanzaService } from '../../../../services/finanza.service';
 import { UsuarioService } from '../../../../services/usuario.service';
+import { ErrorCargaComponent } from '../../../../components/error-carga/error-carga';
 
 type ResumenPagos = {
   total: number;
@@ -33,6 +34,7 @@ type ResumenPagos = {
     IonCardTitle,
     IonContent,
     IonIcon,
+    ErrorCargaComponent
   ],
   selector: 'app-admin-pagos',
   styleUrl: './admin-pagos.page.css',

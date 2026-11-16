@@ -25,6 +25,7 @@ import {
   wallet,
 } from 'ionicons/icons';
 import { FinanzaService } from '../../../../services/finanza.service';
+import { ErrorCargaComponent } from '../../../../components/error-carga/error-carga';
 
 @Component({
   imports: [
@@ -40,6 +41,7 @@ import { FinanzaService } from '../../../../services/finanza.service';
     IonNote,
     IonSkeletonText,
     RouterLink,
+    ErrorCargaComponent
   ],
   selector: 'app-socio-pagos',
   styleUrl: './socio-pagos.page.css',

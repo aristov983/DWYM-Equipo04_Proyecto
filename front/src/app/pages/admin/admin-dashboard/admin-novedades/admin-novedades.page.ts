@@ -16,6 +16,7 @@ import { addIcons } from 'ionicons';
 import { add, create, eye, eyeOff, trash } from 'ionicons/icons';
 import { Novedad } from '../../../../models/novedad';
 import { NovedadService } from '../../../../services/novedad.service';
+import { ErrorCargaComponent } from '../../../../components/error-carga/error-carga';
 
 @Component({
   imports: [
@@ -29,6 +30,7 @@ import { NovedadService } from '../../../../services/novedad.service';
     IonLabel,
     IonList,
     IonSkeletonText,
+    ErrorCargaComponent
   ],
   selector: 'app-admin-novedades',
   styleUrl: './admin-novedades.page.css',

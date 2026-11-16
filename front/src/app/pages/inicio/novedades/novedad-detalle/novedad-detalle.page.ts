@@ -5,9 +5,10 @@ import { IonButton, IonContent, IonIcon } from '@ionic/angular';
 import { NovedadService } from '../../../../services/novedad.service';
 import { addIcons } from 'ionicons';
 import { chevronBack } from 'ionicons/icons';
+import { ErrorCargaComponent } from '../../../../components/error-carga/error-carga';
 
 @Component({
-  imports: [RouterLink, DatePipe, IonContent, IonIcon, IonButton],
+  imports: [RouterLink, DatePipe, IonContent, IonIcon, IonButton, ErrorCargaComponent],
   selector: 'app-novedad-detalle',
   styleUrl: './novedad-detalle.page.css',
   templateUrl: './novedad-detalle.page.html',

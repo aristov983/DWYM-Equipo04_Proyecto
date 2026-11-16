@@ -145,8 +145,10 @@
       <p class="error-api">Revisá las fechas: "desde" no puede ser posterior a "hasta".</p>
     } @else {
       @if (sociosResource.error()) {
-        <p class="error-api">No se pudo cargar el listado de socios.</p>
-        <ion-button fill="outline" (click)="sociosResource.reload()">Reintentar</ion-button>
+        <app-error-carga
+          mensaje="No se pudo cargar el listado de socios."
+          (reintentar)="sociosResource.reload()"
+        />
       }
 
       <!-- LISTADO -->

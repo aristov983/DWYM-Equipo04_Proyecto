@@ -13,6 +13,7 @@ import {
 import { RutinaService } from '../../../../services/rutina.service';
 import { addIcons } from 'ionicons';
 import { add, barbell, chevronBack } from 'ionicons/icons';
+import { ErrorCargaComponent } from '../../../../components/error-carga/error-carga';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +27,7 @@ import { add, barbell, chevronBack } from 'ionicons/icons';
     IonNote,
     IonButton,
     IonIcon,
+    ErrorCargaComponent
   ],
   selector: 'app-entrenador-rutinas',
   styleUrl: './entrenador-rutinas.page.css',

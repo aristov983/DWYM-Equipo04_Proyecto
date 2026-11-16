@@ -7,9 +7,10 @@ import { chevronBack } from 'ionicons/icons';
 import { NovedadesForm } from '../../../../../components/novedades/novedades.form';
 import { NovedadFormValue } from '../../../../../models/novedad';
 import { NovedadService } from '../../../../../services/novedad.service';
+import { ErrorCargaComponent } from '../../../../../components/error-carga/error-carga';
 
 @Component({
-  imports: [RouterLink, IonContent, IonButton, IonIcon, IonSpinner, NovedadesForm],
+  imports: [RouterLink, IonContent, IonButton, IonIcon, IonSpinner, NovedadesForm, ErrorCargaComponent],
   selector: 'app-admin-novedades-editar',
   styleUrl: './admin-novedades-editar.page.css',
   templateUrl: './admin-novedades-editar.page.html',

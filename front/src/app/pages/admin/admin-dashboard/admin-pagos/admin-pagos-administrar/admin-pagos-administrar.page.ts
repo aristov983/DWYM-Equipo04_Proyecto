@@ -30,6 +30,7 @@ import { FinanzaService } from '../../../../../services/finanza.service';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { MetodoPago, PagoListado } from '../../../../../models/pago';
 import { SocioEstado } from '../../../../../models/socio';
+import { ErrorCargaComponent } from '../../../../../components/error-carga/error-carga';
 
 const LISTADO_VACIO: PagoListado = {
   total: 0,
@@ -64,6 +65,7 @@ const METODOS: Record<MetodoPago, string> = {
     IonProgressBar,
     IonSelect,
     IonSelectOption,
+    ErrorCargaComponent
   ],
   selector: 'app-admin-pagos-administrar',
   styleUrl: 'admin-pagos-administrar.page.css',

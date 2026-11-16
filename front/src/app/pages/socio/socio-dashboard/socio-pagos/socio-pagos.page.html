@@ -19,10 +19,10 @@
         <ion-skeleton-text [animated]="true" style="width: 65%"></ion-skeleton-text>
       </section>
     } @else if (estado.error()) {
-      <p class="error-api" role="alert">No pudimos cargar tu estado de cuenta.</p>
-      <ion-button class="reintentar" fill="outline" shape="round" (click)="estado.reload()">
-        Reintentar
-      </ion-button>
+      <app-error-carga
+        mensaje="No pudimos cargar tu estado de cuenta."
+        (reintentar)="estado.reload()"
+      />
     } @else if (estado.hasValue()) {
       @let cuenta = estado.value();
 

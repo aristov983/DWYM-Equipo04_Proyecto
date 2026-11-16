@@ -4,12 +4,14 @@ import { addIcons } from 'ionicons';
 import { refresh } from 'ionicons/icons';
 import { NovedadService } from '../../../services/novedad.service';
 import { NovedadesLista } from '../../../components/novedades/novedades.lista';
+import { ErrorCargaComponent } from '../../../components/error-carga/error-carga';
 
 @Component({
   imports: [
     NovedadesLista,
     IonContent,
-    IonSpinner
+    IonSpinner,
+    ErrorCargaComponent
 ],
   selector: 'app-novedades',
   styleUrl: './novedades.page.css',

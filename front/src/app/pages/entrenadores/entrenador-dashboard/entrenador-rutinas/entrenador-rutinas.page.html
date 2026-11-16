@@ -20,7 +20,7 @@
     @if (rutinas.isLoading()) {
       <p class="ayuda">Cargando…</p>
     } @else if (rutinas.error()) {
-      <p class="error-api" role="alert">No pudimos cargar tus rutinas.</p>
+      <app-error-carga mensaje="No pudimos cargar tus rutinas." (reintentar)="rutinas.reload()" />
     } @else if (rutinas.value().length === 0) {
       <div class="estado-vacio">
         <ion-icon name="barbell" aria-hidden="true"></ion-icon>

@@ -30,6 +30,7 @@ import { chevronBack, personCircle, pricetag } from 'ionicons/icons';
 import { FinanzaService } from '../../../../../services/finanza.service';
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { UsuarioFiltros } from '../../../../../models/usuario';
+import { ErrorCargaComponent } from '../../../../../components/error-carga/error-carga';
 
 type SocioAsignable = {
   id_socio: number;
@@ -60,6 +61,7 @@ type AsignarModel = {
     IonSearchbar,
     IonSelect,
     IonSelectOption,
+    ErrorCargaComponent
   ],
   selector: 'app-admin-membresias-asignar',
   styleUrl: './admin-membresias-asignar.page.css',

@@ -98,8 +98,10 @@
       <p class="error-api">El número de membresía tiene que ser un entero mayor a 0.</p>
     } @else {
       @if (pagosResource.error()) {
-        <p class="error-api">No se pudo cargar el listado de pagos.</p>
-        <ion-button fill="outline" (click)="pagosResource.reload()">Reintentar</ion-button>
+        <app-error-carga
+          mensaje="No se pudo cargar el listado de pagos."
+          (reintentar)="pagosResource.reload()"
+        />
       }
 
       <!-- LISTADO -->

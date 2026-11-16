@@ -22,7 +22,7 @@
         Cargando…
       </p>
     } @else if (novedades.error()) {
-      <p class="error-api" role="alert">No pudimos cargar la novedad.</p>
+      <app-error-carga mensaje="No pudimos cargar la novedad." (reintentar)="novedades.reload()" />
     } @else if (novedad(); as n) {
       <app-novedades-form [novedad]="n" (novedadSubmit)="guardar($event)" />
     } @else {

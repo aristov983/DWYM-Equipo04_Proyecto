@@ -60,7 +60,7 @@
       @if (socios.isLoading()) {
         <p class="ayuda">Cargando socios…</p>
       } @else if (socios.error()) {
-        <p class="error-api" role="alert">No pudimos cargar los socios.</p>
+        <app-error-carga mensaje="No pudimos cargar los socios." (reintentar)="socios.reload()" />
       } @else {
         <ion-list lines="full">
           @for (s of sociosFiltrados(); track s.id_usuario) {

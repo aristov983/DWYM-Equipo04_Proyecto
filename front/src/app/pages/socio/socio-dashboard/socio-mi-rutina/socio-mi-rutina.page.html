@@ -33,7 +33,7 @@
     </ion-segment>
 
     @if (error(); as mensaje) {
-      <p class="error-api" role="alert">{{ mensaje }}</p>
+      <app-error-carga [mensaje]="mensaje" (reintentar)="ejerciciosResource.reload()" />
     }
 
     <section class="panel">

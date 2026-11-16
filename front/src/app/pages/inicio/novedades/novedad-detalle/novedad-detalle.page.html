@@ -8,7 +8,10 @@
   @if (novedadResource.isLoading()) {
     <p class="ayuda">Cargando…</p>
   } @else if (novedadResource.error()) {
-    <p class="error-api" role="alert">No encontramos esa novedad.</p>
+    <app-error-carga
+      mensaje="No encontramos esa novedad."
+      (reintentar)="novedadResource.reload()"
+    />
     <ion-button fill="outline" shape="round" routerLink="/novedades">
       Volver a novedades
     </ion-button>

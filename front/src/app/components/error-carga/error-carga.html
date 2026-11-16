@@ -1,0 +1,10 @@
+<div class="error-carga" role="alert">
+  <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
+
+  <p>{{ mensaje() }}</p>
+
+  <ion-button size="small" shape="round" fill="outline" (click)="reintentar.emit()">
+    <ion-icon slot="start" name="refresh" aria-hidden="true"></ion-icon>
+    Reintentar
+  </ion-button>
+</div>

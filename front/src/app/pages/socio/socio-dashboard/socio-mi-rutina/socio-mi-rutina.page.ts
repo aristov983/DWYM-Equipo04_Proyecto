@@ -7,11 +7,12 @@ import { urlMedia } from '../../../../models/media';
 import { RouterLink } from '@angular/router';
 import { addIcons } from 'ionicons';
 import { barbell, chevronBack } from 'ionicons/icons';
+import { ErrorCargaComponent } from '../../../../components/error-carga/error-carga';
 
 const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
 @Component({
-  imports: [RouterLink, IonContent, IonButton, IonIcon, IonSegment, IonLabel, IonSegmentButton],
+  imports: [RouterLink, IonContent, IonButton, IonIcon, IonSegment, IonLabel, IonSegmentButton, ErrorCargaComponent],
   selector: 'app-socio-mi-rutina',
   styleUrl: './socio-mi-rutina.page.css',
   templateUrl: './socio-mi-rutina.page.html',

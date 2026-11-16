@@ -8,7 +8,7 @@
     @if (rutina.isLoading()) {
       <p class="ayuda">Cargando…</p>
     } @else if (rutina.error()) {
-      <p class="error-api" role="alert">No encontramos esa rutina.</p>
+      <app-error-carga mensaje="No encontramos esa rutina." (reintentar)="rutina.reload()" />
     } @else if (rutina.hasValue()) {
       @let r = rutina.value();
 

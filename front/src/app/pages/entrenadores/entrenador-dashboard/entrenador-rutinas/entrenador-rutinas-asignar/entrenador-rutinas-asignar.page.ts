@@ -25,6 +25,7 @@ import { addIcons } from 'ionicons';
 import { chevronBack, personCircle, barbell } from 'ionicons/icons';
 import { RutinaService } from '../../../../../services/rutina.service';
 import { UsuarioService } from '../../../../../services/usuario.service';
+import { ErrorCargaComponent } from '../../../../../components/error-carga/error-carga';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,6 +39,7 @@ import { UsuarioService } from '../../../../../services/usuario.service';
     IonSearchbar,
     IonSelect,
     IonSelectOption,
+    ErrorCargaComponent
   ],
   selector: 'app-entrenador-rutinas-asignar',
   styleUrl: './entrenador-rutinas-asignar.page.css',

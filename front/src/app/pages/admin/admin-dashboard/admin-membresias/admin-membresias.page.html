@@ -28,10 +28,7 @@
         }
       </div>
     } @else if (planes.error()) {
-      <p class="error-api" role="alert">No pudimos cargar los planes.</p>
-      <ion-button class="reintentar" fill="outline" shape="round" (click)="planes.reload()">
-        Reintentar
-      </ion-button>
+      <app-error-carga mensaje="No pudimos cargar los planes." (reintentar)="planes.reload()" />
     } @else {
       <div class="planes">
         @for (plan of planes.value(); track plan.id_plan) {

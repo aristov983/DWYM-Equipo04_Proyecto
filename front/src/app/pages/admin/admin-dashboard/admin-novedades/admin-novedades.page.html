@@ -1,9 +1,8 @@
 <ion-content>
-  
   <ion-button class="volver" fill="clear" size="small" routerLink="/admin">
-      <ion-icon slot="start" name="chevron-back"></ion-icon>
-      Volver
-    </ion-button>
+    <ion-icon slot="start" name="chevron-back"></ion-icon>
+    Volver
+  </ion-button>
 
   <div class="encabezado">
     <h2>Novedades</h2>
@@ -29,8 +28,7 @@
       }
     </ion-list>
   } @else if (novedades.error()) {
-    <p class="error-api" role="alert">No pudimos cargar las novedades.</p>
-    <ion-button fill="outline" shape="round" (click)="novedades.reload()">Reintentar</ion-button>
+    <app-error-carga mensaje="No pudimos cargar las novedades." (reintentar)="novedades.reload()" />
   } @else {
     <ion-list lines="full">
       @for (n of novedades.value(); track n.id_novedad) {

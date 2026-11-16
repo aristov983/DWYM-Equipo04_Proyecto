@@ -1,0 +1,23 @@
+.error-carga {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+
+  padding: 2rem 1.25rem;
+  text-align: center;
+
+  background: var(--color-surface-muted, #f4f6f9);
+  border: 1px solid var(--color-border, #dde3ec);
+  border-radius: 14px;
+}
+
+.error-carga ion-icon {
+  font-size: 32px;
+  color: var(--color-muted, #6b7482);
+}
+
+.error-carga p {
+  margin: 0;
+  color: #3d4756;
+}

@@ -10,9 +10,10 @@
     @if (novedadResource.isLoading()) {
       <ion-spinner name="crescent" aria-label="Cargando novedades"></ion-spinner>
     } @else if (novedadResource.error()) {
-      <p class="error-api" role="alert">
-        No pudimos cargar las novedades. Probá de nuevo en un rato.
-      </p>
+      <app-error-carga
+        mensaje="No pudimos cargar las novedades. Probá de nuevo en un rato."
+        (reintentar)="novedadResource.reload()"
+      />
     } @else {
       <app-novedades-lista [novedades]="novedadResource.value()" />
     }

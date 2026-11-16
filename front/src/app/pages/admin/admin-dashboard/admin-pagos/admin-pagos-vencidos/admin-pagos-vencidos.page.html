@@ -16,6 +16,11 @@
 
     @if (error(); as mensaje) {
       <p class="error-api" role="alert">{{ mensaje }}</p>
+    } @else if (morososResource.error()) {
+      <app-error-carga
+        mensaje="No pudimos cargar los socios morosos."
+        (reintentar)="morososResource.reload()"
+      />
     } @else if (morososResource.isLoading()) {
       <p class="ayuda">Cargando…</p>
     } @else if (morosos().length === 0) {

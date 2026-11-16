@@ -127,8 +127,10 @@
       <p class="error-api">Revisá las fechas: "desde" no puede ser posterior a "hasta".</p>
     } @else {
       @if (entrenadoresResource.error()) {
-        <p class="error-api">No se pudo cargar el listado de entrenadores.</p>
-        <ion-button fill="outline" (click)="entrenadoresResource.reload()">Reintentar</ion-button>
+        <app-error-carga
+          mensaje="No se pudo cargar el listado de entrenadores."
+          (reintentar)="entrenadoresResource.reload()"
+        />
       }
 
       <!-- LISTADO -->

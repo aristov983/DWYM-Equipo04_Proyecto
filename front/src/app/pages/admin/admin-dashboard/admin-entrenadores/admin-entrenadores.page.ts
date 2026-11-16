@@ -29,6 +29,7 @@ import { addIcons } from 'ionicons';
 import { add, chevronBack, chevronForward, people, personRemove, search } from 'ionicons/icons';
 import { UsuarioService } from '../../../../services/usuario.service';
 import { OrdenarUsuarioPor, OrdenUsuario, UsuarioListado } from '../../../../models/usuario';
+import { ErrorCargaComponent } from '../../../../components/error-carga/error-carga';
 
 type EstadoFiltro = 'todos' | 'activo' | 'inactivo';
 
@@ -58,6 +59,7 @@ const OPCIONES_ORDEN: { valor: OrdenarUsuarioPor; texto: string }[] = [
     IonSearchbar,
     IonSelect,
     IonSelectOption,
+    ErrorCargaComponent
   ],
   selector: 'app-admin-entrenadores',
   styleUrl: './admin-entrenadores.page.css',

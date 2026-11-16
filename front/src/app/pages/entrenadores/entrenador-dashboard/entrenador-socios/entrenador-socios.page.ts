@@ -21,6 +21,7 @@ import {
 import { addIcons } from 'ionicons';
 import { barbell, personCircle } from 'ionicons/icons';
 import { UsuarioService } from '../../../../services/usuario.service';
+import { ErrorCargaComponent } from '../../../../components/error-carga/error-carga';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,6 +35,7 @@ import { UsuarioService } from '../../../../services/usuario.service';
     IonButton,
     IonIcon,
     IonSearchbar,
+    ErrorCargaComponent
   ],
   selector: 'app-entrenador-socios',
   styleUrl: './entrenador-socios.page.css',

@@ -39,6 +39,7 @@ import {
 import { UsuarioService } from '../../../../../services/usuario.service';
 import { RutinaService } from '../../../../../services/rutina.service';
 import { MetricaService } from '../../../../../services/metrica.service';
+import { ErrorCargaComponent } from '../../../../../components/error-carga/error-carga';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -59,6 +60,7 @@ import { MetricaService } from '../../../../../services/metrica.service';
     IonCardContent,
     IonInput,
     IonText,
+    ErrorCargaComponent
   ],
   selector: 'app-entrenador-socios-detalle',
   styleUrl: './entrenador-socios-detalle.page.css',

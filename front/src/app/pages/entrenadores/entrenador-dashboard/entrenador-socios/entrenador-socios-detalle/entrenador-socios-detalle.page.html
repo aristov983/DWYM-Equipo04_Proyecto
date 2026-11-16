@@ -8,7 +8,7 @@
     @if (socio.isLoading()) {
       <p class="ayuda">Cargando…</p>
     } @else if (socio.error()) {
-      <p class="error-api" role="alert">No encontramos a ese socio.</p>
+      <app-error-carga mensaje="No encontramos a ese socio." (reintentar)="socio.reload()" />
     } @else if (socio.hasValue()) {
       @let s = socio.value();
 

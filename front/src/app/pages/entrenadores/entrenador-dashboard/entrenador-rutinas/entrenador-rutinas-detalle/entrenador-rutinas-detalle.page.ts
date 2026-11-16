@@ -16,10 +16,11 @@ import { chevronBack, barbell, calendar, create, personAdd, trash } from 'ionico
 import { Location } from '@angular/common';
 import { urlMedia } from '../../../../../models/media';
 import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorCargaComponent } from '../../../../../components/error-carga/error-carga';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IonContent, IonButton, IonIcon, RouterLink],
+  imports: [IonContent, IonButton, IonIcon, RouterLink, ErrorCargaComponent],
   selector: 'app-entrenador-rutinas-detalle',
   styleUrl: './entrenador-rutinas-detalle.page.css',
   templateUrl: './entrenador-rutinas-detalle.page.html',

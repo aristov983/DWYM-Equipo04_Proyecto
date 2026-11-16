@@ -20,7 +20,7 @@
     @if (socios.isLoading()) {
       <p class="ayuda">Cargando…</p>
     } @else if (socios.error()) {
-      <p class="error-api" role="alert">No pudimos cargar tus socios.</p>
+      <app-error-carga mensaje="No pudimos cargar tus socios." (reintentar)="socios.reload()" />
     } @else if (socios.value().length === 0) {
       <div class="estado-vacio">
         <ion-icon name="person-circle" aria-hidden="true"></ion-icon>
