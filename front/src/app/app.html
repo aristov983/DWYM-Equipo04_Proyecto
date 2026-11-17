@@ -20,7 +20,7 @@
 
         <ion-buttons slot="end">
           @if (authService.isAuthenticated()) {
-            <ion-chip>
+            <ion-chip routerLink="/mi-cuenta">
               @if (authService.user()?.foto_url; as foto) {
                 <img class="user-avatar user-avatar--foto" [src]="foto" alt="" />
               } @else {
