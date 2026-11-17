@@ -59,7 +59,7 @@ const OPCIONES_ORDEN: { valor: OrdenarUsuarioPor; texto: string }[] = [
     IonSearchbar,
     IonSelect,
     IonSelectOption,
-    ErrorCargaComponent
+    ErrorCargaComponent,
   ],
   selector: 'app-admin-entrenadores',
   styleUrl: './admin-entrenadores.page.css',
@@ -182,8 +182,12 @@ export class AdminEntrenadoresPage {
 
   //baja logica: la api pone el entrenador en inactivo
   protected async darDeBaja(evento: Event, id: number, nombre: string): Promise<void> {
-    // El boton vive dentro de un ion-item button: sin esto el click
-    // tambien navegaria al detalle del entrenador.
+    // FIX: El boton vive dentro de un ion-item con routerLink. RouterLink le pone href al
+    // ion-item, asi que Ionic lo dibuja como un <a href> nativo: el click en este boton
+    // seguiria ese link (navegacion del navegador) aunque cortemos la propagacion.
+    // preventDefault frena el link y stopPropagation frena el handler de RouterLink.
+    // atte: Emma
+    evento.preventDefault();
     evento.stopPropagation();
 
     const alerta = await this.#alertController.create({
