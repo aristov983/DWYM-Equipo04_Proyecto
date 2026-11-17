@@ -192,8 +192,11 @@ export class AdminSociosPage {
 
   //baja logica
   protected async darDeBaja(evento: Event, id: number, nombre: string): Promise<void> {
-    // El boton vive dentro de un ion-item button: sin esto el click
-    // tambien navegaria al detalle del socio.
+    // El boton vive dentro de un ion-item con routerLink. RouterLink le pone href al
+    // ion-item, asi que Ionic lo dibuja como un <a href> nativo: el click en este boton
+    // seguiria ese link (navegacion del navegador) aunque cortemos la propagacion.
+    // preventDefault frena el link y stopPropagation frena el handler de RouterLink.
+    evento.preventDefault();
     evento.stopPropagation();
 
     const alerta = await this.#alertController.create({
