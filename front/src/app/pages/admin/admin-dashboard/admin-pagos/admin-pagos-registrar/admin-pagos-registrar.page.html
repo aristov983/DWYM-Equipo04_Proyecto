@@ -44,6 +44,15 @@
               </ion-select-option>
             }
           </ion-select>
+          @if (seleccionado(); as s) {
+            <ion-note>
+              @if (saldoMaximo() !== null) {
+                Saldo pendiente: <strong>${{ s.saldo_pendiente }}</strong>
+              } @else {
+                Membresía vencida y paga: al registrar el pago se renueva al precio del plan.
+              }
+            </ion-note>
+          }
           @if (pagoForm.id_membresia().touched() && pagoForm.id_membresia().invalid()) {
             <ion-note color="danger">
               {{ pagoForm.id_membresia().errors()[0].message }}

@@ -1,6 +1,8 @@
 import type { PoolClient } from "pg";
 import {
   MembresiaNotFound,
+  MembresiaYaPaga,
+  PagoExcedeSaldo,
   PlanNoRenovable,
   SocioSinMembresiaActiva,
 } from "../errors/pagoErrors.ts";
@@ -83,9 +85,20 @@ export class PagoRepository {
 
     if (!m.plan_activo) throw new PlanNoRenovable();
 
+    return this.renovar(client, m.id_membresia, m.id_socio, m.id_plan);
+  }
+
+  // Cierra la membresía vencida y crea una nueva con el mismo plan (precio actual,
+  // vence hoy + dias_duracion). Devuelve el id de la nueva.
+  private async renovar(
+    client: PoolClient,
+    idMembresia: number,
+    idSocio: number,
+    idPlan: number,
+  ): Promise<number> {
     await client.query(
       `UPDATE public.membresias SET estado = $2 WHERE id_membresia = $1;`,
-      [m.id_membresia, ESTADO_MEMBRESIA_RENOVADA],
+      [idMembresia, ESTADO_MEMBRESIA_RENOVADA],
     );
 
     const nueva = await client.query(
@@ -94,10 +107,43 @@ export class PagoRepository {
        FROM public.planes
        WHERE id_plan = $2
        RETURNING id_membresia;`,
-      [m.id_socio, m.id_plan],
+      [idSocio, idPlan],
     );
 
     return nueva.rows[0].id_membresia;
+  }
+
+  // Si el pago termino de saldar una membresía que ya estaba vencida, se renueva en el
+  // momento. Si no, quedaria "saldo $0" pero "Moroso", porque vw_estado_socios marca
+  // moroso a toda membresía vencida: el socio pago lo viejo pero no el periodo actual.
+  // Con la renovacion pasa a deber el periodo nuevo, que es lo real.
+  // Si el plan ya no esta activo no se puede renovar: queda vencida y el admin le
+  // asigna un plan nuevo.
+  private async renovarSiQuedoSaldada(
+    client: PoolClient,
+    idMembresia: number,
+  ): Promise<void> {
+    const res = await client.query(
+      `SELECT
+         m.id_socio,
+         m.id_plan,
+         (m.fecha_vencimiento < CURRENT_DATE) AS vencida,
+         m.precio_acordado - COALESCE(
+           (SELECT SUM(p.monto_pagado) FROM public.pagos p
+             WHERE p.id_membresia = m.id_membresia), 0
+         ) AS saldo_pendiente,
+         pl.activo AS plan_activo
+       FROM public.membresias m
+       JOIN public.planes pl ON pl.id_plan = m.id_plan
+       WHERE m.id_membresia = $1;`,
+      [idMembresia],
+    );
+
+    const m = res.rows[0];
+    if (!m || !m.vencida || Number(m.saldo_pendiente) > 0 || !m.plan_activo)
+      return;
+
+    await this.renovar(client, idMembresia, m.id_socio, m.id_plan);
   }
 
   async create(id_registrador: number, data: PagoCreateBody): Promise<Pago> {
@@ -115,6 +161,30 @@ export class PagoRepository {
         client,
         idOriginal,
       );
+
+      // No se admiten pagos con saldo a favor: el monto no puede superar lo que se debe.
+      // Se calcula sobre la membresia ya resuelta (si se acaba de renovar, es el precio
+      // completo del plan). Si falla, el ROLLBACK deshace tambien la renovacion.
+      const saldoRes = await client.query<{ saldo: string }>(
+        `SELECT m.precio_acordado - COALESCE(
+                  (SELECT SUM(p.monto_pagado) FROM public.pagos p
+                    WHERE p.id_membresia = m.id_membresia), 0
+                ) AS saldo
+           FROM public.membresias m
+          WHERE m.id_membresia = $1;`,
+        [idMembresia],
+      );
+      // en centavos para no comparar floats
+      const saldoCent = Math.round(Number(saldoRes.rows[0]!.saldo) * 100);
+      const montoCent = Math.round(data.monto_pagado * 100);
+
+      if (saldoCent <= 0) throw new MembresiaYaPaga();
+      if (montoCent > saldoCent) {
+        throw new PagoExcedeSaldo(
+          (montoCent / 100).toFixed(2),
+          (saldoCent / 100).toFixed(2),
+        );
+      }
 
       const res = await client.query(
         `INSERT INTO public.pagos (
@@ -150,6 +220,8 @@ export class PagoRepository {
           data.comentarios ?? null,
         ],
       );
+
+      await this.renovarSiQuedoSaldada(client, idMembresia);
 
       await client.query("COMMIT");
 

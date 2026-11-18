@@ -246,7 +246,7 @@ const finanzasRoutes: FastifyPluginAsyncTypebox = async (
       schema: {
         summary: "Registrar un pago",
         description:
-          "Registra un pago contra una membresía (id_membresia) o contra el socio (id_socio), en cuyo caso se aplica a su membresía activa. Hay que mandar uno de los dos. Requiere ser administrador.",
+          "Registra un pago contra una membresía (id_membresia) o contra el socio (id_socio), en cuyo caso se aplica a su membresía activa. Hay que mandar uno de los dos. El monto no puede superar el saldo pendiente (no se admite saldo a favor): devuelve 400 si lo supera y 409 si la membresía ya está paga. Requiere ser administrador.",
         tags: ["Pagos"],
         body: PagoCreateSchema,
         response: {
