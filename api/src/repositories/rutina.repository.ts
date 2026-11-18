@@ -207,7 +207,11 @@ export class RutinaRepository {
           WHERE d.id_rutina = r.id_rutina)                   AS dias,
         (SELECT COUNT(*)::int
            FROM public.rutinas_asignadas a
-          WHERE a.id_rutina = r.id_rutina AND a.activa)      AS asignaciones
+           JOIN public.usuarios s ON s.id_usuario = a.id_socio
+          WHERE a.id_rutina = r.id_rutina
+            AND a.activa
+            AND (a.fecha_fin IS NULL OR a.fecha_fin >= CURRENT_DATE)
+            AND s.estado = 'activo')                         AS asignaciones
       FROM public.rutinas r
       WHERE r.id_entrenador = $1
       ORDER BY r.fecha_creacion DESC;
@@ -389,10 +393,17 @@ export class RutinaRepository {
         return "no-existe";
       }
 
+      // Vigente = activa, sin vencer y de un socio que sigue activo. Asignaciones que
+      // quedaron con activa = TRUE pero ya vencieron o son de socios dados de baja
+      // (datos viejos) no cuentan.
       const activasRes = await client.query<{ activas: number }>(
         `SELECT COUNT(*)::int AS activas
-           FROM public.rutinas_asignadas
-          WHERE id_rutina = $1 AND activa;`,
+           FROM public.rutinas_asignadas ra
+           JOIN public.usuarios s ON s.id_usuario = ra.id_socio
+          WHERE ra.id_rutina = $1
+            AND ra.activa
+            AND (ra.fecha_fin IS NULL OR ra.fecha_fin >= CURRENT_DATE)
+            AND s.estado = 'activo';`,
         [idRutina],
       );
 
