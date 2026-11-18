@@ -17,3 +17,15 @@ export const PlanNoRenovable = createError(
   "La membresía venció y su plan ya no está activo. Asigne un plan nuevo al socio antes de registrar el pago.",
   409,
 );
+
+export const PagoExcedeSaldo = createError(
+  "ERR_PAGO_EXCEDE_SALDO",
+  "El monto ($%s) supera el saldo pendiente de la membresía ($%s). No se admiten pagos con saldo a favor.",
+  400,
+);
+
+export const MembresiaYaPaga = createError(
+  "ERR_MEMBRESIA_YA_PAGA",
+  "La membresía no tiene saldo pendiente: ya está paga hasta su vencimiento.",
+  409,
+);

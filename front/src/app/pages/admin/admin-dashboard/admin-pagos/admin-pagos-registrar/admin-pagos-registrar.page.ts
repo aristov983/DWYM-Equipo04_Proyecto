@@ -1,7 +1,7 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
-import { FormField, form, min, required, submit } from '@angular/forms/signals';
+import { FormField, form, min, required, submit, validate } from '@angular/forms/signals';
 import {
   IonButton,
   IonContent,
@@ -32,7 +32,7 @@ function hoy(): string {
   const mes = `${d.getMonth() + 1}`.padStart(2, '0');
   const dia = `${d.getDate()}`.padStart(2, '0');
 
-  return `${d.getFullYear()}-${mes}-{dia}`;
+  return `${d.getFullYear()}-${mes}-${dia}`;
 }
 
 @Component({
@@ -83,10 +83,39 @@ export class AdminPagosRegistrarPage {
     comentarios: '',
   });
 
+  protected readonly seleccionado = computed(
+    () => this.socios().find((s) => `${s.id_membresia}` === this.#modelo().id_membresia) ?? null,
+  );
+
+  // Lo maximo que se puede cobrar (no se admite saldo a favor). Si la membresia vencio
+  // y no debe nada, la API la renueva al precio actual del plan, que aca no conocemos:
+  // en ese caso no limitamos y valida la API.
+  protected readonly saldoMaximo = computed(() => {
+    const s = this.seleccionado();
+    if (!s || s.saldo_pendiente === null) return null;
+    const vencida = s.fecha_vencimiento !== null && s.fecha_vencimiento < hoy();
+    if (vencida && s.saldo_pendiente <= 0) return null;
+    return s.saldo_pendiente;
+  });
+
   protected readonly pagoForm = form(this.#modelo, (p) => {
     required(p.id_membresia, { message: 'Elegí un socio.' });
     required(p.monto_pagado, { message: 'Ingresá el monto.' });
     min(p.monto_pagado, 0.01, { message: 'El monto debe ser mayor a 0.' });
+    validate(p.monto_pagado, ({ value }) => {
+      const maximo = this.saldoMaximo();
+      const monto = value();
+      if (maximo === null || monto === null) return null;
+      if (maximo <= 0) {
+        return { kind: 'yaPaga', message: 'Este socio no tiene saldo pendiente.' };
+      }
+      return monto > maximo
+        ? {
+            kind: 'excedeSaldo',
+            message: `El monto no puede superar el saldo pendiente ($${maximo}).`,
+          }
+        : null;
+    });
   });
 
   protected onSubmit(evento: Event) {
