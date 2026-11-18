@@ -495,7 +495,16 @@ export class UsuarioRepository {
       UPDATE public.membresias
       SET estado = 'cancelada'
       WHERE id_socio = $1 AND estado = 'activa'
+        AND EXISTS (SELECT 1 FROM usuario_actualizado)
       RETURNING id_membresia
+    ),
+    -- un socio dado de baja ya no tiene rutina vigente
+    rutina_cerrada AS (
+      UPDATE public.rutinas_asignadas
+      SET activa = FALSE, fecha_fin = CURRENT_DATE
+      WHERE id_socio = $1 AND activa
+        AND EXISTS (SELECT 1 FROM usuario_actualizado)
+      RETURNING id_asignacion
     )
     SELECT 
       u.id_usuario,
@@ -540,16 +549,24 @@ export class UsuarioRepository {
   }
 
   async darDeBajaEntrenador(id: string): Promise<EntrenadorBaja> {
+    // Ademas de inactivarlo, cierra las rutinas que tenia asignadas: sus socios
+    // quedan sin entrenador asignado (es lo que avisa el front al confirmar).
     const consulta = `
-    UPDATE public.usuarios
-    SET estado = 'inactivo'
-    WHERE id_usuario = $1
-      AND rol = 'entrenador'
-    RETURNING
-      id_usuario,
-      nombre,
-      apellido,
-      estado;
+    WITH entrenador_actualizado AS (
+      UPDATE public.usuarios
+      SET estado = 'inactivo'
+      WHERE id_usuario = $1
+        AND rol = 'entrenador'
+      RETURNING id_usuario, nombre, apellido, estado
+    ),
+    asignaciones_cerradas AS (
+      UPDATE public.rutinas_asignadas
+      SET activa = FALSE, fecha_fin = CURRENT_DATE
+      WHERE id_entrenador = $1 AND activa
+        AND EXISTS (SELECT 1 FROM entrenador_actualizado)
+      RETURNING id_asignacion
+    )
+    SELECT id_usuario, nombre, apellido, estado FROM entrenador_actualizado;
   `;
 
     const res = await myPool.query(consulta, [id]);
@@ -611,11 +628,25 @@ export class UsuarioRepository {
         [id],
       );
 
-      // Si es socio, se cancela su membresía activa
+      // Si es socio, se cancela su membresía activa y se cierra su rutina vigente
       if (rol === "socio") {
         await client.query(
           `UPDATE public.membresias SET estado = 'cancelada'
 					WHERE id_socio = $1 AND estado = 'activa'`,
+          [id],
+        );
+        await client.query(
+          `UPDATE public.rutinas_asignadas SET activa = FALSE, fecha_fin = CURRENT_DATE
+					WHERE id_socio = $1 AND activa`,
+          [id],
+        );
+      }
+
+      // Si es entrenador, se cierran las rutinas que tenia asignadas
+      if (rol === "entrenador") {
+        await client.query(
+          `UPDATE public.rutinas_asignadas SET activa = FALSE, fecha_fin = CURRENT_DATE
+					WHERE id_entrenador = $1 AND activa`,
           [id],
         );
       }
