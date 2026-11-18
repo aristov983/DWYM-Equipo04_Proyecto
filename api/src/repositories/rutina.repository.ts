@@ -362,31 +362,64 @@ export class RutinaRepository {
   }
 
   //eliminar una plantilla de rutina
+  // Solo bloquean las asignaciones ACTIVAS. Las que ya se desvincularon (activa = FALSE)
+  // quedan como historial en rutinas_asignadas: no deben impedir el borrado, pero hay que
+  // borrarlas antes porque si no la FK hacia rutinas rechaza el DELETE.
   async eliminar(
     idRutina: number,
     idEntrenador: number | null,
   ): Promise<"eliminada" | "no-existe" | "tiene-asignaciones"> {
-    const res = await myPool.query<{ asignaciones: number }>(
-      `
-      SELECT COUNT(ra.id_asignacion)::int AS asignaciones
-        FROM public.rutinas r
-        LEFT JOIN public.rutinas_asignadas ra ON ra.id_rutina = r.id_rutina
-       WHERE r.id_rutina = $1
-         AND ($2::int IS NULL OR r.id_entrenador = $2)
-       GROUP BY r.id_rutina;
-      `,
-      [idRutina, idEntrenador],
-    );
+    const client = await myPool.connect();
 
-    if (res.rowCount === 0) return "no-existe";
-    if (res.rows[0]!.asignaciones > 0) return "tiene-asignaciones";
+    try {
+      await client.query("BEGIN");
 
-    // rutina_detalle se borra solo (ON DELETE CASCADE).
-    await myPool.query(`DELETE FROM public.rutinas WHERE id_rutina = $1;`, [
-      idRutina,
-    ]);
+      // FOR UPDATE bloquea la rutina mientras dura la transaccion, asi nadie la asigna
+      // entre el chequeo y el borrado.
+      const rutinaRes = await client.query(
+        `SELECT 1 FROM public.rutinas
+          WHERE id_rutina = $1
+            AND ($2::int IS NULL OR id_entrenador = $2)
+          FOR UPDATE;`,
+        [idRutina, idEntrenador],
+      );
 
-    return "eliminada";
+      if (rutinaRes.rowCount === 0) {
+        await client.query("ROLLBACK");
+        return "no-existe";
+      }
+
+      const activasRes = await client.query<{ activas: number }>(
+        `SELECT COUNT(*)::int AS activas
+           FROM public.rutinas_asignadas
+          WHERE id_rutina = $1 AND activa;`,
+        [idRutina],
+      );
+
+      if (activasRes.rows[0]!.activas > 0) {
+        await client.query("ROLLBACK");
+        return "tiene-asignaciones";
+      }
+
+      // historial de asignaciones pasadas de esta rutina
+      await client.query(
+        `DELETE FROM public.rutinas_asignadas WHERE id_rutina = $1;`,
+        [idRutina],
+      );
+
+      // rutina_detalle se borra solo (ON DELETE CASCADE).
+      await client.query(`DELETE FROM public.rutinas WHERE id_rutina = $1;`, [
+        idRutina,
+      ]);
+
+      await client.query("COMMIT");
+      return "eliminada";
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
   }
 }
 
