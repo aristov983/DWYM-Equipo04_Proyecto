@@ -169,51 +169,6 @@ _Funcionalidades como la creación de rutinas por parte del propio socio (HU25),
 
 ---
 
-## ✔️ Requisitos de la cátedra
-
-| Requisito | Estado | Evidencia |
-|---|---|---|
-| **Front** | | |
-| Estilos CSS propios | ✅ | `front/src/styles.css` (tokens, paneles, atajos) y un CSS por componente |
-| Componentes propios | ✅ | `front/src/app/components` (formularios reutilizables, `foto-perfil`, `ubicacion`, `error-carga`, footer…) |
-| Signals | ✅ | `signal()`, `computed()` y `resource()` en las páginas |
-| Sintaxis moderna de Angular | ✅ | `@if`, `@for`, `@let`, `input()`, `output()`, `inject()` |
-| Lazy loading | ✅ | `loadChildren` por rol en `app.routes.ts` |
-| Filtrado y paginación en el servidor | ✅ | Listados de socios, entrenadores y pagos |
-| Manejo de errores y vacíos | ✅ | Componente `error-carga` con reintento, estados vacíos y avisos |
-| Separación de responsabilidades y composición | ✅ | `pages`, `components`, `services`, `models`, `guards`, `interceptors` |
-| Autorización | ✅ | `guestGuard`, `authenticatedGuard` y `roleGuard`, más el interceptor del token |
-| Uso de cámara | ✅ | `components/foto-perfil` |
-| Uso de localización | ✅ | `components/ubicacion` (página de inicio) |
-| **API** | | |
-| RESTful | 🟡 | Recursos y verbos REST, salvo `POST /finanzas/planes/:id_socio` y `PATCH …/cancelar`, que se van a renombrar |
-| Separación de responsabilidades | ✅ | `routes`, `schemas`, `repositories`, `services`, `plugins`, `errors` |
-| Validación y serialización | ✅ | Esquemas TypeBox en cuerpo, parámetros, consulta y respuesta |
-| Datos de prueba | ✅ | `bd/03_seed.sql` y el importador de 1324 ejercicios |
-| Examples en schemas | ✅ | `api/src/schemas` |
-| Autorización | ✅ | JWT y rol verificado en cada endpoint |
-| Documentación Swagger | ✅ | `/docs` |
-| Errores centralizados y mensajes propios | ✅ | `plugins/error-handler.ts` y `api/src/errors` |
-| Uso de servicios externos | 🟡 | Supabase Storage y SMTP. No consume APIs públicas de datos |
-| **Proyecto** | | |
-| Alcance | ✅ | MVP completo (todas las historias *Must Have*) |
-| PWA | ✅ | `ngsw-config.json` y `manifest.webmanifest` |
-| App Android | ✅ | `front/android` (Capacitor) |
-| Web pública | ✅ | Inicio, novedades, nosotros, marca y funcionalidades |
-| Autenticación con JWT | ✅ | `POST /auth/login` y `plugins/jwt.ts` |
-| Refresh tokens | ⏳ | Próxima iteración |
-| WebSockets | ⏳ | Próxima iteración |
-| **Documentación** | | |
-| README, historias de usuario, diagrama de BD, evidencias y mapa de navegación | ✅ | Ver [Documentación](#-documentación) |
-
-### Próximos pasos
-
-- **Refresh tokens** para renovar la sesión sin pedir credenciales.
-- **Notificaciones en tiempo real** con WebSockets.
-- **Registro diario de progresos** del socio (peso y repeticiones por serie). La tabla y las vistas ya existen en la base.
-
----
-
 ## ⚙️ Requisitos Previos e Instalación
 
 El backend y el frontend se instalan y ejecutan por separado desde sus carpetas. La base de datos local usa Docker Compose.
