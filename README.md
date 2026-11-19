@@ -160,13 +160,6 @@ _Funcionalidades como la creación de rutinas por parte del propio socio (HU25),
 | 🔌 **Documentación de la API** | [Swagger UI](https://dwym-equipo04-proyecto.onrender.com/docs) con todos los endpoints, sus esquemas y ejemplos (en local: `http://localhost:3000/docs`) |
 | 🌐 **Página de funcionalidades** | [cenova.online/funcionalidades](https://cenova.online/funcionalidades): resumen de lo implementado, con la evidencia de cada punto |
 
-### 🤝 Evidencia del trabajo en equipo
-
-- **[Issues](https://github.com/aristov983/DWYM-Equipo04_Proyecto/issues):** una historia de usuario por issue, con etiquetas de prioridad (MoSCoW), tipo y área.
-- **[Hitos](https://github.com/aristov983/DWYM-Equipo04_Proyecto/milestones):** agrupan los issues por entrega.
-- **[Pull requests](https://github.com/aristov983/DWYM-Equipo04_Proyecto/pulls?q=is%3Apr):** el trabajo se integra con revisión.
-- **[Historial de commits](https://github.com/aristov983/DWYM-Equipo04_Proyecto/commits/main)** y **[contribuciones](https://github.com/aristov983/DWYM-Equipo04_Proyecto/graphs/contributors)** de cada integrante.
-
 ---
 
 ## ⚙️ Requisitos Previos e Instalación
